@@ -130,18 +130,28 @@ namespace DVLD_DataAccess
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
 
-                if(reader.Read())
+                if (reader.Read())
                 {
                     isFound = true;
                     NationalID = (string)reader["NationalNo"];
                     firstName = (string)reader["FirstName"];
                     secondName = (string)reader["SecondName"];
-                    thirdName = (string)reader["ThirdName"];
+
+                    if (reader["ThirdName"] != DBNull.Value)
+                    {
+                        thirdName = (string)reader["ThirdName"];
+                    }
+                    else
+                    {
+                        thirdName = "";
+                    }
+
                     lastName = (string)reader["LastName"];
                     DateOfBirth = (DateTime)reader["DateOfBirth"];
                     gender = Convert.ToInt32(reader["Gendor"]);
                     address = (string)reader["Address"];
                     phoneNumber = (string)reader["Phone"];
+
 
                     if (reader["Email"] != DBNull.Value)
                         email = (string)reader["Email"];
@@ -156,7 +166,13 @@ namespace DVLD_DataAccess
                         imagePath = "";
 
                 }
-                reader.Close();
+                else
+                {
+                    // The record was not found
+                    isFound = false;
+                }
+
+                    reader.Close();
             }
             catch (Exception ex)
             {
@@ -172,6 +188,96 @@ namespace DVLD_DataAccess
         }
 
 
+        public static bool FindPersonInfoByNationalNo(string NationalNo, ref int PersonID, ref string FirstName, ref string SecondName,
+        ref string ThirdName, ref string LastName, ref DateTime DateOfBirth,
+         ref int Gendor, ref string Address, ref string Phone, ref string Email,
+         ref int NationalityCountryID, ref string ImagePath)
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(ConnectionString);
+
+            string query = "SELECT * FROM People WHERE NationalNo = @NationalNo";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@NationalNo", NationalNo);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    // The record was found
+                    isFound = true;
+
+                    PersonID = (int)reader["PersonID"];
+                    FirstName = (string)reader["FirstName"];
+                    SecondName = (string)reader["SecondName"];
+
+                    
+                    if (reader["ThirdName"] != DBNull.Value)
+                    {
+                        ThirdName = (string)reader["ThirdName"];
+                    }
+                    else
+                    {
+                        ThirdName = "";
+                    }
+
+                    LastName = (string)reader["LastName"];
+                    DateOfBirth = (DateTime)reader["DateOfBirth"];
+                    Gendor = (byte)reader["Gendor"];
+                    Address = (string)reader["Address"];
+                    Phone = (string)reader["Phone"];
+
+                    //Email: allows null in database so we should handle null
+                    if (reader["Email"] != DBNull.Value)
+                    {
+                        Email = (string)reader["Email"];
+                    }
+                    else
+                    {
+                        Email = "";
+                    }
+
+                    NationalityCountryID = (int)reader["NationalityCountryID"];
+
+                    //ImagePath: allows null in database so we should handle null
+                    if (reader["ImagePath"] != DBNull.Value)
+                    {
+                        ImagePath = (string)reader["ImagePath"];
+                    }
+                    else
+                    {
+                        ImagePath = "";
+                    }
+
+                }
+                else
+                {
+                    // The record was not found
+                    isFound = false;
+                }
+
+                reader.Close();
+
+
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+                isFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+        }
         public static bool UpdatePerson(int PersonID, string NationalNo, string firstName, string secondName, string thirdName
             , string lastName, DateTime DateOfBirth, int gender, string address, string phoneNumber, string email, int NationalityCountryID, string imagePath)
         {
@@ -259,19 +365,18 @@ namespace DVLD_DataAccess
 
         }
 
-        public static bool isPersonExist(string NationalNo, int PersonID)
+        public static bool isPersonExist(string NationalNo)
         {
             bool isExist = false;
             SqlConnection connection = new SqlConnection(ConnectionString);
 
-            string query =
-      @"SELECT Found = 1 FROM People WHERE NationalNo = @NationalNo
-                 AND PersonID <> @PersonID";
+            string query = @"SELECT Found = 1 FROM People WHERE NationalNo = @NationalNo";
+                
 
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@NationalNo", NationalNo);
-            command.Parameters.AddWithValue("@PersonID", PersonID);
+         
 
             try
             {

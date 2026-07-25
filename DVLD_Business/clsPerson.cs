@@ -19,7 +19,7 @@ namespace DVLD_Business
         public string SecondName { get; set; }
         public string ThirdName { get; set; }
         public string LastName { get; set; }
-        public  DateTime DateOfBirht { get; set; }
+        public  DateTime DateOfBirth { get; set; }
         public int Gender {  get; set; }
         public string Address { get; set; }
         public string Phone { get; set; }    
@@ -35,7 +35,7 @@ namespace DVLD_Business
             this.SecondName = "";
             this.ThirdName = "";
             this.LastName = "";
-            this.DateOfBirht = DateTime.Now;
+            this.DateOfBirth = DateTime.Now;
             this.Address = "";
             this.Gender = -1;
             this.Phone = "";
@@ -55,7 +55,7 @@ namespace DVLD_Business
             this.SecondName = secondName;
             this.ThirdName = thirdName;
             this.LastName = lastName;
-            this.DateOfBirht = dateOfBirth;
+            this.DateOfBirth = dateOfBirth;
             this.Gender = gender;
             this.Address = address;
             this.Phone = phone;
@@ -69,7 +69,7 @@ namespace DVLD_Business
         private bool _AddNewPerson()
         {
             this.PersonID = clsPersonAccess.ADDNewPerson(this.NationalNo, this.FirstName, this.SecondName, this.ThirdName, this.LastName,
-                                                            this.DateOfBirht, this.Gender, this.Address, this.Phone, this.Email, this.NationalityCountryID, this.ImagePath);
+                                                            this.DateOfBirth, this.Gender, this.Address, this.Phone, this.Email, this.NationalityCountryID, this.ImagePath);
             return (PersonID > 0);
         }
 
@@ -95,10 +95,26 @@ namespace DVLD_Business
 
         }
 
+        public static clsPerson FindPerson(string NationalNo)
+        {
+            string  FirstName = "", SecondName = "", ThirdName = "", LastName = "", Address = "", Phone = "", ImagePath = "", Email = "";
+            DateTime DateOfBirht = DateTime.Now;
+            int PersonID = -1,  Gender = -1, NationalityCountryID = -1;
+
+            if (clsPersonAccess.FindPersonInfoByNationalNo(NationalNo, ref PersonID, ref FirstName, ref SecondName, ref ThirdName, ref LastName, ref DateOfBirht, ref Gender, ref Address, ref Phone, ref Email, ref NationalityCountryID, ref ImagePath))
+                return new clsPerson(PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirht, Gender, Address, Phone, Email, NationalityCountryID, ImagePath);
+
+            else
+                return null;
+
+
+
+        }
+
         private bool _UpdatePerson()
         {
             return clsPersonAccess.UpdatePerson(this.PersonID, this.NationalNo, this.FirstName, this.SecondName, this.ThirdName, this.LastName,
-                                                            this.DateOfBirht, this.Gender, this.Address, this.Phone, this.Email, this.NationalityCountryID, this.ImagePath);
+                                                            this.DateOfBirth, this.Gender, this.Address, this.Phone, this.Email, this.NationalityCountryID, this.ImagePath);
         }
 
         public static bool DeletePerson(int PersonID)
@@ -106,9 +122,9 @@ namespace DVLD_Business
             return clsPersonAccess.DeletePerson(PersonID);
         }
 
-        public static bool ISPersonExist(string NationalNo, int PersonID)
+        public static bool ISPersonExist(string NationalNo)
         {
-            return clsPersonAccess.isPersonExist(NationalNo, PersonID);
+            return clsPersonAccess.isPersonExist(NationalNo);
         }
         public bool Save()
         {

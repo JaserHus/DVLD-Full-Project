@@ -12,14 +12,13 @@ namespace DVLD_DataAccess
 {
     public class clsPersonAccess
     {
-        public static string ConnectionString = "Server =.; Database = DVLD; User Id = sa; Password =123456;";
-
+      
 
         public static DataTable GetAllPeople()
         {
             DataTable dt = new DataTable();
 
-            SqlConnection connection = new SqlConnection(ConnectionString);
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
             string query = @"SELECT  p.PersonID, p.NationalNo, p.FirstName, p.SecondName, p.ThirdName, p.LastName,
                             CASE WHEN p.Gendor = 1 THEN 'Male'
                             ELSE 'Female' END AS Gender,
@@ -59,7 +58,7 @@ namespace DVLD_DataAccess
             ,string lastName, DateTime DateOfBirth, int gender, string address, string phoneNumber, string email,int NationalityCountryID, string imagePath)
         {
             int PersonID = -1;
-            SqlConnection connection = new SqlConnection(ConnectionString);
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
             string query = @"INSERT INTO People ([NationalNo],[FirstName],[SecondName] ,[ThirdName],[LastName]
                         ,[DateOfBirth],[Gendor] ,[Address],[Phone] ,[Email] ,[NationalityCountryID] ,[ImagePath])
                         VALUES ( @NationalNo,@FirstName, @SecondName,@ThirdName, @LastName, @DateOfBirth, @Gendor,
@@ -119,7 +118,7 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(ConnectionString);
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = "SELECT *FROM People WHERE PersonID = @PersonID ";
             SqlCommand command = new SqlCommand(query, connection);
@@ -195,7 +194,7 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(ConnectionString);
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = "SELECT * FROM People WHERE NationalNo = @NationalNo";
 
@@ -283,7 +282,7 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            SqlConnection connection = new SqlConnection(ConnectionString);
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = @"UPDATE People
                      SET NationalNo = @NationalNo, FirstName = @FirstName,SecondName = @SecondName, ThirdName = @ThirdName,
@@ -340,7 +339,7 @@ namespace DVLD_DataAccess
         public static bool DeletePerson(int  personID)
         {
             int rowsAffected = 0;
-            SqlConnection connection = new SqlConnection(ConnectionString);
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = "DELETE People WHERE PersonID = @PersonID";
             
@@ -368,7 +367,7 @@ namespace DVLD_DataAccess
         public static bool isPersonExist(string NationalNo)
         {
             bool isExist = false;
-            SqlConnection connection = new SqlConnection(ConnectionString);
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = @"SELECT Found = 1 FROM People WHERE NationalNo = @NationalNo";
                 

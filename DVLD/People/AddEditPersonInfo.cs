@@ -383,5 +383,24 @@ namespace DVLD
         {
            Close();
         }
+
+        private void txtbPhoneNumber_KeyPress(object sender, KeyPressEventArgs e)
+        {
+         
+            if (!char.IsDigit(e.KeyChar) &&
+                !char.IsControl(e.KeyChar) &&
+                e.KeyChar != '+')
+            {
+                e.Handled = true;
+            }
+
+            // Allow only one '+' and only at the beginning
+            if (e.KeyChar == '+' &&
+                (txtbPhoneNumber.SelectionStart != 0 || txtbPhoneNumber.Text.Contains("+")))
+            {
+                e.Handled = true;
+            }
+        }
     }
+    
 }

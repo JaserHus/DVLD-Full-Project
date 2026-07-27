@@ -28,15 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.txtbSearch = new System.Windows.Forms.TextBox();
-            this.cbFindyBy = new System.Windows.Forms.ComboBox();
             this.lblFindBy = new System.Windows.Forms.Label();
             this.btnSearch = new System.Windows.Forms.Button();
             this.btnAddNewPerson = new System.Windows.Forms.Button();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.gbFilter = new System.Windows.Forms.GroupBox();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.ctrlShowPersonInfo1 = new DVLD.People.ctrlShowPersonInfo();
-            this.groupBox1.SuspendLayout();
+            this.cbFilterBy = new System.Windows.Forms.ComboBox();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.gbFilter.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // txtbSearch
@@ -46,28 +49,8 @@
             this.txtbSearch.Name = "txtbSearch";
             this.txtbSearch.Size = new System.Drawing.Size(184, 22);
             this.txtbSearch.TabIndex = 10;
-            // 
-            // cbFindyBy
-            // 
-            this.cbFindyBy.FormattingEnabled = true;
-            this.cbFindyBy.Items.AddRange(new object[] {
-            "None",
-            "Person ID",
-            "National NO",
-            "First Name",
-            "Second Name",
-            "Third Name",
-            "Last Name",
-            "Nationality",
-            "Gendar",
-            "Phone",
-            "Email"});
-            this.cbFindyBy.Location = new System.Drawing.Point(114, 35);
-            this.cbFindyBy.Margin = new System.Windows.Forms.Padding(4);
-            this.cbFindyBy.Name = "cbFindyBy";
-            this.cbFindyBy.Size = new System.Drawing.Size(152, 24);
-            this.cbFindyBy.TabIndex = 8;
-            this.cbFindyBy.SelectedIndexChanged += new System.EventHandler(this.cbFindyBy_SelectedIndexChanged);
+            this.txtbSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbSearch_KeyPress);
+            this.txtbSearch.Validating += new System.ComponentModel.CancelEventHandler(this.txtbSearch_Validating);
             // 
             // lblFindBy
             // 
@@ -89,6 +72,7 @@
             this.btnSearch.Size = new System.Drawing.Size(75, 41);
             this.btnSearch.TabIndex = 11;
             this.btnSearch.UseVisualStyleBackColor = true;
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
             // 
             // btnAddNewPerson
             // 
@@ -99,40 +83,58 @@
             this.btnAddNewPerson.Size = new System.Drawing.Size(75, 41);
             this.btnAddNewPerson.TabIndex = 9;
             this.btnAddNewPerson.UseVisualStyleBackColor = true;
+            this.btnAddNewPerson.Click += new System.EventHandler(this.btnAddNewPerson_Click);
             // 
-            // groupBox1
+            // gbFilter
             // 
-            this.groupBox1.Controls.Add(this.btnSearch);
-            this.groupBox1.Controls.Add(this.txtbSearch);
-            this.groupBox1.Controls.Add(this.btnAddNewPerson);
-            this.groupBox1.Controls.Add(this.cbFindyBy);
-            this.groupBox1.Controls.Add(this.lblFindBy);
-            this.groupBox1.Location = new System.Drawing.Point(23, 49);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(1057, 107);
-            this.groupBox1.TabIndex = 12;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Filter";
+            this.gbFilter.Controls.Add(this.cbFilterBy);
+            this.gbFilter.Controls.Add(this.btnSearch);
+            this.gbFilter.Controls.Add(this.txtbSearch);
+            this.gbFilter.Controls.Add(this.btnAddNewPerson);
+            this.gbFilter.Controls.Add(this.lblFindBy);
+            this.gbFilter.Location = new System.Drawing.Point(23, 49);
+            this.gbFilter.Name = "gbFilter";
+            this.gbFilter.Size = new System.Drawing.Size(1057, 107);
+            this.gbFilter.TabIndex = 12;
+            this.gbFilter.TabStop = false;
+            this.gbFilter.Text = "Filter";
             // 
             // ctrlShowPersonInfo1
             // 
             this.ctrlShowPersonInfo1.ForeColor = System.Drawing.Color.Black;
-            this.ctrlShowPersonInfo1.Location = new System.Drawing.Point(29, 143);
+            this.ctrlShowPersonInfo1.Location = new System.Drawing.Point(23, 171);
             this.ctrlShowPersonInfo1.Name = "ctrlShowPersonInfo1";
             this.ctrlShowPersonInfo1.Size = new System.Drawing.Size(1051, 374);
             this.ctrlShowPersonInfo1.TabIndex = 13;
+            // 
+            // cbFilterBy
+            // 
+            this.cbFilterBy.FormattingEnabled = true;
+            this.cbFilterBy.Items.AddRange(new object[] {
+            "National No",
+            "Person ID"});
+            this.cbFilterBy.Location = new System.Drawing.Point(108, 35);
+            this.cbFilterBy.Name = "cbFilterBy";
+            this.cbFilterBy.Size = new System.Drawing.Size(159, 24);
+            this.cbFilterBy.TabIndex = 14;
+            this.cbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cbFilterBy_SelectedIndexChanged);
+            // 
+            // errorProvider1
+            // 
+            this.errorProvider1.ContainerControl = this;
             // 
             // ctrlPersonCardWithFilter
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.ctrlShowPersonInfo1);
-            this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this.gbFilter);
             this.Name = "ctrlPersonCardWithFilter";
             this.Size = new System.Drawing.Size(1573, 750);
             this.Load += new System.EventHandler(this.ctrlPersonCardWithFilter_Load);
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
+            this.gbFilter.ResumeLayout(false);
+            this.gbFilter.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -141,11 +143,12 @@
 
         private System.Windows.Forms.TextBox txtbSearch;
         private System.Windows.Forms.Button btnAddNewPerson;
-        private System.Windows.Forms.ComboBox cbFindyBy;
         private System.Windows.Forms.Label lblFindBy;
         private System.Windows.Forms.Button btnSearch;
-        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox gbFilter;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private ctrlShowPersonInfo ctrlShowPersonInfo1;
+        private System.Windows.Forms.ComboBox cbFilterBy;
+        private System.Windows.Forms.ErrorProvider errorProvider1;
     }
 }

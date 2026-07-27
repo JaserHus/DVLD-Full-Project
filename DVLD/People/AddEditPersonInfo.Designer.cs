@@ -157,6 +157,7 @@
             this.txtbPhoneNumber.Name = "txtbPhoneNumber";
             this.txtbPhoneNumber.Size = new System.Drawing.Size(164, 22);
             this.txtbPhoneNumber.TabIndex = 75;
+            this.txtbPhoneNumber.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbPhoneNumber_KeyPress);
             this.txtbPhoneNumber.Validating += new System.ComponentModel.CancelEventHandler(this.ValidateEmptyTextBox);
             // 
             // dtpDateOfBirth

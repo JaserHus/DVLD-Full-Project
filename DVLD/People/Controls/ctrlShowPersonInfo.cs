@@ -29,6 +29,7 @@ namespace DVLD.People
         {
             get { return _person; }
         }
+
         public ctrlShowPersonInfo()
         {
             InitializeComponent();
@@ -74,11 +75,11 @@ namespace DVLD.People
 
         public void ResetPersonInfo()
         {
+            lblEditPersonInfo.Enabled = false;
             _PersonID = -1;
             lblPersonID.Text = "[????]";
             lblNationalNo.Text = "[????]";
             lblFullName.Text = "[????]";
-           
             lblGender.Text = "[????]";
             lblEmail.Text = "[????]";
             lblPhone.Text = "[????]";

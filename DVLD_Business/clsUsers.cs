@@ -13,7 +13,7 @@ namespace DVLD_Business
     {
 
         public enum enMode { AddNew = 0, Update = 1 };
-    private enMode _Mode = enMode.AddNew;
+        private enMode _Mode = enMode.AddNew;
 
         public int PersonID { get; set; }
         public int UserID { get; set; }
@@ -33,7 +33,7 @@ namespace DVLD_Business
         }
 
 
-        private clsUsers(int personID, int UserID, string userName, string password, bool isActive)
+        private clsUsers (int UserID,int personID, string userName, string password, bool isActive)
         {
 
 
@@ -64,18 +64,48 @@ namespace DVLD_Business
             return UserDataAccess.UpdateUser(this.UserID, this.PersonID, this.UserName, this.Password, this.IsActive);
         }
 
-        public  bool Save()
+        public static bool DeleteUser(int UserID)
         {
-            switch(_Mode)
+            return UserDataAccess.DeleteUser(UserID);
+        }
+
+        public static clsUsers FindUser(int UserID)
+        {
+            int PersonID = -1;
+            bool IsActive = false;
+            string UserName = "", Password = "";
+            if (UserDataAccess.FindUser(UserID, ref PersonID, ref UserName, ref Password, ref IsActive))
+                return new clsUsers( UserID, PersonID, UserName, Password, IsActive);
+
+            else
+                return null;
+
+      
+        }
+
+        public static bool IsUserExistByPersonID(int PersonID)
+        {
+            return UserDataAccess.IsUserExistByPersonID(PersonID);
+        }
+        // this method will be used to check if the username is available 
+        public static bool IsUserExistByUserName(string UserName)
+        {
+            return UserDataAccess.IsUserExistByUserName(UserName);
+        }
+
+
+        public bool Save()
+        {
+            switch (_Mode)
             {
                 case enMode.AddNew:
                     {
                         _Mode = enMode.AddNew;
                         return _AddNewUser();
                     }
-                    case enMode.Update:
+                case enMode.Update:
                     {
-                       
+
                         return _UpdateUSer();
                     }
 

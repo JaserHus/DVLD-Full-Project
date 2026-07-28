@@ -52,7 +52,7 @@ namespace DVLD
 
             if (_Mode == enMode.AddNew)
             {
-                lblTitle.Text = "Add New Person";
+                lblTitle.Text = "Add New Person"; 
                 _Person = new clsPerson();
             }
             else
@@ -400,6 +400,11 @@ namespace DVLD
             {
                 e.Handled = true;
             }
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
         }
     }
     

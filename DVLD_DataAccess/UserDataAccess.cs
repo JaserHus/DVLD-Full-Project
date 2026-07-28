@@ -32,13 +32,13 @@ namespace DVLD_DataAccess
                 {
                     dtUsers.Load(reader);
                 }
-                
-                    reader.Close();
+
+                reader.Close();
 
             }
             catch (Exception ex)
             {
-               Console.WriteLine("ERROR: " + ex.Message);
+                Console.WriteLine("ERROR: " + ex.Message);
             }
             finally
             {
@@ -47,7 +47,7 @@ namespace DVLD_DataAccess
             return dtUsers;
         }
 
-        public static int AddNewUser(int PersonID,string UserName, string Password, bool isActive )
+        public static int AddNewUser(int PersonID, string UserName, string Password, bool isActive)
         {
             int UserID = -1;
 
@@ -79,7 +79,7 @@ namespace DVLD_DataAccess
             }
             return UserID;
         }
-        public static bool UpdateUser(int PersonID, int UserID, string UserName, string Password, bool isActive)
+        public static bool UpdateUser(int UserID, int PersonID, string UserName, string Password, bool isActive)
         {
             int rowsAffected = 0;
             bool isUpdated = false;
@@ -135,19 +135,19 @@ namespace DVLD_DataAccess
             return isDeleted;
         }
 
-       public static bool FindUser(int UserID,ref int PersonID,  ref string UserName, ref string Password, ref bool IsActive)
+        public static bool FindUser(int UserID, ref int PersonID, ref string UserName, ref string Password, ref bool IsActive)
         {
             bool isFound = false;
             SqlConnection Connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
-            string query = @" SELECT * FROM Users WHERE UserID = @ UserID;";
-            SqlCommand command = new SqlCommand (query,Connection);
+            string query = @" SELECT * FROM Users WHERE UserID = @UserID;";
+            SqlCommand command = new SqlCommand(query, Connection);
 
             command.Parameters.AddWithValue("UserID", UserID);
 
             try
             {
                 Connection.Open();
-               SqlDataReader reader = command.ExecuteReader();
+                SqlDataReader reader = command.ExecuteReader();
 
                 if (reader.Read())
                 {
@@ -161,10 +161,10 @@ namespace DVLD_DataAccess
                 }
                 else
                     isFound = false;
-                
-                   
+
+
             }
-            catch(Exception ex) 
+            catch (Exception ex)
             {
                 Console.WriteLine("ERROR" + ex);
             }
@@ -174,9 +174,76 @@ namespace DVLD_DataAccess
             }
             return isFound;
         }
+
+        //this method will be used to check if the person is already exist as user
+        public static bool IsUserExistByPersonID(int PersonID) 
+        {
+            bool isFound = false;
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = "SELECT found = 1 FROM  Users WHERE PersonID = @PersonID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@PersonID", PersonID);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                isFound = reader.HasRows;
+                reader.Close();
+            }
+
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+
+        }
+
+            
+        //this method will be used to check if the username was taken
+        public static bool IsUserExistByUserName(string UserName)
+        {
+            bool isFound = false;
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = "SELECT found = 1 FROM  Users WHERE UserName = @UserName";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@UserName", UserName);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                isFound = reader.HasRows;
+                reader.Close();
+            }
+
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+
+        }
+
     }
 
-   
 }
 
 

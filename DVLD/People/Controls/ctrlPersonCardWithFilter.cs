@@ -53,6 +53,7 @@ namespace DVLD.People
                 gbFilter.Enabled = _FilterEnabled;
             }
         }
+
         public ctrlPersonCardWithFilter()
         {
             InitializeComponent();
@@ -63,6 +64,7 @@ namespace DVLD.People
         {
             get { return ctrlShowPersonInfo1.PersonID; }
         }
+
 
         public clsPerson SelectedPerson
         {
@@ -129,13 +131,7 @@ namespace DVLD.People
 
         private void txtbSearch_Validating(object sender, CancelEventArgs e)
         {
-            if(string.IsNullOrEmpty(txtbSearch.Text.Trim()))
-            {
-                e.Cancel = true;
-                errorProvider1.SetError(txtbSearch, "This field is required");
-            }
-            else
-                errorProvider1.SetError(txtbSearch, null);
+           
         }
 
         private void btnAddNewPerson_Click(object sender, EventArgs e)
@@ -162,6 +158,11 @@ namespace DVLD.People
             }
             if (cbFilterBy.Text == "Person ID")
                 e.Handled = !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar);
+        }
+
+        private void txtbSearch_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

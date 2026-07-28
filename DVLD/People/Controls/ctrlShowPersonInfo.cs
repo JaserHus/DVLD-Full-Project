@@ -106,6 +106,7 @@ namespace DVLD.People
         private void _FillPersonInfo()
         {
             lblEditPersonInfo.Enabled = true;
+            _PersonID = _person.PersonID;
             lblPersonID.Text = _person.PersonID.ToString();
             lblNationalNo.Text = _person.NationalNo;
             lblFullName.Text = $"{_person.FirstName} {_person.SecondName} {_person.ThirdName} {_person.LastName}";

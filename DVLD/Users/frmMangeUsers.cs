@@ -151,5 +151,44 @@ namespace DVLD.Users
         {
             MessageBox.Show("Phone Call functionality is not implemented yet.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void btnAddNewUser_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateUser frmAddUpdateUser = new frmAddUpdateUser();
+            frmAddUpdateUser.ShowDialog();
+            _ShowAllUsers();
+        }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateUser frm = new frmAddUpdateUser((int)dgvUsers.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+            _ShowAllUsers();
+
+        }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are You Sure You Want To Delete [" + dgvUsers.CurrentRow.Cells[0].Value + "] " , "Confirm", MessageBoxButtons.OKCancel) == DialogResult.OK)
+            {
+                if (clsUsers.DeleteUser((int)dgvUsers.CurrentRow.Cells[0].Value))
+                {
+                    MessageBox.Show("User Deleted Successfully.");
+                   _ShowAllUsers() ;
+                }
+
+                else
+                    MessageBox.Show("User is not deleted.");
+            }
+
+
+        }
+
+        private void addNewUserToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateUser frmAddUpdateUser = new frmAddUpdateUser();
+            frmAddUpdateUser.ShowDialog();
+            _ShowAllUsers();
+        }
     }
 }

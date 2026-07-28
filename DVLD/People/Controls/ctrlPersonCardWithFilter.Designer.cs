@@ -34,9 +34,9 @@
             this.btnSearch = new System.Windows.Forms.Button();
             this.btnAddNewPerson = new System.Windows.Forms.Button();
             this.gbFilter = new System.Windows.Forms.GroupBox();
+            this.cbFilterBy = new System.Windows.Forms.ComboBox();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.ctrlShowPersonInfo1 = new DVLD.People.ctrlShowPersonInfo();
-            this.cbFilterBy = new System.Windows.Forms.ComboBox();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.gbFilter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
@@ -49,6 +49,7 @@
             this.txtbSearch.Name = "txtbSearch";
             this.txtbSearch.Size = new System.Drawing.Size(184, 22);
             this.txtbSearch.TabIndex = 10;
+            this.txtbSearch.TextChanged += new System.EventHandler(this.txtbSearch_TextChanged);
             this.txtbSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbSearch_KeyPress);
             this.txtbSearch.Validating += new System.ComponentModel.CancelEventHandler(this.txtbSearch_Validating);
             // 
@@ -99,14 +100,6 @@
             this.gbFilter.TabStop = false;
             this.gbFilter.Text = "Filter";
             // 
-            // ctrlShowPersonInfo1
-            // 
-            this.ctrlShowPersonInfo1.ForeColor = System.Drawing.Color.Black;
-            this.ctrlShowPersonInfo1.Location = new System.Drawing.Point(23, 171);
-            this.ctrlShowPersonInfo1.Name = "ctrlShowPersonInfo1";
-            this.ctrlShowPersonInfo1.Size = new System.Drawing.Size(1051, 374);
-            this.ctrlShowPersonInfo1.TabIndex = 13;
-            // 
             // cbFilterBy
             // 
             this.cbFilterBy.FormattingEnabled = true;
@@ -118,6 +111,14 @@
             this.cbFilterBy.Size = new System.Drawing.Size(159, 24);
             this.cbFilterBy.TabIndex = 14;
             this.cbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cbFilterBy_SelectedIndexChanged);
+            // 
+            // ctrlShowPersonInfo1
+            // 
+            this.ctrlShowPersonInfo1.ForeColor = System.Drawing.Color.Black;
+            this.ctrlShowPersonInfo1.Location = new System.Drawing.Point(23, 171);
+            this.ctrlShowPersonInfo1.Name = "ctrlShowPersonInfo1";
+            this.ctrlShowPersonInfo1.Size = new System.Drawing.Size(1051, 374);
+            this.ctrlShowPersonInfo1.TabIndex = 13;
             // 
             // errorProvider1
             // 

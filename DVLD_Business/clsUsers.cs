@@ -93,6 +93,11 @@ namespace DVLD_Business
             return UserDataAccess.IsUserExistByUserName(UserName);
         }
 
+        //this method in case update mode, it checks if the username exists with the other users.
+        public static bool IsUserExistByUserName(string UserName, int UserID)
+        {
+            return UserDataAccess.IsUserExistByUserName(UserName, UserID);
+        }
 
         public bool Save()
         {
@@ -109,6 +114,15 @@ namespace DVLD_Business
                         return _UpdateUSer();
                     }
 
+            }
+            return false;
+        }
+
+        public bool ChangePassword(string NewPassword)
+        {
+            if(UserDataAccess.ChangePassword(this.UserID, NewPassword))
+            {
+                return true;
             }
             return false;
         }

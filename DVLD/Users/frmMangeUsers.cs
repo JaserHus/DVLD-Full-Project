@@ -139,6 +139,8 @@ namespace DVLD.Users
 
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            frmShowUserDetails frm = new frmShowUserDetails((int)dgvUsers.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
 
         }
 
@@ -188,6 +190,13 @@ namespace DVLD.Users
         {
             frmAddUpdateUser frmAddUpdateUser = new frmAddUpdateUser();
             frmAddUpdateUser.ShowDialog();
+            _ShowAllUsers();
+        }
+
+        private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmChangePasswrod frm = new frmChangePasswrod((int) dgvUsers.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
             _ShowAllUsers();
         }
     }

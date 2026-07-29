@@ -82,7 +82,7 @@ namespace DVLD_DataAccess
         public static bool UpdateUser(int UserID, int PersonID, string UserName, string Password, bool isActive)
         {
             int rowsAffected = 0;
-            bool isUpdated = false;
+
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
             string query = @"UPDATE Users SET PersonID = @PersonID, UserName = @UserName, Password = @Password, IsActive = @IsActive WHERE UserID = @UserID";
 
@@ -97,7 +97,7 @@ namespace DVLD_DataAccess
             {
                 connection.Open();
                 rowsAffected = command.ExecuteNonQuery();
-                isUpdated = rowsAffected > 0;
+
             }
             catch (Exception ex)
             {
@@ -107,7 +107,7 @@ namespace DVLD_DataAccess
             {
                 connection.Close();
             }
-            return isUpdated;
+            return (rowsAffected > 0);
         }
 
         public static bool DeleteUser(int UserID)
@@ -176,7 +176,7 @@ namespace DVLD_DataAccess
         }
 
         //this method will be used to check if the person is already exist as user
-        public static bool IsUserExistByPersonID(int PersonID) 
+        public static bool IsUserExistByPersonID(int PersonID)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
@@ -208,7 +208,7 @@ namespace DVLD_DataAccess
 
         }
 
-            
+
         //this method will be used to check if the username was taken
         public static bool IsUserExistByUserName(string UserName)
         {
@@ -239,6 +239,70 @@ namespace DVLD_DataAccess
             }
 
             return isFound;
+
+        }
+
+        public static bool IsUserExistByUserName(string UserName, int UserID)
+        {
+            bool isFound = false;
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = "SELECT * FROM Users WHERE UserName = @UserName AND UserID <> @UserID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@UserName", UserName);
+            command.Parameters.AddWithValue("@UserID", UserID);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                isFound = reader.HasRows;
+                reader.Close();
+            }
+
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+
+        }
+
+        public static bool ChangePassword(int UserID, string NewPassword)
+        {
+            int rowAffected = 0;
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = "UPDATE Users SET Password = @NewPassword WHERE UserID = @UserID;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@NewPassword", NewPassword);
+            command.Parameters.AddWithValue("@UserID", UserID);
+
+
+            try
+            {
+                connection.Open();
+                rowAffected = command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("ERROR: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return (rowAffected > 0);
 
         }
 

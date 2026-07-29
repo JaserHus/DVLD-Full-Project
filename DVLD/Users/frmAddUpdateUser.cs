@@ -33,6 +33,7 @@ namespace DVLD.Users
             InitializeComponent();
             _UserID = UserID;
             _Mode = enMode.Update;
+            ctrlPersonCardWithFilter1.FilterEnabled = false;
         }
 
 
@@ -97,7 +98,7 @@ namespace DVLD.Users
             {
                 isValid = false;
                 errorProvider1.SetError(txbUserName, "UserName is Required");
-
+                txbUserName.Focus();
             }
             else if (txbUserName.Text.Length < 4)
             {
@@ -109,15 +110,27 @@ namespace DVLD.Users
 
 
             //in case New user, check first if it is valid then, check if the userName already exist.
-            if (isValid && _Mode == enMode.AddNew)
+            if (isValid)
             {
-                if (clsUsers.IsUserExistByUserName(txbUserName.Text.Trim()))
+                if ( _Mode == enMode.AddNew)
                 {
-                    isValid = false;
-                    errorProvider1.SetError(txbUserName, "UserName is Not vailiable, Choose another one");
+                    if (clsUsers.IsUserExistByUserName(txbUserName.Text.Trim()))
+                    {
+                        isValid = false;
+                        errorProvider1.SetError(txbUserName, "UserName is Not vailiable, Choose another one");
+                    }
+                }
+                else
+                {
+                    if (clsUsers.IsUserExistByUserName(txbUserName.Text.Trim(), _User.UserID))
+                    {
+                        isValid = false;
+                        errorProvider1.SetError(txbUserName, "UserName is Not availiable, Choose another one");
+                    }
+
                 }
             }
-            return isValid;
+                return isValid;
         }
 
         private bool _ValidatePassword()
@@ -131,6 +144,7 @@ namespace DVLD.Users
             if (string.IsNullOrWhiteSpace(Password))
             {
                 errorProvider1.SetError(txtbPassword, "Password is required.");
+                txtbPassword.Focus();
                 isValid = false;
             }
             else if (Password.Length < 4) // should not be less than 4 chars
@@ -152,6 +166,7 @@ namespace DVLD.Users
             else if (Password != ConfirmPassword)
             {
                 errorProvider1.SetError(txtbConfirmPass,  "Passwords do not match.");
+                txtbConfirmPass.Focus();
                 isValid = false;
             }
             else
@@ -211,6 +226,7 @@ namespace DVLD.Users
             if(!_ValidateUserInput())
             {
                 MessageBox.Show("Please correct the highlighted errors.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                tabControl1.SelectedTab = tbLoginInfo;
 
                 return;
             }
@@ -257,6 +273,21 @@ namespace DVLD.Users
         }
 
         private void txbUserName_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtbPassword_TextChanged(object sender, EventArgs e)
+        {
+            txtbPassword.UseSystemPasswordChar = true;
+        }
+
+        private void txtbConfirmPass_TextChanged(object sender, EventArgs e)
+        {
+            txtbConfirmPass.UseSystemPasswordChar = true;
+        }
+
+        private void ctrlPersonCardWithFilter1_Load_1(object sender, EventArgs e)
         {
 
         }

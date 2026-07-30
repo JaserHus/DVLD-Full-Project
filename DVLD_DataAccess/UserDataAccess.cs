@@ -135,7 +135,7 @@ namespace DVLD_DataAccess
             return isDeleted;
         }
 
-        public static bool FindUser(int UserID, ref int PersonID, ref string UserName, ref string Password, ref bool IsActive)
+        public static bool FindUserByUserID(int UserID, ref int PersonID, ref string UserName, ref string Password, ref bool IsActive)
         {
             bool isFound = false;
             SqlConnection Connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
@@ -154,6 +154,46 @@ namespace DVLD_DataAccess
                     isFound = true;
                     PersonID = (int)reader["PersonID"];
                     UserName = (string)reader["UserName"];
+                    Password = (string)reader["Password"];
+                    IsActive = (bool)reader["IsActive"];
+
+
+                }
+                else
+                    isFound = false;
+
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("ERROR" + ex);
+            }
+            finally
+            {
+                Connection.Close();
+            }
+            return isFound;
+        }
+
+        public static bool FindUserByUserName(ref int UserID, ref int PersonID,  string UserName, ref string Password, ref bool IsActive)
+        {
+            bool isFound = false;
+            SqlConnection Connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
+            string query = @" SELECT * FROM Users WHERE UserName = @UserName;";
+            SqlCommand command = new SqlCommand(query, Connection);
+
+            command.Parameters.AddWithValue("@UserName", UserName);
+
+            try
+            {
+                Connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    isFound = true;
+                    UserID = (int)reader["UserID"];
+                    PersonID = (int)reader["PersonID"];
                     Password = (string)reader["Password"];
                     IsActive = (bool)reader["IsActive"];
 

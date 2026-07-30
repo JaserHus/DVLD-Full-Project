@@ -100,11 +100,7 @@ namespace DVLD.Users
                 errorProvider1.SetError(txbUserName, "UserName is Required");
                 txbUserName.Focus();
             }
-            else if (txbUserName.Text.Length < 4)
-            {
-                errorProvider1.SetError(txbUserName, "Username must be at least 4 characters.");
-                isValid = false;
-            }
+            
             else
                 errorProvider1.SetError(txbUserName, "");
 

@@ -74,7 +74,7 @@ namespace DVLD_Business
             int PersonID = -1;
             bool IsActive = false;
             string UserName = "", Password = "";
-            if (UserDataAccess.FindUser(UserID, ref PersonID, ref UserName, ref Password, ref IsActive))
+            if (UserDataAccess.FindUserByUserID(UserID, ref PersonID, ref UserName, ref Password, ref IsActive))
                 return new clsUsers( UserID, PersonID, UserName, Password, IsActive);
 
             else
@@ -82,7 +82,17 @@ namespace DVLD_Business
 
       
         }
+        public static clsUsers FindUser(string UserName)
+        {
+            int PersonID = -1, UserID = -1;
+            bool IsActive = false;
+            string  Password = "";
+            if (UserDataAccess.FindUserByUserName(ref UserID, ref PersonID, UserName, ref Password, ref IsActive))
+                return new clsUsers(UserID, PersonID, UserName, Password, IsActive);
 
+            else
+                return null;
+        }
         public static bool IsUserExistByPersonID(int PersonID)
         {
             return UserDataAccess.IsUserExistByPersonID(PersonID);
@@ -127,5 +137,16 @@ namespace DVLD_Business
             return false;
         }
 
+        public static  clsUsers Login(string UserName, string Password)
+        {
+            clsUsers User = FindUser(UserName);
+             
+            if (User != null && (User.Password == Password ))
+            {
+                return User;
+            }
+            return null;
+
+        }
     }
 }

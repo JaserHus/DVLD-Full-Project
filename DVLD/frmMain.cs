@@ -1,4 +1,5 @@
-﻿using DVLD.Login;
+﻿using DVLD.Global_Classes;
+using DVLD.Login;
 using DVLD.People;
 using DVLD.Users;
 using System;
@@ -15,17 +16,17 @@ namespace DVLD
 {
     public partial class frmMain : Form
     {
-        private int _UserID = -1;
+        frmLogin _frmLogin;
 
         public frmMain()
         {
             InitializeComponent();
         }
 
-        public frmMain(int UserID)
+        public frmMain(frmLogin frm)
         {
             InitializeComponent();
-            _UserID = UserID;
+            _frmLogin = frm;
         }
 
         private void btnPeople_Click(object sender, EventArgs e)
@@ -58,7 +59,7 @@ namespace DVLD
 
         private void currentUserInfoToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmShowUserDetails frm = new frmShowUserDetails(_UserID);
+            frmShowUserDetails frm = new frmShowUserDetails(clsGlobal.currentUser.UserID);
             frm.ShowDialog();
         }
 
@@ -69,22 +70,26 @@ namespace DVLD
 
         private void currentUserInfoToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
-            frmShowUserDetails frm = new frmShowUserDetails(_UserID);
+            frmShowUserDetails frm = new frmShowUserDetails(clsGlobal.currentUser.UserID);
             frm.ShowDialog();
         }
 
         private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmChangePasswrod frm = new frmChangePasswrod(_UserID);
+            frmChangePasswrod frm = new frmChangePasswrod(clsGlobal.currentUser.UserID);
             frm.ShowDialog();
         }
 
         private void signoutToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmLogin frm = new frmLogin();
-            this.Hide();
-            frm.ShowDialog();
+            clsGlobal.currentUser = null;
+            _frmLogin.Show();
             this.Close();
+        }
+
+        private void accountSettingToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+
         }
     }
 }

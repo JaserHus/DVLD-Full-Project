@@ -32,5 +32,10 @@ namespace DVLD.Users
         {
             ctrlUserCard1.LoadUserInfo(_UserID);
         }
+
+        private void frmShowUserDetails_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

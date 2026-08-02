@@ -14,7 +14,7 @@ namespace DVLD.Users
     public partial class frmChangePasswrod : Form
     {
         private int _UserID = -1;
-        private clsUsers _User;
+        private clsUser _User;
 
         public frmChangePasswrod()
         {

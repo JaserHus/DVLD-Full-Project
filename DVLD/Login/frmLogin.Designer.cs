@@ -34,20 +34,20 @@
             this.lblName = new System.Windows.Forms.Label();
             this.txtbUsername = new System.Windows.Forms.TextBox();
             this.txtbPassword = new System.Windows.Forms.TextBox();
-            this.chbRememberME = new System.Windows.Forms.CheckBox();
+            this.chkRememberMe = new System.Windows.Forms.CheckBox();
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel2 = new System.Windows.Forms.Panel();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnLogin = new System.Windows.Forms.Button();
             this.PicNationalNo = new System.Windows.Forms.PictureBox();
             this.picGender = new System.Windows.Forms.PictureBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PicNationalNo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picGender)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // lblNationalNo
@@ -112,18 +112,18 @@
             this.txtbPassword.Name = "txtbPassword";
             this.txtbPassword.Size = new System.Drawing.Size(200, 22);
             this.txtbPassword.TabIndex = 64;
-            this.txtbPassword.TextChanged += new System.EventHandler(this.txtbPassword_TextChanged);
+            this.txtbPassword.UseSystemPasswordChar = true;
             // 
-            // chbRememberME
+            // chkRememberMe
             // 
-            this.chbRememberME.AutoSize = true;
-            this.chbRememberME.Font = new System.Drawing.Font("Microsoft Tai Le", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chbRememberME.Location = new System.Drawing.Point(299, 319);
-            this.chbRememberME.Name = "chbRememberME";
-            this.chbRememberME.Size = new System.Drawing.Size(150, 26);
-            this.chbRememberME.TabIndex = 65;
-            this.chbRememberME.Text = "Remember Me";
-            this.chbRememberME.UseVisualStyleBackColor = true;
+            this.chkRememberMe.AutoSize = true;
+            this.chkRememberMe.Font = new System.Drawing.Font("Microsoft Tai Le", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkRememberMe.Location = new System.Drawing.Point(299, 319);
+            this.chkRememberMe.Name = "chkRememberMe";
+            this.chkRememberMe.Size = new System.Drawing.Size(150, 26);
+            this.chkRememberMe.TabIndex = 65;
+            this.chkRememberMe.Text = "Remember Me";
+            this.chkRememberMe.UseVisualStyleBackColor = true;
             // 
             // label1
             // 
@@ -146,12 +146,22 @@
             this.panel1.Size = new System.Drawing.Size(552, 558);
             this.panel1.TabIndex = 68;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::DVLD.Properties.Resources.Login;
+            this.pictureBox1.Location = new System.Drawing.Point(3, 0);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(549, 555);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
+            // 
             // panel2
             // 
             this.panel2.Controls.Add(this.btnClose);
             this.panel2.Controls.Add(this.label1);
             this.panel2.Controls.Add(this.btnLogin);
-            this.panel2.Controls.Add(this.chbRememberME);
+            this.panel2.Controls.Add(this.chkRememberMe);
             this.panel2.Controls.Add(this.txtbPassword);
             this.panel2.Controls.Add(this.txtbUsername);
             this.panel2.Controls.Add(this.PicNationalNo);
@@ -164,6 +174,7 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(643, 558);
             this.panel2.TabIndex = 69;
+            this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
             // 
             // btnClose
             // 
@@ -214,16 +225,6 @@
             this.picGender.TabIndex = 22;
             this.picGender.TabStop = false;
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::DVLD.Properties.Resources.Login;
-            this.pictureBox1.Location = new System.Drawing.Point(3, 0);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(549, 555);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
-            // 
             // frmLogin
             // 
             this.AcceptButton = this.btnLogin;
@@ -236,12 +237,13 @@
             this.Name = "frmLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmLogin";
+            this.Load += new System.EventHandler(this.frmLogin_Load);
             this.panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PicNationalNo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picGender)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -255,7 +257,7 @@
         private System.Windows.Forms.Label lblName;
         private System.Windows.Forms.TextBox txtbUsername;
         private System.Windows.Forms.TextBox txtbPassword;
-        private System.Windows.Forms.CheckBox chbRememberME;
+        private System.Windows.Forms.CheckBox chkRememberMe;
         private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel panel1;

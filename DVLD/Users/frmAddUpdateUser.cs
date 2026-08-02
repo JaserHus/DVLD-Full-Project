@@ -20,7 +20,7 @@ namespace DVLD.Users
 
 
         private int _UserID = -1;
-        clsUsers _User;
+        clsUser _User;
 
         public frmAddUpdateUser()
         {
@@ -43,12 +43,16 @@ namespace DVLD.Users
             if (_Mode == enMode.AddNew)
             {
                 lblTitle.Text = "Add New User";
-                _User = new clsUsers();
+                _User = new clsUser();
+                btnSave.Enabled = true;
+
 
             }
             else
             {
                 lblTitle.Text = "Update User";
+                
+                btnSave.Enabled = true;
             }
 
             txbUserName.Text = "";
@@ -63,7 +67,7 @@ namespace DVLD.Users
         private void _LoadUserInfo()
         {
            
-            _User = clsUsers.FindUser(_UserID);
+            _User = clsUser.FindUser(_UserID);
             if (_User == null)
             {
                 MessageBox.Show("No User With User ID " + _UserID, " User Not Found", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
@@ -110,7 +114,7 @@ namespace DVLD.Users
             {
                 if ( _Mode == enMode.AddNew)
                 {
-                    if (clsUsers.IsUserExistByUserName(txbUserName.Text.Trim()))
+                    if (clsUser.IsUserExistByUserName(txbUserName.Text.Trim()))
                     {
                         isValid = false;
                         errorProvider1.SetError(txbUserName, "UserName is Not vailiable, Choose another one");
@@ -118,7 +122,7 @@ namespace DVLD.Users
                 }
                 else
                 {
-                    if (clsUsers.IsUserExistByUserName(txbUserName.Text.Trim(), _User.UserID))
+                    if (clsUser.IsUserExistByUserName(txbUserName.Text.Trim(), _User.UserID))
                     {
                         isValid = false;
                         errorProvider1.SetError(txbUserName, "UserName is Not availiable, Choose another one");
@@ -195,11 +199,7 @@ namespace DVLD.Users
 
         }
 
-        private void label8_Click(object sender, EventArgs e)
-        {
-
-        }
-
+       
         private void btnNext_Click(object sender, EventArgs e)
         {
             if (ctrlPersonCardWithFilter1.PersonID == -1)
@@ -207,7 +207,7 @@ namespace DVLD.Users
                 MessageBox.Show("Please select a person first.");
                 return;
             }
-            if(_Mode == enMode.AddNew && clsUsers.IsUserExistByPersonID(ctrlPersonCardWithFilter1.PersonID))
+            if(_Mode == enMode.AddNew && clsUser.IsUserExistByPersonID(ctrlPersonCardWithFilter1.PersonID))
             {
                 MessageBox.Show("The selected person already has a user account.", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -263,29 +263,12 @@ namespace DVLD.Users
             this.Close();
         }
 
-        private void txbUserName_Validating(object sender, CancelEventArgs e)
-        {
-            
-        }
+       
 
-        private void txbUserName_TextChanged(object sender, EventArgs e)
-        {
+       
 
-        }
+       
 
-        private void txtbPassword_TextChanged(object sender, EventArgs e)
-        {
-            txtbPassword.UseSystemPasswordChar = true;
-        }
-
-        private void txtbConfirmPass_TextChanged(object sender, EventArgs e)
-        {
-            txtbConfirmPass.UseSystemPasswordChar = true;
-        }
-
-        private void ctrlPersonCardWithFilter1_Load_1(object sender, EventArgs e)
-        {
-
-        }
+       
     }
 }

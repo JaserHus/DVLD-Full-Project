@@ -63,6 +63,7 @@
             this.Controls.Add(this.ctrlUserCard1);
             this.Name = "frmShowUserDetails";
             this.Text = "frmShowUserDetails";
+            this.Load += new System.EventHandler(this.frmShowUserDetails_Load);
             this.ResumeLayout(false);
 
         }

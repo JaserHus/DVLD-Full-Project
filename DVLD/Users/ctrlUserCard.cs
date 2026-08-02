@@ -16,13 +16,13 @@ namespace DVLD.Users
 
         private int _UserID = -1;
 
-        clsUsers _User;
+        clsUser _User;
         public int UserID
         {
             get { return _UserID; }
         }
 
-        public clsUsers SelectedUser
+        public clsUser SelectedUser
         {
             get { return _User; }
         }
@@ -42,7 +42,7 @@ namespace DVLD.Users
         public void LoadUserInfo(int UserID)
         {
             _UserID = UserID;
-            _User = clsUsers.FindUser(_UserID);
+            _User = clsUser.FindUser(_UserID);
             if( _User == null )
             {
                 MessageBox.Show("No User Found With User ID [ " + _UserID + " ]", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -50,12 +50,13 @@ namespace DVLD.Users
             }
 
             _FillUserInfo();
-            ctrlShowPersonInfo1.LoadPersonData(_User.PersonID);
+            
 
         }
 
         private void _FillUserInfo()
         {
+            ctrlShowPersonInfo1.LoadPersonData(_User.PersonID);
             _UserID = _User.UserID;
             lblUserID.Text = _User.UserID.ToString();
             lblUserName.Text = _User.UserName;

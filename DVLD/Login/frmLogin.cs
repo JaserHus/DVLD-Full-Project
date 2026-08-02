@@ -1,4 +1,5 @@
-﻿using DVLD_Business;
+﻿using DVLD.Global_Classes;
+using DVLD_Business;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,25 +14,20 @@ namespace DVLD.Login
 {
     public partial class frmLogin : Form
     {
-        clsUsers User;
-        private int _UserID = -1;
 
-        public int UserID
-        {
-            get { return _UserID; }
-        }
+
 
         public frmLogin()
         {
             InitializeComponent();
         }
 
-        
+
         private bool _Login()
         {
             string username = txtbUsername.Text.Trim();
             string password = txtbPassword.Text;
-            User = clsUsers.Login(username, password);
+            clsUser User = clsUser.Login(username, password);
 
             if (User == null)
             {
@@ -41,38 +37,75 @@ namespace DVLD.Login
 
             if (!User.IsActive)
             {
-                MessageBox.Show("Your account is deactivated, Please contact the admin.","Deactivated", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Your account is deactivated, Please contact the admin.", "Deactivated", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
-            _UserID = User.UserID;
+
+
+            if (chkRememberMe.Checked)
+            {
+                //store username and password
+                clsGlobal.RememberUsernameAndPassword(txtbUsername.Text.Trim(), txtbPassword.Text.Trim());
+
+            }
+            else
+            {
+                //store empty username and password
+                clsGlobal.RememberUsernameAndPassword("", "");
+
+            }
+
+            clsGlobal.currentUser = User;
+            this.Hide();
+            frmMain frm = new frmMain(this);
+            frm.ShowDialog();
+          
             return true;
+
         }
 
         private void txtbUsername_TextChanged(object sender, EventArgs e)
         {
-            
+
         }
 
-        private void txtbPassword_TextChanged(object sender, EventArgs e)
-        {
-            txtbPassword.UseSystemPasswordChar = true;
-        }
+      
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            if(!_Login())
+            if (!_Login())
             {
                 return;
             }
-            frmMain frm = new frmMain(User.UserID);
-            this.Hide();
-            frm.ShowDialog();
-            this.Close();
+          
+           
+
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void frmLogin_Load(object sender, EventArgs e)
+        {
+           
+            string username = "", password = "";
+
+            if (clsGlobal.GetStoredCredential(ref username, ref password))
+            {
+                txtbUsername.Text = username;
+                txtbPassword.Text = password;
+                chkRememberMe.Checked = true;
+
+            }
+            else
+                chkRememberMe.Checked = false;
         }
     }
 }

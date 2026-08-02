@@ -1,4 +1,6 @@
-﻿using DVLD_Business;
+﻿using DVLD.Global_Classes;
+using DVLD.Login;
+using DVLD_Business;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -24,7 +26,7 @@ namespace DVLD.Users
       
         private void _ShowAllUsers()
         {
-            _dtUsers = clsUsers.GetAllUsers();
+            _dtUsers = clsUser.GetAllUsers();
             dgvUsers.DataSource = _dtUsers;
           
             lblRecordsCount.Text = _dtUsers.Rows.Count.ToString();
@@ -171,9 +173,18 @@ namespace DVLD.Users
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are You Sure You Want To Delete [" + dgvUsers.CurrentRow.Cells[0].Value + "] " , "Confirm", MessageBoxButtons.OKCancel) == DialogResult.OK)
+
+            int userID = (int)dgvUsers.CurrentRow.Cells[0].Value;
+            if (userID == clsGlobal.currentUser.UserID)
             {
-                if (clsUsers.DeleteUser((int)dgvUsers.CurrentRow.Cells[0].Value))
+                MessageBox.Show("Can't Delete this user, because it is the current user.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                _ShowAllUsers();
+                return;
+            }
+
+            if (MessageBox.Show("Are You Sure You Want To Delete [" + userID+ "] ", "Confirm", MessageBoxButtons.OKCancel) == DialogResult.OK)
+            {
+                if (clsUser.DeleteUser(userID))
                 {
                     MessageBox.Show("User Deleted Successfully.");
                    _ShowAllUsers() ;

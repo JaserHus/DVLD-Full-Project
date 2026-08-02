@@ -9,35 +9,37 @@ using DVLD_DataAccess;
 
 namespace DVLD_Business
 {
-    public class clsUsers
+    public class clsUser
     {
 
         public enum enMode { AddNew = 0, Update = 1 };
         private enMode _Mode = enMode.AddNew;
 
         public int PersonID { get; set; }
+        public clsPerson PersonInfo;
         public int UserID { get; set; }
         public string UserName { get; set; }
         public string Password { get; set; }
         public bool IsActive { get; set; }
 
-        public clsUsers()
+        public clsUser()
         {
 
             this.PersonID = -1;
             this.UserID = -1;
             this.UserName = "";
             this.Password = "";
-            this.IsActive = false;
+            this.IsActive = true;
             _Mode = enMode.AddNew;
         }
 
 
-        private clsUsers (int UserID,int personID, string userName, string password, bool isActive)
+        private clsUser (int UserID,int personID, string userName, string password, bool isActive)
         {
 
 
             this.PersonID = personID;
+            this.PersonInfo = clsPerson.FindPerson(PersonID);
             this.UserID = UserID;
             this.UserName = userName;
             this.Password = password;
@@ -69,26 +71,26 @@ namespace DVLD_Business
             return UserDataAccess.DeleteUser(UserID);
         }
 
-        public static clsUsers FindUser(int UserID)
+        public static clsUser FindUser(int UserID)
         {
             int PersonID = -1;
             bool IsActive = false;
             string UserName = "", Password = "";
             if (UserDataAccess.FindUserByUserID(UserID, ref PersonID, ref UserName, ref Password, ref IsActive))
-                return new clsUsers( UserID, PersonID, UserName, Password, IsActive);
+                return new clsUser( UserID, PersonID, UserName, Password, IsActive);
 
             else
                 return null;
 
       
         }
-        public static clsUsers FindUser(string UserName)
+        public static clsUser FindUser(string UserName)
         {
             int PersonID = -1, UserID = -1;
             bool IsActive = false;
             string  Password = "";
             if (UserDataAccess.FindUserByUserName(ref UserID, ref PersonID, UserName, ref Password, ref IsActive))
-                return new clsUsers(UserID, PersonID, UserName, Password, IsActive);
+                return new clsUser(UserID, PersonID, UserName, Password, IsActive);
 
             else
                 return null;
@@ -137,9 +139,9 @@ namespace DVLD_Business
             return false;
         }
 
-        public static  clsUsers Login(string UserName, string Password)
+        public static  clsUser Login(string UserName, string Password)
         {
-            clsUsers User = FindUser(UserName);
+            clsUser User = FindUser(UserName);
              
             if (User != null && (User.Password == Password ))
             {

@@ -104,12 +104,13 @@
             this.accountSettingToolStripMenuItem.Name = "accountSettingToolStripMenuItem";
             this.accountSettingToolStripMenuItem.Size = new System.Drawing.Size(242, 122);
             this.accountSettingToolStripMenuItem.Text = "Account Setting";
+            this.accountSettingToolStripMenuItem.Click += new System.EventHandler(this.accountSettingToolStripMenuItem_Click_1);
             // 
             // currentUserInfoToolStripMenuItem
             // 
             this.currentUserInfoToolStripMenuItem.Image = global::DVLD.Properties.Resources.PersonDetails_321;
             this.currentUserInfoToolStripMenuItem.Name = "currentUserInfoToolStripMenuItem";
-            this.currentUserInfoToolStripMenuItem.Size = new System.Drawing.Size(261, 32);
+            this.currentUserInfoToolStripMenuItem.Size = new System.Drawing.Size(263, 32);
             this.currentUserInfoToolStripMenuItem.Text = "Current User Info";
             this.currentUserInfoToolStripMenuItem.Click += new System.EventHandler(this.currentUserInfoToolStripMenuItem_Click_1);
             // 

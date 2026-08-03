@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ApplicationTypeDataAccess.cs" />
     <Compile Include="clsCountryAccess.cs" />
     <Compile Include="clsPersonAccess.cs" />
     <Compile Include="ConnectionWithDatabase.cs" />

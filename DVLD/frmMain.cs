@@ -1,4 +1,5 @@
-﻿using DVLD.Global_Classes;
+﻿using DVLD.Applications.Application_Types;
+using DVLD.Global_Classes;
 using DVLD.Login;
 using DVLD.People;
 using DVLD.Users;
@@ -88,6 +89,22 @@ namespace DVLD
         }
 
         private void accountSettingToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void drivingLicenseServceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void manageApplicationTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManangeApplicationTypes frm = new frmManangeApplicationTypes();
+                frm.ShowDialog();
+        }
+
+        private void applicationsToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
         }

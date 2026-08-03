@@ -64,10 +64,7 @@ namespace DVLD.Login
 
         }
 
-        private void txtbUsername_TextChanged(object sender, EventArgs e)
-        {
-
-        }
+     
 
       
 
@@ -87,10 +84,7 @@ namespace DVLD.Login
             Close();
         }
 
-        private void panel2_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
+       
 
         private void frmLogin_Load(object sender, EventArgs e)
         {

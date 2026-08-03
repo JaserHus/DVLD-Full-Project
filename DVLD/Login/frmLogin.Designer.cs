@@ -103,7 +103,7 @@
             this.txtbUsername.Name = "txtbUsername";
             this.txtbUsername.Size = new System.Drawing.Size(200, 22);
             this.txtbUsername.TabIndex = 63;
-            this.txtbUsername.TextChanged += new System.EventHandler(this.txtbUsername_TextChanged);
+           
             // 
             // txtbPassword
             // 
@@ -174,7 +174,7 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(643, 558);
             this.panel2.TabIndex = 69;
-            this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
+           
             // 
             // btnClose
             // 

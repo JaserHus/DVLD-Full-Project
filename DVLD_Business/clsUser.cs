@@ -39,7 +39,7 @@ namespace DVLD_Business
 
 
             this.PersonID = personID;
-            this.PersonInfo = clsPerson.FindPerson(PersonID);
+            this.PersonInfo = clsPerson.FindPerson(PersonID);  // this will give an access to the each attribute in person class
             this.UserID = UserID;
             this.UserName = userName;
             this.Password = password;

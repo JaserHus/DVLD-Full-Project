@@ -2,6 +2,7 @@
 using DVLD.Global_Classes;
 using DVLD.Login;
 using DVLD.People;
+using DVLD.Tests.TestTypes;
 using DVLD.Users;
 using System;
 using System.Collections.Generic;
@@ -106,6 +107,13 @@ namespace DVLD
 
         private void applicationsToolStripMenuItem_Click(object sender, EventArgs e)
         {
+
+        }
+
+        private void manageTestTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageTestType frm = new frmManageTestType();
+            frm.ShowDialog();
 
         }
     }

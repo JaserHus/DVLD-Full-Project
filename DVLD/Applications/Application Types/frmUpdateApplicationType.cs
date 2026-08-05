@@ -103,7 +103,7 @@ namespace DVLD.Applications.Application_Types
 
         private void txtbApplicationTypeFees_Validating(object sender, CancelEventArgs e)
         {
-            decimal fees;
+           
 
             if (string.IsNullOrWhiteSpace(txtbApplicationTypeFees.Text)) // case null value
             {

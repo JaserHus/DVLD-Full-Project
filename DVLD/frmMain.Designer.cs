@@ -94,7 +94,7 @@
             // manageApplicationToolStripMenuItem
             // 
             this.manageApplicationToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.manageApplicationToolStripMenuItem.Image = global::DVLD.Properties.Resources.manageApplication;
+            this.manageApplicationToolStripMenuItem.Image = global::DVLD.Properties.Resources.ManageApplicationTypes1;
             this.manageApplicationToolStripMenuItem.Name = "manageApplicationToolStripMenuItem";
             this.manageApplicationToolStripMenuItem.Size = new System.Drawing.Size(310, 38);
             this.manageApplicationToolStripMenuItem.Text = "Manage Applications";
@@ -102,7 +102,7 @@
             // detainToolStripMenuItem
             // 
             this.detainToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.detainToolStripMenuItem.Image = global::DVLD.Properties.Resources.Screenshot_2026_08_03_164337;
+            this.detainToolStripMenuItem.Image = global::DVLD.Properties.Resources.DetainLicense2;
             this.detainToolStripMenuItem.Name = "detainToolStripMenuItem";
             this.detainToolStripMenuItem.Size = new System.Drawing.Size(310, 38);
             this.detainToolStripMenuItem.Text = "Detain Licenses";
@@ -119,10 +119,12 @@
             // manageTestTypesToolStripMenuItem
             // 
             this.manageTestTypesToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.manageTestTypesToolStripMenuItem.Image = global::DVLD.Properties.Resources.TestType_32;
             this.manageTestTypesToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.manageTestTypesToolStripMenuItem.Name = "manageTestTypesToolStripMenuItem";
             this.manageTestTypesToolStripMenuItem.Size = new System.Drawing.Size(310, 38);
             this.manageTestTypesToolStripMenuItem.Text = "Manage Test Types";
+            this.manageTestTypesToolStripMenuItem.Click += new System.EventHandler(this.manageTestTypesToolStripMenuItem_Click);
             // 
             // peopleToolStripMenuItem
             // 

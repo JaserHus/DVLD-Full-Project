@@ -46,6 +46,7 @@
     <Compile Include="clsPersonAccess.cs" />
     <Compile Include="ConnectionWithDatabase.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TestTypeDataAccess.cs" />
     <Compile Include="UserDataAccess.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

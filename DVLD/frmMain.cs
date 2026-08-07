@@ -1,4 +1,5 @@
 ﻿using DVLD.Applications.Application_Types;
+using DVLD.Applications.LocalDrivingLicense;
 using DVLD.Global_Classes;
 using DVLD.Login;
 using DVLD.People;
@@ -115,6 +116,12 @@ namespace DVLD
             frmManageTestType frm = new frmManageTestType();
             frm.ShowDialog();
 
+        }
+
+        private void localDrivingLicenseApplicationsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+           frmManageLocalDrivingLicenseApplications frm = new frmManageLocalDrivingLicenseApplications();
+            frm.ShowDialog();
         }
     }
 }

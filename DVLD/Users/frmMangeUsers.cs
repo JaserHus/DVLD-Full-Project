@@ -76,10 +76,10 @@ namespace DVLD.Users
                     dvUsers.RowFilter = "";
                     break;
                 case "User ID":
-                    dvUsers.RowFilter = $"Convert(UserID, 'System.String') LIKE '%{txtbSearch.Text}%'";
+                    dvUsers.RowFilter = $"Convert(UserID, 'System.String') LIKE '{txtbSearch.Text}%'";
                     break;
                 case "Person ID":
-                    dvUsers.RowFilter = $"Convert(PersonID, 'System.String') LIKE '%{txtbSearch.Text}%'";
+                    dvUsers.RowFilter = $"Convert(PersonID, 'System.String') LIKE '{txtbSearch.Text}%'";
                     break;
                 case "Full Name":
                     dvUsers.RowFilter = $"FullName LIKE '%{txtbSearch.Text}%'";

@@ -41,7 +41,6 @@ namespace DVLD.People
 
             dgvPeople.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPeople.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPeople.MultiSelect = false;
             dgvPeople.ReadOnly = true;
             dgvPeople.AllowUserToAddRows = false;
             dgvPeople.AllowUserToDeleteRows = false;
@@ -142,13 +141,13 @@ namespace DVLD.People
                     }
                 case "National No":
                     {
-                        dvPeople.RowFilter = "NationalNo =" +txtbSearch;
+                        dvPeople.RowFilter = $"NationalNo = {txtbSearch.Text}";
                      
                         break;
                     }
                 case "First Name":
                     {
-                        dvPeople.RowFilter = "FirstName LIKE '{ txtbSearch.Text }%'";
+                        dvPeople.RowFilter = $"FirstName LIKE '{ txtbSearch.Text }%'";
                         break;
                     }
                 case "Second Name":
@@ -190,6 +189,21 @@ namespace DVLD.People
             frm.ShowDialog();
 
             _RefreshContactsList();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void txtbSearch_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (cbFindyBy.Text == "Person ID" ) // do not allow to enter chars if the filter is id
+            {
+                if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+                    e.Handled = true;
+
+            }
         }
     }
 }

@@ -38,15 +38,7 @@ namespace DVLD
             frm.ShowDialog();
         }
 
-        private void frmMain_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-        }
+       
 
         private void peopleToolStripMenuItem_Click(object sender, EventArgs e)
         {

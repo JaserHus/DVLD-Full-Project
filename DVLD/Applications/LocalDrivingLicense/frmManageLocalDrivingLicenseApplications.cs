@@ -22,7 +22,7 @@ namespace DVLD.Applications.LocalDrivingLicense
 
         private void _ShowLocalDrivingLicenseApplications()
         {
-            _dtLocalLicenseApp = clsLocalDrivingLicenseApplication.GetAllLocalDrivingLicenseApplications();
+            _dtLocalLicenseApp = clsLocalDrivingLicenseApplications.GetAllLocalDrivingLicenseApplications();
             dgvLocalDrivingLicenseApplications.DataSource = _dtLocalLicenseApp;
             dgvLocalDrivingLicenseApplications.ReadOnly = true;
             int RecordCount = _dtLocalLicenseApp.Rows.Count;
@@ -64,6 +64,7 @@ namespace DVLD.Applications.LocalDrivingLicense
         private void frmManageLocalDrivingLicenseApplications_Load(object sender, EventArgs e)
         {
             _ShowLocalDrivingLicenseApplications();
+            cbFindyBy.SelectedIndex = 0;
         }
 
         private void label3_Click(object sender, EventArgs e)
@@ -127,7 +128,9 @@ namespace DVLD.Applications.LocalDrivingLicense
         private void cbFindyBy_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Clear the search box
+         
             txtbSearch.Clear();
+
         }
 
         private void txtbSearch_KeyPress(object sender, KeyPressEventArgs e)
@@ -138,6 +141,12 @@ namespace DVLD.Applications.LocalDrivingLicense
                     e.Handled = true;
 
             }
+        }
+
+        private void btnAddNewPerson_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateLocalDrivingLicenseApplication frm = new frmAddUpdateLocalDrivingLicenseApplication();
+            frm.ShowDialog();
         }
     }
 }

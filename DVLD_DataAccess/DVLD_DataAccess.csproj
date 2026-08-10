@@ -41,10 +41,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ApplicationDataAccess.cs" />
     <Compile Include="ApplicationTypeDataAccess.cs" />
     <Compile Include="clsCountryAccess.cs" />
     <Compile Include="clsPersonAccess.cs" />
     <Compile Include="ConnectionWithDatabase.cs" />
+    <Compile Include="LicenseClassDataAccess.cs" />
     <Compile Include="LocalDrivingLicenseApplicationDataAccess.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TestTypeDataAccess.cs" />

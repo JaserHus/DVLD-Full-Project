@@ -80,7 +80,7 @@
             this.lblNAtinalNo.Size = new System.Drawing.Size(119, 20);
             this.lblNAtinalNo.TabIndex = 19;
             this.lblNAtinalNo.Text = "National No: ";
-            this.lblNAtinalNo.Click += new System.EventHandler(this.lblNAtinalNo_Click);
+           
             // 
             // Gendor
             // 
@@ -93,7 +93,7 @@
             this.Gendor.Size = new System.Drawing.Size(76, 20);
             this.Gendor.TabIndex = 18;
             this.Gendor.Text = "Gender:";
-            this.Gendor.Click += new System.EventHandler(this.lblGendar_Click);
+           
             // 
             // lbl
             // 
@@ -106,7 +106,7 @@
             this.lbl.Size = new System.Drawing.Size(68, 20);
             this.lbl.TabIndex = 17;
             this.lbl.Text = "Email: ";
-            this.lbl.Click += new System.EventHandler(this.lbl_Click);
+            
             // 
             // Address
             // 
@@ -119,7 +119,7 @@
             this.Address.Size = new System.Drawing.Size(90, 20);
             this.Address.TabIndex = 16;
             this.Address.Text = "Address: ";
-            this.Address.Click += new System.EventHandler(this.lblAddress_Click);
+           
             // 
             // lblName
             // 
@@ -132,7 +132,7 @@
             this.lblName.Size = new System.Drawing.Size(69, 20);
             this.lblName.TabIndex = 15;
             this.lblName.Text = "Name: ";
-            this.lblName.Click += new System.EventHandler(this.lblName_Click);
+            
             // 
             // Country
             // 
@@ -145,7 +145,7 @@
             this.Country.Size = new System.Drawing.Size(80, 20);
             this.Country.TabIndex = 42;
             this.Country.Text = "Country:";
-            this.Country.Click += new System.EventHandler(this.Country_Click);
+          
             // 
             // phone
             // 
@@ -158,7 +158,7 @@
             this.phone.Size = new System.Drawing.Size(67, 20);
             this.phone.TabIndex = 43;
             this.phone.Text = "Phone:";
-            this.phone.Click += new System.EventHandler(this.phone_Click);
+          
             // 
             // label1
             // 
@@ -171,7 +171,7 @@
             this.label1.Size = new System.Drawing.Size(121, 20);
             this.label1.TabIndex = 44;
             this.label1.Text = "DateOFBirth:";
-            this.label1.Click += new System.EventHandler(this.label1_Click);
+          
             // 
             // lblEditPersonInfo
             // 
@@ -197,7 +197,7 @@
             this.label3.Size = new System.Drawing.Size(99, 20);
             this.label3.TabIndex = 56;
             this.label3.Text = "Person ID:";
-            this.label3.Click += new System.EventHandler(this.label3_Click);
+            
             // 
             // lblFullName
             // 
@@ -335,7 +335,7 @@
             this.groupBox1.TabIndex = 66;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Person Information";
-            this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
+           
             // 
             // picPersonImage
             // 
@@ -437,7 +437,7 @@
             this.ForeColor = System.Drawing.Color.Black;
             this.Name = "ctrlShowPersonInfo";
             this.Size = new System.Drawing.Size(1175, 378);
-            this.Load += new System.EventHandler(this.ctrlShowPersonInfo_Load);
+          
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picPersonImage)).EndInit();

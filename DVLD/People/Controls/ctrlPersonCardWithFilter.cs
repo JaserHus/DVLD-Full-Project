@@ -73,7 +73,11 @@ namespace DVLD.People
                 return ctrlShowPersonInfo1.SelectedPersonInfo;
             }
         }
-        
+
+        public void FilterFocus()
+        {
+            txtbSearch.Focus();
+        }
         public void LoadPersonInfo(int PersonID)
         {
             cbFilterBy.SelectedIndex = 1;

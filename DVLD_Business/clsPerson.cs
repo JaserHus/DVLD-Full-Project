@@ -10,7 +10,7 @@ namespace DVLD_Business
 {
     public class clsPerson
     {
-        enum enMode { AddNew = 0, Update = 1};
+        public enum enMode { AddNew = 0, Update = 1};
         enMode Mode = enMode.AddNew;
 
         public int PersonID { get; set; }

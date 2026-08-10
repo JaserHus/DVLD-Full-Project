@@ -114,6 +114,7 @@ namespace DVLD.People
             lblAddress.Text = _person.Address;
             lblEmail.Text = _person.Email;
             lblPhone.Text = _person.Phone;
+            _LoadPersonImage();
 
 
             if (_person.Gender == 1)
@@ -130,55 +131,8 @@ namespace DVLD.People
             clsCountry country = clsCountry.Find(_person.NationalityCountryID);
             lblCountry.Text = country.CountryName;
         }
-        private void label3_Click(object sender, EventArgs e)
-        {
+        
 
-        }
-
-        private void lblAddress_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void ctrlShowPersonInfo_Load(object sender, EventArgs e)
-        {
-          
-        }
-
-        private void lblName_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblNAtinalNo_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void Country_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblGendar_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lbl_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void phone_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void lblEditPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
@@ -188,9 +142,6 @@ namespace DVLD.People
             LoadPersonData(_person.PersonID);
         }
 
-        private void groupBox1_Enter(object sender, EventArgs e)
-        {
-
-        }
+        
     }
 }

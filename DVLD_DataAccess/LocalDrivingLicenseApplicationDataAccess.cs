@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace DVLD_DataAccess
 {
@@ -17,13 +18,13 @@ namespace DVLD_DataAccess
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = @"SELECT *FROM LocalDrivingLicenseApplications_View;";
-            SqlCommand command = new  SqlCommand (query, connection);
+            SqlCommand command = new SqlCommand(query, connection);
 
             try
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
-                if(reader.HasRows)
+                if (reader.HasRows)
                 {
                     dtLocalDrivingLicenseApplications.Load(reader);
                 }
@@ -33,7 +34,7 @@ namespace DVLD_DataAccess
 
             catch (Exception ex)
             {
-                Console.WriteLine (ex.Message);
+                Console.WriteLine(ex.Message);
             }
             finally
             {
@@ -44,5 +45,74 @@ namespace DVLD_DataAccess
         }
 
 
+         public static int AddNewLocalDrivingLicenseApplication(int ApplicationID, int LicenseClassID)
+        {
+            int LDLID = -1;  //give initial value for the Local driving license ID  = -1
+
+            SqlConnection connection = new SqlConnection( ConnectionWithDatabase.ConnectionString());
+
+            string query = @"INSERT INTO LocalDrivingLicenseApplications (ApplicationID, LicenseClassID)
+                            VALUES (@ApplicationID, @LicenseClassID ); SELECT SCOPE_IDENTITY() ";
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+            command.Parameters.AddWithValue("@LicenseClassID", LicenseClassID);
+
+            try
+            {
+                connection.Open();
+                object result = command.ExecuteScalar();
+                if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                    LDLID = insertedID;
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return LDLID;
+
+        }
+
+        public static int GetLocalDrivingLicenseApplicationStatus(int PersonID,  int LicenseClassID, int ApplicationTypeID)
+        {
+          int ApplicationID = -1;
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = @"SELECT TOP 1  A.ApplicationID FROM LocalDrivingLicenseApplications L INNER JOIN Applications A  ON L.ApplicationID = A.ApplicationID
+                            WHERE  A.ApplicantPersonID = @ApplicantPersonID AND L.LicenseClassID = @LicenseClassID AND A.ApplicationTypeID =@ApplicationTypeID  AND A.ApplicationStatus = 1";
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@ApplicantPersonID", PersonID);
+            command.Parameters.AddWithValue("@LicenseClassID", LicenseClassID);
+            command.Parameters.AddWithValue("@ApplicationTypeID", ApplicationTypeID);
+
+
+            try
+            {
+                connection.Open();
+                object result = command.ExecuteScalar();  
+
+                if (result != null && int.TryParse(result.ToString(), out int ID ))
+                    ApplicationID = ID;
+            }
+
+            catch (Exception ex)
+            {
+                
+                Console.WriteLine("ERROR" + ex.Message);
+            }
+
+            finally
+            {
+                connection.Close();
+            }
+            return ApplicationID;
+
+        }
     }
+    
 }

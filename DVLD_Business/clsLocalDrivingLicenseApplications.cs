@@ -55,7 +55,27 @@ namespace DVLD_Business
         {
             return LocalDrivingLicenseApplicationDataAccess.GetLocalDrivingLicenseApplicationStatus(PersonID, LicenseClassID,  ApplicationTypeID);  // get the application status.
         }
+        private bool _UpdateLocalDrivingLicenseApplication()
+        {
+            return LocalDrivingLicenseApplicationDataAccess.UpdateLocalDrivingLicenseApplicaiton(this.LocalDrivingLicenseApplicationID, this.LicenseClassID);
+        }
 
+        public static clsLocalDrivingLicenseApplications GetLocalDrivingLicenseApplicationsByID(int LocalDrivingLicenseApplicationID)
+        {
+            int ApplicationID = -1, LicenseClassID = -1;
+            if (LocalDrivingLicenseApplicationDataAccess.GetLocalDrivingLicenseApplicationByID(LocalDrivingLicenseApplicationID, ref ApplicationID, ref LicenseClassID))
+                return new clsLocalDrivingLicenseApplications(LocalDrivingLicenseApplicationID, ApplicationID, LicenseClassID);
+            else
+                return null;
+        }
+
+        public static bool DeleteLocalDrivingLicenseApplication(int LocalDrivingLicenseApplicationID)
+        {
+            if(LocalDrivingLicenseApplicationDataAccess.DeleteLocalDrivingLicenseApplication(LocalDrivingLicenseApplicationID))
+                return true;
+            return false;
+           
+        }
         public bool Save()
         {
             switch (_Mode)
@@ -76,8 +96,7 @@ namespace DVLD_Business
                     }
                 case enMode.Update:
                     {
-                        // Update Method,
-                        return true;
+                        return _UpdateLocalDrivingLicenseApplication();
                     }
 
             }

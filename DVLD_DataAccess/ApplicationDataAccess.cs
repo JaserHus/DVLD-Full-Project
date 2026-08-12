@@ -53,12 +53,16 @@ namespace DVLD_DataAccess
 
 
         public static bool GetApplicationByID(int ApplicationID, ref int PersonID, ref int UserID, ref DateTime ApplicationDate, ref int ApplicationTypeID,
-                                                 ref int ApplicationStatus, ref DateTime LastApplicationStatus, ref decimal Fees)
+                                                 ref byte ApplicationStatus, ref DateTime LastApplicationStatus, ref decimal Fees)
+
+
         {
             bool IsFound = false;
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
             string query = @"SELECT ApplicantPersonID, ApplicationDate, ApplicationTypeID, ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID FROM Applications
                              WHERE ApplicationID = @ApplicationID";
+
+
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
@@ -75,10 +79,11 @@ namespace DVLD_DataAccess
                     PersonID = (int)reader["ApplicantPersonID"];
                     ApplicationDate = (DateTime)reader["ApplicationDate"];
                     ApplicationTypeID = (int)reader["ApplicationTypeID"];
-                    ApplicationStatus = (int)reader["ApplicationStatus"];
+                    ApplicationStatus = (byte)reader["ApplicationStatus"];
                     LastApplicationStatus = (DateTime)reader["LastStatusDate"];
-                    Fees = (decimal)reader["PaidFees"];
-                    UserID = (int)reader["CreatedByUserID"];
+                  UserID = (int)reader["CreatedByUserID"];
+                    Fees = (decimal) (reader["PaidFees"]);
+                    
                 }
 
                 reader.Close();
@@ -94,6 +99,37 @@ namespace DVLD_DataAccess
 
             return IsFound;
         }
+
+        public static bool UpdateApplication(int ApplicationID, byte ApplicationStatus, DateTime LastStatusDate, decimal PaidFees)
+        {
+            int rowsAffected = 0;
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = @"UPDATE Applications SET ApplicationStatus = @ApplicationStatus, LastStatusDate = @LatStatusDate, PaidFees = @PaidFees WHERE ApplicationID = @ApplicationID ";
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+            command.Parameters.AddWithValue(" @LatStatusDate", LastStatusDate);
+            command.Parameters.AddWithValue("@PaidFees", PaidFees);
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+            }
+
+            catch (Exception ex)
+            {
+                Console.WriteLine("ERROR " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return rowsAffected > 0;
+        }
+
+
     }
 }
+
 

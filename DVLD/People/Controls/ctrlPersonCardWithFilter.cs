@@ -114,10 +114,10 @@ namespace DVLD.People
 
         private void ctrlPersonCardWithFilter_Load(object sender, EventArgs e)
         {
-            cbFilterBy.SelectedIndex = 1;
+            cbFilterBy.SelectedIndex = 0; //National No
             txtbSearch.Focus();
         }
-
+         
         private void cbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
         {
             txtbSearch.Text = "";

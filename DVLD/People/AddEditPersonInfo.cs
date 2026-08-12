@@ -149,9 +149,7 @@ namespace DVLD
             lblRemoveImage.Visible = (_Person.ImagePath != "");
 
         }
-        
-
-
+   
         private void AddEditPersonInfo_Load(object sender, EventArgs e)
         {
             _ResetDefualtValues();

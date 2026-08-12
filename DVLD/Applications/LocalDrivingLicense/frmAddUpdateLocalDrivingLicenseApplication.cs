@@ -16,7 +16,7 @@ namespace DVLD.Applications.LocalDrivingLicense
 {
     public partial class frmAddUpdateLocalDrivingLicenseApplication : Form
     {
-        private int _ApplicationID = -1;
+        private int _LocalDrivingLicenseApplicationID = -1;
         private clsLocalDrivingLicenseApplications _LocalDrivingApplication;
         private int _PersonID;
         private int _classID;
@@ -32,7 +32,7 @@ namespace DVLD.Applications.LocalDrivingLicense
         public frmAddUpdateLocalDrivingLicenseApplication(int ApplicationID)
         {
             InitializeComponent();
-            _ApplicationID = ApplicationID;
+            _LocalDrivingLicenseApplicationID = ApplicationID;
             _Mode = enMode.Update;
             ctrlPersonCardWithFilter1.FilterEnabled = false;
         }
@@ -75,7 +75,7 @@ namespace DVLD.Applications.LocalDrivingLicense
 
 
 
-        }
+        } // use this method when load the form, or in case add new 
 
         private void _FillLocalDrivingLicenseApplication()
         {
@@ -94,7 +94,31 @@ namespace DVLD.Applications.LocalDrivingLicense
         }
 
 
+        private void _LoadApplicationData()
+        {
+            ctrlPersonCardWithFilter1.FilterEnabled = false;
+            _LocalDrivingApplication = clsLocalDrivingLicenseApplications.GetLocalDrivingLicenseApplicationsByID(_LocalDrivingLicenseApplicationID);
+            if (_LocalDrivingApplication == null )
+            {
+                MessageBox.Show("No Application with ID = " + _LocalDrivingLicenseApplicationID, "Application Not Found", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                this.Close();
 
+                return;
+            }
+
+          
+            ctrlPersonCardWithFilter1.LoadPersonInfo(_LocalDrivingApplication.ApplicationInfo.PersonID);
+            lblDLApplicationID.Text = _LocalDrivingApplication.ApplicationID.ToString(); // Local driving license Application ID;
+            lblApplicationDate.Text = _LocalDrivingApplication.ApplicationInfo.ApplicationDate.ToShortDateString();
+            cbLicenseClass.SelectedIndex = cbLicenseClass.FindString(_LocalDrivingApplication.LicenseClassInfo.LicenseClassName);
+            lblApplicationFees.Text = _LocalDrivingApplication.ApplicationInfo.Fees.ToString();
+              lblCreatedBy.Text = _LocalDrivingApplication.ApplicationInfo.UserInfo.UserName;
+           
+           
+
+
+
+        }
 
 
 
@@ -103,7 +127,7 @@ namespace DVLD.Applications.LocalDrivingLicense
             _ReseteDefaultData();
             if (_Mode == enMode.Update)
             {
-                //Load Data;
+                _LoadApplicationData();
             }
 
 
@@ -142,11 +166,16 @@ namespace DVLD.Applications.LocalDrivingLicense
 
             if (ActiveApplicationID != -1)
             {
-                MessageBox.Show("Choose another License Class, the selected Person Already have an active application for the selected class with id=" + ActiveApplicationID, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Choose another License Class, the selected Person Already has an active application for the selected class with id=" + ActiveApplicationID, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 cbLicenseClass.Focus();
                 return;
             }
            
+            if (clsLicenses.DoesPersonHasLicnese(_PersonID, _classID))
+            {
+                MessageBox.Show("Person already has a license with the same applied driving class, Choose diffrent driving class", "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
            
             if (_LocalDrivingApplication.Save())

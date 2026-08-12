@@ -82,7 +82,8 @@ namespace DVLD_Business
 
         public static clsApplication GetApplicationByID(int ApplicationID)
         {
-            int PersonID = -1, UserID = -1, ApplicationTypeID = -1, ApplicationStatus = -1;
+            int PersonID = -1, UserID = -1, ApplicationTypeID = -1;
+            byte ApplicationStatus = 0;
             DateTime ApplicationDate = DateTime.Now;
             DateTime LastApplicationStatus = DateTime.Now;
             decimal Fees = 0;
@@ -93,6 +94,12 @@ namespace DVLD_Business
             else
                 return null;
         }
+        private bool _UpdateApplication()
+        {
+            return ApplicationDataAccess.UpdateApplication(this.ApplicationID, (byte)this.ApplicationStatus, this.LastApplicationStatus, this.Fees);
+        }
+
+        
 
         public bool Save()
         {
@@ -110,7 +117,7 @@ namespace DVLD_Business
                         { return false; }
                     }
                 case enMode.Update:
-                    return true;
+                    return _UpdateApplication();
             }
             return false;
         }

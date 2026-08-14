@@ -10,11 +10,16 @@ using System.Windows.Forms;
 
 namespace DVLD.Tests.Controls
 {
-    public partial class CtrlScheduleTes : UserControl
+    public partial class CtrlTestTypeSchedule : UserControl
     {
-        public CtrlScheduleTes()
+        public CtrlTestTypeSchedule()
         {
             InitializeComponent();
+        }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

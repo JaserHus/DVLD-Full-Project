@@ -69,13 +69,20 @@ namespace DVLD_Business
                 return null;
         }
 
-        public static bool DeleteLocalDrivingLicenseApplication(int LocalDrivingLicenseApplicationID)
+        public  bool DeleteLocalDrivingLicenseApplication()
         {
-            if(LocalDrivingLicenseApplicationDataAccess.DeleteLocalDrivingLicenseApplication(LocalDrivingLicenseApplicationID))
-                return true;
-            return false;
-           
+            //first delete Local driving application, if deleted then delete application...
+
+            if (!LocalDrivingLicenseApplicationDataAccess.DeleteLocalDrivingLicenseApplication(LocalDrivingLicenseApplicationID))
+                return false;
+            return ApplicationInfo.DeleteApplication(); 
         }
+
+        public bool CancelLocalDrivingLicenseApplication()
+        {
+            return ApplicationInfo.Cancel();
+        }
+
         public bool Save()
         {
             switch (_Mode)
@@ -101,6 +108,10 @@ namespace DVLD_Business
 
             }
             return false;
+        }
+        public bool IsLicenseIssued()
+        {
+            return clsLicenses.DoesPersonHasLicnese(ApplicationInfo.PersonID, LicenseClassID);
         }
     }
 }

@@ -13,6 +13,29 @@ namespace DVLD_Business
         public enum enMode { AddNew = 1, Update = 2 };
         private enMode _Mode = enMode.AddNew;
         public enum enApplicationStatus { New = 1, Canceled = 2, Completed = 3 };
+        public string ApplicationStatusTotext
+        {
+            get
+            {
+                switch (ApplicationStatus)
+                {
+                    case enApplicationStatus.New:
+
+                        return "New";
+
+                    case enApplicationStatus.Completed:
+
+                        return "Completed";
+
+                    case enApplicationStatus.Canceled:
+                        return "Canceld";
+                    default:
+                        return "Unkown";
+
+
+                }
+            }
+        }
         public enum enApplicationType
         {
             NewLocalDrivingLicense = 1,
@@ -23,7 +46,7 @@ namespace DVLD_Business
             NewInternationalLicense = 6,
             RetakLicense = 8,
         }
-     
+
         public clsApplicationTypes ApplicationTypeInfo;
         public enApplicationStatus ApplicationStatus { get; set; }
 
@@ -42,7 +65,7 @@ namespace DVLD_Business
         public DateTime LastApplicationStatus { get; set; }
         public decimal Fees { get; set; }
 
-
+      
 
         public clsApplication()
         {
@@ -74,6 +97,7 @@ namespace DVLD_Business
         }
 
 
+
         private bool _AddNewApplication()
         {
             this.ApplicationID = ApplicationDataAccess.AddNewApplication(this.PersonID, this.ApplicationDate, this.ApplicationTypeID, (byte)this.ApplicationStatus, this.LastApplicationStatus, this.Fees, this.UserID);
@@ -94,12 +118,24 @@ namespace DVLD_Business
             else
                 return null;
         }
+
         private bool _UpdateApplication()
         {
             return ApplicationDataAccess.UpdateApplication(this.ApplicationID, (byte)this.ApplicationStatus, this.LastApplicationStatus, this.Fees);
         }
+        public bool Cancel()
+        {
+            return ApplicationDataAccess.UpdateApplicationStatus(this.ApplicationID, (byte)enApplicationStatus.Canceled);
+        }
 
-        
+        public bool SetComplete()
+        {
+            return ApplicationDataAccess.UpdateApplicationStatus(this.ApplicationID, (byte)enApplicationStatus.Completed);
+        }
+        public  bool DeleteApplication()
+        {
+            return ApplicationDataAccess.DeleteApplication(ApplicationID);
+        }
 
         public bool Save()
         {

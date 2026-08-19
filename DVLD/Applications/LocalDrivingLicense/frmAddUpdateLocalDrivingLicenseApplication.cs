@@ -55,6 +55,7 @@ namespace DVLD.Applications.LocalDrivingLicense
                tbApplicationInfo.Enabled = false;
                 btnSave.Enabled = false;
                 lblTitle.Text = "New Local Driving License Application";
+                this.Text = " Add New Local Driving License Application";
                 _LocalDrivingApplication = new clsLocalDrivingLicenseApplications();
                 ctrlPersonCardWithFilter1.FilterFocus();
                 cbLicenseClass.SelectedIndex = 2; // as defualt value.
@@ -65,7 +66,8 @@ namespace DVLD.Applications.LocalDrivingLicense
             else
             {
                 lblTitle.Text = " Update Local Driving License Application";
-               // tbApplicationInfo.Enabled = true;
+                this.Text = " Update Local Driving License Application";
+                // tbApplicationInfo.Enabled = true;
                 btnSave.Enabled = true;
             }
 

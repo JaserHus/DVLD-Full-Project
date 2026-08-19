@@ -63,11 +63,11 @@
             this.gbDrivingLicenseApplicationInfo.Controls.Add(this.label2);
             this.gbDrivingLicenseApplicationInfo.Controls.Add(this.label1);
             this.gbDrivingLicenseApplicationInfo.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.gbDrivingLicenseApplicationInfo.Location = new System.Drawing.Point(52, 23);
+            this.gbDrivingLicenseApplicationInfo.Location = new System.Drawing.Point(59, 23);
             this.gbDrivingLicenseApplicationInfo.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.gbDrivingLicenseApplicationInfo.Name = "gbDrivingLicenseApplicationInfo";
             this.gbDrivingLicenseApplicationInfo.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            this.gbDrivingLicenseApplicationInfo.Size = new System.Drawing.Size(718, 132);
+            this.gbDrivingLicenseApplicationInfo.Size = new System.Drawing.Size(907, 132);
             this.gbDrivingLicenseApplicationInfo.TabIndex = 0;
             this.gbDrivingLicenseApplicationInfo.TabStop = false;
             this.gbDrivingLicenseApplicationInfo.Text = "Driving License Application Info";
@@ -184,16 +184,17 @@
             // 
             // ctrlApplicationBasicInfo1
             // 
-            this.ctrlApplicationBasicInfo1.Location = new System.Drawing.Point(18, 161);
+            this.ctrlApplicationBasicInfo1.Location = new System.Drawing.Point(26, 161);
             this.ctrlApplicationBasicInfo1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.ctrlApplicationBasicInfo1.Name = "ctrlApplicationBasicInfo1";
-            this.ctrlApplicationBasicInfo1.Size = new System.Drawing.Size(1013, 306);
+            this.ctrlApplicationBasicInfo1.Size = new System.Drawing.Size(963, 306);
             this.ctrlApplicationBasicInfo1.TabIndex = 1;
+            this.ctrlApplicationBasicInfo1.Load += new System.EventHandler(this.ctrlApplicationBasicInfo1_Load);
             // 
             // CtrlDrivingLicenseApplicationInfo
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 17F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.ctrlApplicationBasicInfo1);
             this.Controls.Add(this.gbDrivingLicenseApplicationInfo);

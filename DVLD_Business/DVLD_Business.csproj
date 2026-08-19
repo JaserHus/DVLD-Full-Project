@@ -48,6 +48,8 @@
     <Compile Include="clsLicenses.cs" />
     <Compile Include="clsLocalDrivingLicenseApplications.cs" />
     <Compile Include="clsPerson.cs" />
+    <Compile Include="clsTests.cs" />
+    <Compile Include="clsTestAppointments.cs" />
     <Compile Include="clsTestType.cs" />
     <Compile Include="clsUser.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

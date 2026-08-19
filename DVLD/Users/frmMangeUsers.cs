@@ -31,7 +31,6 @@ namespace DVLD.Users
           
             lblRecordsCount.Text = _dtUsers.Rows.Count.ToString();
             cbFindyBy.SelectedIndex = 0;
-            lblRecordsCount.Text = dgvUsers.Rows.Count.ToString();
 
             dgvUsers.Columns["UserID"].HeaderText = "User ID";
             dgvUsers.Columns["UserID"].Width = 110;

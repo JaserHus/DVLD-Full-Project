@@ -1,4 +1,5 @@
-﻿using DVLD_Business;
+﻿using DVLD.Tests;
+using DVLD_Business;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -103,8 +104,8 @@ namespace DVLD.Applications.LocalDrivingLicense
                         editApplicationToolStripMenuItem.Enabled = false;
                         deleteApplicationToolStripMenuItem.Enabled = false;
                         canceleApplicationToolStripMenuItem.Enabled = false;
-                        bool isLicenseIssued = localDrivingLicenseApplications.IsLicenseIssued();
-                        issueToolStripMenuItem.Enabled = !isLicenseIssued;
+                        bool isLicenseIssued = localDrivingLicenseApplications.IsLicenseIssued(); // if the status is completed, check if the license  issued
+                        issueToolStripMenuItem.Enabled = !isLicenseIssued; // if license exists do not allow to issue it again
 
                         scheduleTestToolStripMenuItem.Enabled = false;
                         showLicenseToolStripMenuItem.Enabled = true;
@@ -275,6 +276,13 @@ namespace DVLD.Applications.LocalDrivingLicense
         private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
             _UpdateContextMenuItems();
+        }
+
+        private void visionTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageTestAppointment frm = new frmManageTestAppointment((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value,(byte) clsTestType.enTestType.VisionTest);
+            frm.ShowDialog();
+            _ShowLocalDrivingLicenseApplications();
         }
     }
 }

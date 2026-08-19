@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DVLD_Business", "DVLD_Busin
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DVLD_DataAccess", "DVLD_DataAccess\DVLD_DataAccess.csproj", "{BBF6F809-BF46-44D6-8C30-4DD069197217}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DVLD.Tests", "DVLD.Tests\DVLD.Tests.csproj", "{F333E978-A917-4870-9134-CF24A2A80A27}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{BBF6F809-BF46-44D6-8C30-4DD069197217}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BBF6F809-BF46-44D6-8C30-4DD069197217}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BBF6F809-BF46-44D6-8C30-4DD069197217}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F333E978-A917-4870-9134-CF24A2A80A27}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F333E978-A917-4870-9134-CF24A2A80A27}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F333E978-A917-4870-9134-CF24A2A80A27}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F333E978-A917-4870-9134-CF24A2A80A27}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

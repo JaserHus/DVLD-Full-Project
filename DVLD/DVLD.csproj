@@ -147,6 +147,12 @@
     <Compile Include="Tests\Controls\CtrlTestTypeSchedule.Designer.cs">
       <DependentUpon>CtrlTestTypeSchedule.cs</DependentUpon>
     </Compile>
+    <Compile Include="Tests\frmManageTestAppointment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\frmManageTestAppointment.Designer.cs">
+      <DependentUpon>frmManageTestAppointment.cs</DependentUpon>
+    </Compile>
     <Compile Include="Tests\TestTypes\frmManageTestType.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -246,6 +252,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Tests\Controls\CtrlTestTypeSchedule.resx">
       <DependentUpon>CtrlTestTypeSchedule.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tests\frmManageTestAppointment.resx">
+      <DependentUpon>frmManageTestAppointment.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Tests\TestTypes\frmManageTestType.resx">
       <DependentUpon>frmManageTestType.cs</DependentUpon>
@@ -664,6 +673,36 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\trails.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AddAppointment.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\eyeTest.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\eyetest %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\eye-test.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AddAppointment1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\schedule.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Local 322.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Status1.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -81,5 +81,10 @@ namespace DVLD.Applications.Controls
             //Refresh
             LoadApplicationInfo(_ApplicationID);
         }
+
+        private void lblCreatedBy_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

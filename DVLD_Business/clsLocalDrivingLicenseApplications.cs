@@ -113,5 +113,9 @@ namespace DVLD_Business
         {
             return clsLicenses.DoesPersonHasLicnese(ApplicationInfo.PersonID, LicenseClassID);
         }
+        public int GetPassedTestCount()
+        {
+            return clsTests.GetPassedTestCount(this.LocalDrivingLicenseApplicationID);
+        }
     }
 }

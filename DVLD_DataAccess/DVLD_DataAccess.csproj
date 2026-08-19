@@ -50,6 +50,8 @@
     <Compile Include="LicensesDataAccess.cs" />
     <Compile Include="LocalDrivingLicenseApplicationDataAccess.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TestAppointmentData.cs" />
+    <Compile Include="TestDataAccess.cs" />
     <Compile Include="TestTypeDataAccess.cs" />
     <Compile Include="UserDataAccess.cs" />
   </ItemGroup>

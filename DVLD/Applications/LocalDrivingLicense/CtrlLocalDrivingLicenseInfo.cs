@@ -56,6 +56,7 @@ namespace DVLD.Tests.Controls
         private void _FillDrivingLicenseApplication()
         {
             lblShowLicenseInfo.Enabled = false;
+           lblTestPassed.Text =_LocalDrivingLicenseApplication.GetPassedTestCount().ToString() +"/3"; // should pass 3 out of 3 to get license 
             _DrivingLicenseApplicationID = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID;
             lblDrivingLicenseApplicationID.Text = _DrivingLicenseApplicationID.ToString();
             lblLicenseClassType.Text = _LocalDrivingLicenseApplication.LicenseClassInfo.LicenseClassName;
@@ -77,6 +78,11 @@ namespace DVLD.Tests.Controls
         private void CtrlLocalDrivingLicenseInfo_Load(object sender, EventArgs e)
         {
 
+
+        }
+
+        private void ctrlApplicationBasicInfo1_Load(object sender, EventArgs e)
+        {
 
         }
     }

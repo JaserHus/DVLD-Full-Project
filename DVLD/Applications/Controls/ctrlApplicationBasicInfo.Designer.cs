@@ -31,42 +31,44 @@
             this.gpApplicationInfo = new System.Windows.Forms.GroupBox();
             this.lblApplicantInfo = new System.Windows.Forms.LinkLabel();
             this.lblCreatedBy = new System.Windows.Forms.Label();
-            this.pictureBox11 = new System.Windows.Forms.PictureBox();
             this.lbl22 = new System.Windows.Forms.Label();
             this.lblApplicantName = new System.Windows.Forms.Label();
-            this.pictureBox10 = new System.Windows.Forms.PictureBox();
             this.label17 = new System.Windows.Forms.Label();
             this.lblStatusDate = new System.Windows.Forms.Label();
-            this.pictureBox8 = new System.Windows.Forms.PictureBox();
             this.lbl21 = new System.Windows.Forms.Label();
             this.lblApplicationDate = new System.Windows.Forms.Label();
-            this.pictureBox9 = new System.Windows.Forms.PictureBox();
             this.lbl20 = new System.Windows.Forms.Label();
             this.lblApplicationType = new System.Windows.Forms.Label();
-            this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.label9 = new System.Windows.Forms.Label();
             this.lblApplicationFees = new System.Windows.Forms.Label();
-            this.pictureBox7 = new System.Windows.Forms.PictureBox();
             this.label11 = new System.Windows.Forms.Label();
             this.lblApplicationStatus = new System.Windows.Forms.Label();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.label5 = new System.Windows.Forms.Label();
             this.lblApplicationID = new System.Windows.Forms.Label();
-            this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.label7 = new System.Windows.Forms.Label();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pictureBox11 = new System.Windows.Forms.PictureBox();
+            this.pictureBox10 = new System.Windows.Forms.PictureBox();
+            this.pictureBox8 = new System.Windows.Forms.PictureBox();
+            this.pictureBox6 = new System.Windows.Forms.PictureBox();
+            this.pictureBox7 = new System.Windows.Forms.PictureBox();
+            this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.gpApplicationInfo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             this.SuspendLayout();
             // 
             // gpApplicationInfo
             // 
+            this.gpApplicationInfo.Controls.Add(this.pictureBox2);
+            this.gpApplicationInfo.Controls.Add(this.pictureBox1);
             this.gpApplicationInfo.Controls.Add(this.lblApplicantInfo);
             this.gpApplicationInfo.Controls.Add(this.lblCreatedBy);
             this.gpApplicationInfo.Controls.Add(this.pictureBox11);
@@ -78,7 +80,6 @@
             this.gpApplicationInfo.Controls.Add(this.pictureBox8);
             this.gpApplicationInfo.Controls.Add(this.lbl21);
             this.gpApplicationInfo.Controls.Add(this.lblApplicationDate);
-            this.gpApplicationInfo.Controls.Add(this.pictureBox9);
             this.gpApplicationInfo.Controls.Add(this.lbl20);
             this.gpApplicationInfo.Controls.Add(this.lblApplicationType);
             this.gpApplicationInfo.Controls.Add(this.pictureBox6);
@@ -87,7 +88,6 @@
             this.gpApplicationInfo.Controls.Add(this.pictureBox7);
             this.gpApplicationInfo.Controls.Add(this.label11);
             this.gpApplicationInfo.Controls.Add(this.lblApplicationStatus);
-            this.gpApplicationInfo.Controls.Add(this.pictureBox4);
             this.gpApplicationInfo.Controls.Add(this.label5);
             this.gpApplicationInfo.Controls.Add(this.lblApplicationID);
             this.gpApplicationInfo.Controls.Add(this.pictureBox5);
@@ -95,7 +95,7 @@
             this.gpApplicationInfo.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.gpApplicationInfo.Location = new System.Drawing.Point(27, 3);
             this.gpApplicationInfo.Name = "gpApplicationInfo";
-            this.gpApplicationInfo.Size = new System.Drawing.Size(727, 266);
+            this.gpApplicationInfo.Size = new System.Drawing.Size(913, 266);
             this.gpApplicationInfo.TabIndex = 2;
             this.gpApplicationInfo.TabStop = false;
             this.gpApplicationInfo.Text = "Application Info";
@@ -116,27 +116,18 @@
             // 
             this.lblCreatedBy.AutoSize = true;
             this.lblCreatedBy.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCreatedBy.Location = new System.Drawing.Point(612, 117);
+            this.lblCreatedBy.Location = new System.Drawing.Point(705, 118);
             this.lblCreatedBy.Name = "lblCreatedBy";
             this.lblCreatedBy.Size = new System.Drawing.Size(43, 23);
             this.lblCreatedBy.TabIndex = 34;
             this.lblCreatedBy.Text = "[???]";
-            // 
-            // pictureBox11
-            // 
-            this.pictureBox11.Image = global::DVLD.Properties.Resources.Person_321;
-            this.pictureBox11.Location = new System.Drawing.Point(574, 117);
-            this.pictureBox11.Name = "pictureBox11";
-            this.pictureBox11.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.pictureBox11.TabIndex = 33;
-            this.pictureBox11.TabStop = false;
+            this.lblCreatedBy.Click += new System.EventHandler(this.lblCreatedBy_Click);
             // 
             // lbl22
             // 
             this.lbl22.AutoSize = true;
             this.lbl22.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl22.Location = new System.Drawing.Point(426, 117);
+            this.lbl22.Location = new System.Drawing.Point(502, 118);
             this.lbl22.Name = "lbl22";
             this.lbl22.Size = new System.Drawing.Size(108, 23);
             this.lbl22.TabIndex = 32;
@@ -152,16 +143,6 @@
             this.lblApplicantName.TabIndex = 31;
             this.lblApplicantName.Text = "[???]";
             // 
-            // pictureBox10
-            // 
-            this.pictureBox10.Image = global::DVLD.Properties.Resources.Name;
-            this.pictureBox10.Location = new System.Drawing.Point(153, 191);
-            this.pictureBox10.Name = "pictureBox10";
-            this.pictureBox10.Size = new System.Drawing.Size(42, 37);
-            this.pictureBox10.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox10.TabIndex = 30;
-            this.pictureBox10.TabStop = false;
-            // 
             // label17
             // 
             this.label17.AutoSize = true;
@@ -176,27 +157,17 @@
             // 
             this.lblStatusDate.AutoSize = true;
             this.lblStatusDate.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStatusDate.Location = new System.Drawing.Point(621, 79);
+            this.lblStatusDate.Location = new System.Drawing.Point(705, 80);
             this.lblStatusDate.Name = "lblStatusDate";
             this.lblStatusDate.Size = new System.Drawing.Size(94, 23);
             this.lblStatusDate.TabIndex = 28;
             this.lblStatusDate.Text = "[??/??/????]";
             // 
-            // pictureBox8
-            // 
-            this.pictureBox8.Image = global::DVLD.Properties.Resources.Screenshot_2026_08_13_002104;
-            this.pictureBox8.Location = new System.Drawing.Point(574, 79);
-            this.pictureBox8.Name = "pictureBox8";
-            this.pictureBox8.Size = new System.Drawing.Size(41, 32);
-            this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
-            this.pictureBox8.TabIndex = 27;
-            this.pictureBox8.TabStop = false;
-            // 
             // lbl21
             // 
             this.lbl21.AutoSize = true;
             this.lbl21.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl21.Location = new System.Drawing.Point(426, 79);
+            this.lbl21.Location = new System.Drawing.Point(502, 80);
             this.lbl21.Name = "lbl21";
             this.lbl21.Size = new System.Drawing.Size(107, 23);
             this.lbl21.TabIndex = 26;
@@ -206,27 +177,17 @@
             // 
             this.lblApplicationDate.AutoSize = true;
             this.lblApplicationDate.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblApplicationDate.Location = new System.Drawing.Point(621, 41);
+            this.lblApplicationDate.Location = new System.Drawing.Point(705, 41);
             this.lblApplicationDate.Name = "lblApplicationDate";
             this.lblApplicationDate.Size = new System.Drawing.Size(94, 23);
             this.lblApplicationDate.TabIndex = 25;
             this.lblApplicationDate.Text = "[??/??/????]";
             // 
-            // pictureBox9
-            // 
-            this.pictureBox9.Image = global::DVLD.Properties.Resources.Date;
-            this.pictureBox9.Location = new System.Drawing.Point(574, 41);
-            this.pictureBox9.Name = "pictureBox9";
-            this.pictureBox9.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.pictureBox9.TabIndex = 24;
-            this.pictureBox9.TabStop = false;
-            // 
             // lbl20
             // 
             this.lbl20.AutoSize = true;
             this.lbl20.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl20.Location = new System.Drawing.Point(426, 41);
+            this.lbl20.Location = new System.Drawing.Point(502, 42);
             this.lbl20.Name = "lbl20";
             this.lbl20.Size = new System.Drawing.Size(156, 23);
             this.lbl20.TabIndex = 23;
@@ -241,16 +202,6 @@
             this.lblApplicationType.Size = new System.Drawing.Size(43, 23);
             this.lblApplicationType.TabIndex = 22;
             this.lblApplicationType.Text = "[???]";
-            // 
-            // pictureBox6
-            // 
-            this.pictureBox6.Image = global::DVLD.Properties.Resources.ApplicationType;
-            this.pictureBox6.Location = new System.Drawing.Point(161, 154);
-            this.pictureBox6.Name = "pictureBox6";
-            this.pictureBox6.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox6.TabIndex = 21;
-            this.pictureBox6.TabStop = false;
             // 
             // label9
             // 
@@ -272,16 +223,6 @@
             this.lblApplicationFees.TabIndex = 19;
             this.lblApplicationFees.Text = "[$$$]";
             // 
-            // pictureBox7
-            // 
-            this.pictureBox7.Image = global::DVLD.Properties.Resources.money_32;
-            this.pictureBox7.Location = new System.Drawing.Point(161, 116);
-            this.pictureBox7.Name = "pictureBox7";
-            this.pictureBox7.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.pictureBox7.TabIndex = 18;
-            this.pictureBox7.TabStop = false;
-            // 
             // label11
             // 
             this.label11.AutoSize = true;
@@ -296,21 +237,11 @@
             // 
             this.lblApplicationStatus.AutoSize = true;
             this.lblApplicationStatus.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblApplicationStatus.Location = new System.Drawing.Point(199, 79);
+            this.lblApplicationStatus.Location = new System.Drawing.Point(208, 79);
             this.lblApplicationStatus.Name = "lblApplicationStatus";
             this.lblApplicationStatus.Size = new System.Drawing.Size(43, 23);
             this.lblApplicationStatus.TabIndex = 16;
             this.lblApplicationStatus.Text = "[???]";
-            // 
-            // pictureBox4
-            // 
-            this.pictureBox4.Image = global::DVLD.Properties.Resources.Status;
-            this.pictureBox4.Location = new System.Drawing.Point(153, 79);
-            this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(40, 31);
-            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox4.TabIndex = 15;
-            this.pictureBox4.TabStop = false;
             // 
             // label5
             // 
@@ -332,16 +263,6 @@
             this.lblApplicationID.TabIndex = 13;
             this.lblApplicationID.Text = "[???]";
             // 
-            // pictureBox5
-            // 
-            this.pictureBox5.Image = global::DVLD.Properties.Resources.Number_321;
-            this.pictureBox5.Location = new System.Drawing.Point(143, 32);
-            this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.pictureBox5.TabIndex = 12;
-            this.pictureBox5.TabStop = false;
-            // 
             // label7
             // 
             this.label7.AutoSize = true;
@@ -352,23 +273,103 @@
             this.label7.TabIndex = 11;
             this.label7.Text = "Application ID: ";
             // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = global::DVLD.Properties.Resources.Status1;
+            this.pictureBox2.Location = new System.Drawing.Point(165, 73);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(42, 40);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 37;
+            this.pictureBox2.TabStop = false;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::DVLD.Properties.Resources.schedule;
+            this.pictureBox1.Location = new System.Drawing.Point(657, 36);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(42, 37);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 36;
+            this.pictureBox1.TabStop = false;
+            // 
+            // pictureBox11
+            // 
+            this.pictureBox11.Image = global::DVLD.Properties.Resources.Person_321;
+            this.pictureBox11.Location = new System.Drawing.Point(657, 109);
+            this.pictureBox11.Name = "pictureBox11";
+            this.pictureBox11.Size = new System.Drawing.Size(42, 32);
+            this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox11.TabIndex = 33;
+            this.pictureBox11.TabStop = false;
+            // 
+            // pictureBox10
+            // 
+            this.pictureBox10.Image = global::DVLD.Properties.Resources.user1;
+            this.pictureBox10.Location = new System.Drawing.Point(153, 190);
+            this.pictureBox10.Name = "pictureBox10";
+            this.pictureBox10.Size = new System.Drawing.Size(42, 25);
+            this.pictureBox10.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox10.TabIndex = 30;
+            this.pictureBox10.TabStop = false;
+            // 
+            // pictureBox8
+            // 
+            this.pictureBox8.Image = global::DVLD.Properties.Resources.Screenshot_2026_08_13_002104;
+            this.pictureBox8.Location = new System.Drawing.Point(658, 79);
+            this.pictureBox8.Name = "pictureBox8";
+            this.pictureBox8.Size = new System.Drawing.Size(41, 32);
+            this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
+            this.pictureBox8.TabIndex = 27;
+            this.pictureBox8.TabStop = false;
+            // 
+            // pictureBox6
+            // 
+            this.pictureBox6.Image = global::DVLD.Properties.Resources.ApplicationType;
+            this.pictureBox6.Location = new System.Drawing.Point(153, 154);
+            this.pictureBox6.Name = "pictureBox6";
+            this.pictureBox6.Size = new System.Drawing.Size(40, 32);
+            this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox6.TabIndex = 21;
+            this.pictureBox6.TabStop = false;
+            // 
+            // pictureBox7
+            // 
+            this.pictureBox7.Image = global::DVLD.Properties.Resources.money_32;
+            this.pictureBox7.Location = new System.Drawing.Point(165, 116);
+            this.pictureBox7.Name = "pictureBox7";
+            this.pictureBox7.Size = new System.Drawing.Size(32, 32);
+            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.pictureBox7.TabIndex = 18;
+            this.pictureBox7.TabStop = false;
+            // 
+            // pictureBox5
+            // 
+            this.pictureBox5.Image = global::DVLD.Properties.Resources.Number_321;
+            this.pictureBox5.Location = new System.Drawing.Point(165, 33);
+            this.pictureBox5.Name = "pictureBox5";
+            this.pictureBox5.Size = new System.Drawing.Size(32, 32);
+            this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.pictureBox5.TabIndex = 12;
+            this.pictureBox5.TabStop = false;
+            // 
             // ctrlApplicationBasicInfo
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.Controls.Add(this.gpApplicationInfo);
             this.Name = "ctrlApplicationBasicInfo";
-            this.Size = new System.Drawing.Size(868, 294);
+            this.Size = new System.Drawing.Size(967, 294);
             this.Load += new System.EventHandler(this.ctrlApplicationBasicInfo_Load);
             this.gpApplicationInfo.ResumeLayout(false);
             this.gpApplicationInfo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.ResumeLayout(false);
 
@@ -388,7 +389,6 @@
         private System.Windows.Forms.PictureBox pictureBox8;
         private System.Windows.Forms.Label lbl21;
         private System.Windows.Forms.Label lblApplicationDate;
-        private System.Windows.Forms.PictureBox pictureBox9;
         private System.Windows.Forms.Label lbl20;
         private System.Windows.Forms.Label lblApplicationType;
         private System.Windows.Forms.PictureBox pictureBox6;
@@ -397,10 +397,11 @@
         private System.Windows.Forms.PictureBox pictureBox7;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label lblApplicationStatus;
-        private System.Windows.Forms.PictureBox pictureBox4;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label lblApplicationID;
         private System.Windows.Forms.PictureBox pictureBox5;
         private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox pictureBox2;
     }
 }

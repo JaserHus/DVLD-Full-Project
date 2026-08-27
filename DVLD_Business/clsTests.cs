@@ -50,6 +50,35 @@ namespace DVLD_Business
             return TestDataAccess.GetPassedTestCount(LocalDrivingLicenseTestID);
         }
 
+        public static bool PassedAllTests(int LocalDrivingLicenseTestID)
+        {
+            return (GetPassedTestCount(LocalDrivingLicenseTestID) == 3);
+        }
+        private  bool _AddNewTest ()
+        {
+            this.TestID = TestDataAccess.AddNewTest(this.TestAppointmentID, this.TestResult, this.Note, this.CreatedByUserID);
+            return TestID > 0;
+        }
+
+        public static clsTests GetTestByID(int testID)
+        {
+            int   TestAppointmentID = -1, CreatedByUserID = -1;
+            bool TestResult = false;
+            string Note = "";
+            CreatedByUserID = -1;
+
+            if (TestDataAccess.GetTestByID(testID, ref TestAppointmentID, ref TestResult, ref Note, ref CreatedByUserID))
+            {
+                return new clsTests(testID, TestAppointmentID, TestResult, Note, CreatedByUserID);
+            }
+            else
+                return null;
+        }
+
+        public static int GetTestID (int testAppointmentID)
+        {
+            return TestDataAccess.GetTestID(testAppointmentID);
+        }
 
     }
 }

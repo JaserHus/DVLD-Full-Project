@@ -44,7 +44,7 @@ namespace DVLD_Business
             ReplaceDamagedDrivingLicense = 4,
             ReleaseDetainedDrivingLicsense = 5,
             NewInternationalLicense = 6,
-            RetakLicense = 8,
+            RetakeTest = 7
         }
 
         public clsApplicationTypes ApplicationTypeInfo;
@@ -55,10 +55,18 @@ namespace DVLD_Business
         public int ApplicationID { get; set; }
 
         public int PersonID { get; set; }
-        public clsPerson PersonInfo;
+        public clsPerson PersonInfo {  get; set; }
 
-        public int UserID { get; set; } // the user who creates this application.
-        public clsUser UserInfo;
+        public string ApplicantFullName
+        {
+            get
+            {
+                return PersonInfo.FullName;
+            }
+        }
+
+        public int CreatedByUserID { get; set; } // the user who creates this application.
+        public clsUser UserInfo { get; set; }
 
         public DateTime ApplicationDate { get; set; }
 
@@ -71,7 +79,7 @@ namespace DVLD_Business
         {
             ApplicationID = -1;
             PersonID = -1;
-            UserID = -1;
+            CreatedByUserID = -1;
             ApplicationDate = DateTime.Now;
             LastApplicationStatus = DateTime.Now;
             Fees = 0;
@@ -86,7 +94,7 @@ namespace DVLD_Business
             this.ApplicationID = ApplicationID;
             this.PersonID = PersonID;
             this.PersonInfo = clsPerson.FindPerson(PersonID);
-            this.UserID = UserID;
+            this.CreatedByUserID = UserID;
             this.UserInfo = clsUser.FindUser(UserID);
             this.ApplicationDate = ApplicationDate;
             this.LastApplicationStatus = LastApplicationStatus;
@@ -100,7 +108,7 @@ namespace DVLD_Business
 
         private bool _AddNewApplication()
         {
-            this.ApplicationID = ApplicationDataAccess.AddNewApplication(this.PersonID, this.ApplicationDate, this.ApplicationTypeID, (byte)this.ApplicationStatus, this.LastApplicationStatus, this.Fees, this.UserID);
+            this.ApplicationID = ApplicationDataAccess.AddNewApplication(this.PersonID, this.ApplicationDate, this.ApplicationTypeID, (byte)this.ApplicationStatus, this.LastApplicationStatus, this.Fees, this.CreatedByUserID);
             return ApplicationID > 0;
         }
 

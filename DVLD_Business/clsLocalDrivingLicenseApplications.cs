@@ -14,7 +14,7 @@ namespace DVLD_Business
         private enMode _Mode;
         public int LocalDrivingLicenseApplicationID { get; set; }
         public int ApplicationID { get; set; }
-        public clsApplication ApplicationInfo;
+        public clsApplication ApplicationInfo { get; set; }
         public int LicenseClassID { get; set; }
         public clsLicenseClasses LicenseClassInfo;
 
@@ -117,5 +117,12 @@ namespace DVLD_Business
         {
             return clsTests.GetPassedTestCount(this.LocalDrivingLicenseApplicationID);
         }
+
+        public static bool DoesPassTestType(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestType)
+        {
+            return clsTestAppointments.IsTestTypeAlreadyPassed(LocalDrivingLicenseApplicationID, (byte)TestType);
+        }
+
+
     }
 }

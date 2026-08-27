@@ -103,7 +103,6 @@
             this.txtbUsername.Name = "txtbUsername";
             this.txtbUsername.Size = new System.Drawing.Size(200, 22);
             this.txtbUsername.TabIndex = 63;
-           
             // 
             // txtbPassword
             // 
@@ -174,7 +173,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(643, 558);
             this.panel2.TabIndex = 69;
-           
             // 
             // btnClose
             // 
@@ -234,6 +232,7 @@
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.IsMdiContainer = true;
             this.Name = "frmLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmLogin";

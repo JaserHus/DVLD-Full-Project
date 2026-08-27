@@ -83,7 +83,7 @@ namespace DVLD.Applications.LocalDrivingLicense
         {
           
             _LocalDrivingApplication.ApplicationInfo.PersonID = _PersonID;
-            _LocalDrivingApplication.ApplicationInfo.UserID = clsGlobal.currentUser.UserID;
+            _LocalDrivingApplication.ApplicationInfo.CreatedByUserID = clsGlobal.currentUser.UserID;
 
             _LocalDrivingApplication.ApplicationInfo.ApplicationTypeID = (int)clsApplication.enApplicationType.NewLocalDrivingLicense ;
             _LocalDrivingApplication.ApplicationInfo.ApplicationDate = DateTime.Now;

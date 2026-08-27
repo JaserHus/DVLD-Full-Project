@@ -28,53 +28,48 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label3 = new System.Windows.Forms.Label();
+            this.components = new System.ComponentModel.Container();
+            this.lblAppointmentTitle = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.dgvTestList = new System.Windows.Forms.DataGridView();
             this.label1 = new System.Windows.Forms.Label();
             this.lblRecordsCount = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.btnClose = new System.Windows.Forms.Button();
+            this.TestTypeImage = new System.Windows.Forms.PictureBox();
+            this.btnAddNewRetakeAppointment = new System.Windows.Forms.Button();
+            this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.takeTestToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.ctrlDrivingLicenseApplicationInfo1 = new DVLD.Tests.Controls.CtrlDrivingLicenseApplicationInfo();
-            this.button1 = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTestList)).BeginInit();
+            this.contextMenuStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.TestTypeImage)).BeginInit();
             this.SuspendLayout();
             // 
-            // label3
+            // lblAppointmentTitle
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.Red;
-            this.label3.Location = new System.Drawing.Point(12, 101);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(401, 45);
-            this.label3.TabIndex = 100;
-            this.label3.Text = "Vision Test Appointment";
+            this.lblAppointmentTitle.AutoSize = true;
+            this.lblAppointmentTitle.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAppointmentTitle.ForeColor = System.Drawing.Color.Red;
+            this.lblAppointmentTitle.Location = new System.Drawing.Point(12, 101);
+            this.lblAppointmentTitle.Name = "lblAppointmentTitle";
+            this.lblAppointmentTitle.Size = new System.Drawing.Size(401, 45);
+            this.lblAppointmentTitle.TabIndex = 100;
+            this.lblAppointmentTitle.Text = "Vision Test Appointment";
             // 
             // panel1
             // 
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel1.Controls.Add(this.pictureBox1);
-            this.panel1.Controls.Add(this.label3);
+            this.panel1.Controls.Add(this.TestTypeImage);
+            this.panel1.Controls.Add(this.lblAppointmentTitle);
             this.panel1.Location = new System.Drawing.Point(332, 3);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(437, 147);
+            this.panel1.Size = new System.Drawing.Size(433, 147);
             this.panel1.TabIndex = 102;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::DVLD.Properties.Resources.eyetest__1_;
-            this.pictureBox1.Location = new System.Drawing.Point(107, 0);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(173, 111);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 104;
-            this.pictureBox1.TabStop = false;
             // 
             // dgvTestList
             // 
@@ -84,6 +79,8 @@
             this.dgvTestList.BackgroundColor = System.Drawing.Color.White;
             this.dgvTestList.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.dgvTestList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvTestList.ContextMenuStrip = this.contextMenuStrip1;
+            this.dgvTestList.Cursor = System.Windows.Forms.Cursors.Default;
             this.dgvTestList.Location = new System.Drawing.Point(61, 600);
             this.dgvTestList.Name = "dgvTestList";
             this.dgvTestList.ReadOnly = true;
@@ -126,13 +123,22 @@
             this.label2.TabIndex = 107;
             this.label2.Text = "Records: ";
             // 
+            // contextMenuStrip1
+            // 
+            this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.editToolStripMenuItem,
+            this.takeTestToolStripMenuItem});
+            this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Size = new System.Drawing.Size(142, 56);
+            // 
             // btnClose
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(851, 739);
+            this.btnClose.Location = new System.Drawing.Point(847, 739);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(126, 40);
             this.btnClose.TabIndex = 109;
@@ -140,32 +146,58 @@
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
+            // TestTypeImage
+            // 
+            this.TestTypeImage.Image = global::DVLD.Properties.Resources.eyetest__1_;
+            this.TestTypeImage.Location = new System.Drawing.Point(107, 0);
+            this.TestTypeImage.Name = "TestTypeImage";
+            this.TestTypeImage.Size = new System.Drawing.Size(173, 111);
+            this.TestTypeImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.TestTypeImage.TabIndex = 104;
+            this.TestTypeImage.TabStop = false;
+            // 
+            // btnAddNewRetakeAppointment
+            // 
+            this.btnAddNewRetakeAppointment.Image = global::DVLD.Properties.Resources.AddAppointment1;
+            this.btnAddNewRetakeAppointment.Location = new System.Drawing.Point(928, 546);
+            this.btnAddNewRetakeAppointment.Name = "btnAddNewRetakeAppointment";
+            this.btnAddNewRetakeAppointment.Size = new System.Drawing.Size(49, 51);
+            this.btnAddNewRetakeAppointment.TabIndex = 110;
+            this.btnAddNewRetakeAppointment.UseVisualStyleBackColor = true;
+            this.btnAddNewRetakeAppointment.Click += new System.EventHandler(this.btnAddNewRetakeAppointment_Click);
+            // 
+            // editToolStripMenuItem
+            // 
+            this.editToolStripMenuItem.Image = global::DVLD.Properties.Resources.editTest;
+            this.editToolStripMenuItem.Name = "editToolStripMenuItem";
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(141, 26);
+            this.editToolStripMenuItem.Text = "Edit";
+            this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
+            // 
+            // takeTestToolStripMenuItem
+            // 
+            this.takeTestToolStripMenuItem.Image = global::DVLD.Properties.Resources.TakeTestpng;
+            this.takeTestToolStripMenuItem.Name = "takeTestToolStripMenuItem";
+            this.takeTestToolStripMenuItem.Size = new System.Drawing.Size(141, 26);
+            this.takeTestToolStripMenuItem.Text = "Take Test";
+            // 
             // ctrlDrivingLicenseApplicationInfo1
             // 
             this.ctrlDrivingLicenseApplicationInfo1.BackColor = System.Drawing.Color.White;
             this.ctrlDrivingLicenseApplicationInfo1.EnableShowLicense = false;
             this.ctrlDrivingLicenseApplicationInfo1.Font = new System.Drawing.Font("Vivaldi", 8.25F);
-            this.ctrlDrivingLicenseApplicationInfo1.Location = new System.Drawing.Point(4, 120);
+            this.ctrlDrivingLicenseApplicationInfo1.Location = new System.Drawing.Point(13, 120);
             this.ctrlDrivingLicenseApplicationInfo1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.ctrlDrivingLicenseApplicationInfo1.Name = "ctrlDrivingLicenseApplicationInfo1";
             this.ctrlDrivingLicenseApplicationInfo1.Size = new System.Drawing.Size(1019, 435);
             this.ctrlDrivingLicenseApplicationInfo1.TabIndex = 103;
-            // 
-            // button1
-            // 
-            this.button1.Image = global::DVLD.Properties.Resources.AddAppointment1;
-            this.button1.Location = new System.Drawing.Point(928, 546);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(49, 51);
-            this.button1.TabIndex = 110;
-            this.button1.UseVisualStyleBackColor = true;
             // 
             // frmManageTestAppointment
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1325, 813);
+            this.ClientSize = new System.Drawing.Size(1321, 813);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblRecordsCount);
             this.Controls.Add(this.label2);
@@ -173,29 +205,33 @@
             this.Controls.Add(this.dgvTestList);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.ctrlDrivingLicenseApplicationInfo1);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.btnAddNewRetakeAppointment);
             this.Name = "frmManageTestAppointment";
             this.Text = "frmManageTestAppointment";
             this.Load += new System.EventHandler(this.frmManageTestAppointment_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTestList)).EndInit();
+            this.contextMenuStrip1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.TestTypeImage)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblAppointmentTitle;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox TestTypeImage;
         private Controls.CtrlDrivingLicenseApplicationInfo ctrlDrivingLicenseApplicationInfo1;
         private System.Windows.Forms.DataGridView dgvTestList;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label lblRecordsCount;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Button btnClose;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnAddNewRetakeAppointment;
+        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
+        private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem takeTestToolStripMenuItem;
     }
 }

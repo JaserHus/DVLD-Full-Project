@@ -280,7 +280,7 @@ namespace DVLD.Applications.LocalDrivingLicense
 
         private void visionTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmManageTestAppointment frm = new frmManageTestAppointment((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value,(byte) clsTestType.enTestType.VisionTest);
+            frmManageTestAppointment frm = new frmManageTestAppointment((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value,clsTestType.enTestType.VisionTest);
             frm.ShowDialog();
             _ShowLocalDrivingLicenseApplications();
         }

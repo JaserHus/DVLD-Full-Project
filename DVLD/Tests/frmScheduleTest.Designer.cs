@@ -65,6 +65,7 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.ctrlTestTypeSchedule1);
             this.Name = "frmScheduleTest";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Schedule Test";
             this.Load += new System.EventHandler(this.frmScheduleTest_Load);
             this.ResumeLayout(false);

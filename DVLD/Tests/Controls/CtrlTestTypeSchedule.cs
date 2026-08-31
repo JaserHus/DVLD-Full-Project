@@ -89,7 +89,7 @@ namespace DVLD.Tests.Controls
             }
 
             //decide if the createion mode is retake test or not based if the person attended this test before
-            if (clsTestAppointments.HasTakenTestType(_LocalDrivingLicenseApplicationID, (byte)_TestTypeID))
+            if (clsTestAppointments.HasTakenTestType(_LocalDrivingLicenseApplicationID, (int)_TestTypeID))
             {
                 _CreationMode = enCreationMode.RetakeTestSchedule;
             }
@@ -102,7 +102,7 @@ namespace DVLD.Tests.Controls
             lblApplicationID.Text = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID.ToString();
             lblDrivingClassName.Text = _LocalDrivingLicenseApplication.LicenseClassInfo.LicenseClassName;
             lblApplicantName.Text = _LocalDrivingLicenseApplication.ApplicationInfo.PersonInfo.FullName;
-            lblTrails.Text = clsTestAppointments.GetTotalTrailsForTestType(_LocalDrivingLicenseApplicationID, (byte)_TestTypeID).ToString();
+            lblTrails.Text = clsTestAppointments.GetTotalTrailsForTestType(_LocalDrivingLicenseApplicationID, (int)_TestTypeID).ToString();
 
 
 
@@ -111,7 +111,7 @@ namespace DVLD.Tests.Controls
                 _TestAppointment = new clsTestAppointments();
                 lblAppointmentFees.Text = clsTestType.FindTestTypeByID(_TestTypeID).Fees.ToString();
                 dtpTestAppointmentDate.MinDate =DateTime.Today.AddDays(1);
-                dtpTestAppointmentDate.Value = DateTime.Today.AddDays(1); // allow only days after today 
+               dtpTestAppointmentDate.Value = DateTime.Today.AddDays(1); // allow only days after today 
                 lblRetakeTestAppointmentID.Text = "N/A";
                
 
@@ -147,6 +147,8 @@ namespace DVLD.Tests.Controls
 
             if (!_HandleActiveTestAppointment())
                 return;
+            if (!_HandleAlreadyPassedThisTestType())   
+                return;
 
             if (!_HandleLockedAppointment())
                 return;
@@ -155,7 +157,6 @@ namespace DVLD.Tests.Controls
                 return;
 
         }
-
 
 
         private bool _HandleActiveTestAppointment()
@@ -171,7 +172,18 @@ namespace DVLD.Tests.Controls
             return true;
         }
 
-
+        private bool _HandleAlreadyPassedThisTestType()
+        {
+            if (_Mode == enMode.AddNew && clsTestAppointments.IsTestTypeAlreadyPassed(_LocalDrivingLicenseApplicationID, (int)_TestTypeID))
+            {
+                lblUserMessage.Visible = true;
+                lblUserMessage.Text = "This test type has already been passed.";
+                btnSave.Enabled = false;
+                dtpTestAppointmentDate.Enabled = false;
+                return false;
+            }
+            return true;
+        }
         private bool _LoadTestAppointmentData()
         {
             _TestAppointment = clsTestAppointments.GetTestAppointmentByID(_TestAppointmentID);
@@ -187,7 +199,6 @@ namespace DVLD.Tests.Controls
             lblAppointmentFees.Text = _TestAppointment.PaidFees.ToString();
 
             dtpTestAppointmentDate.Value = _TestAppointment.AppointmentDate;
-
 
 
             if (_TestAppointment.RetakeTestApplicationID == -1)
@@ -239,7 +250,7 @@ namespace DVLD.Tests.Controls
                     return true;
 
                 case clsTestType.enTestType.WrittenTest:
-                    if(!clsTestAppointments.IsTestTypeAlreadyPassed(_LocalDrivingLicenseApplicationID,(byte)clsTestType.enTestType.VisionTest ))
+                    if(!clsTestAppointments.IsTestTypeAlreadyPassed(_LocalDrivingLicenseApplicationID,(int)clsTestType.enTestType.VisionTest ))
                     {
                         lblUserMessage.Text = "Cannot Sechule, Vision Test should be passed first";
                         lblUserMessage.Visible = true;
@@ -251,7 +262,7 @@ namespace DVLD.Tests.Controls
 
 
                 case clsTestType.enTestType.StreetTest:
-                    if (!clsTestAppointments.IsTestTypeAlreadyPassed(_LocalDrivingLicenseApplicationID, (byte)clsTestType.enTestType.WrittenTest))
+                    if (!clsTestAppointments.IsTestTypeAlreadyPassed(_LocalDrivingLicenseApplicationID, (int)clsTestType.enTestType.WrittenTest))
                     {
                         lblUserMessage.Text = "Cannot Sechule, Written Test should be passed first";
                         lblUserMessage.Visible = true;
@@ -307,7 +318,7 @@ namespace DVLD.Tests.Controls
             _TestAppointment.TestTypeID = _TestTypeID;
             _TestAppointment.LocalDrivingLicenseApplicationID = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID;
             _TestAppointment.AppointmentDate = dtpTestAppointmentDate.Value;
-            _TestAppointment.PaidFees = Convert.ToDecimal(lblAppointmentFees.Text);
+            _TestAppointment.PaidFees = Convert.ToDecimal(lblTotalFees.Text);
             _TestAppointment.CreatedByUserID = clsGlobal.currentUser.UserID;
 
             if (_TestAppointment.Save())
@@ -322,6 +333,16 @@ namespace DVLD.Tests.Controls
         }
 
         private void CtrlTestTypeSchedule_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTestTitle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
         {
 
         }

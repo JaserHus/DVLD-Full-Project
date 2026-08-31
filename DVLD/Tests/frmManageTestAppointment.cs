@@ -117,5 +117,12 @@ namespace DVLD.Tests
             frm.ShowDialog();
             _ShowTestsAppointmentList();
         }
+
+        private void takeTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+         frmTakeTestScheduled frm = new frmTakeTestScheduled((int)dgvTestList.CurrentRow.Cells[0].Value, _TestType);
+           frm.ShowDialog();
+            _ShowTestsAppointmentList();
+        }
     }
 }

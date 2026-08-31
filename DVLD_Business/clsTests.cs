@@ -1,6 +1,7 @@
 ﻿using DVLD_DataAccess;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,9 +14,9 @@ namespace DVLD_Business
         public enMode Mode;
        public int TestID { get; set; }
         public int TestAppointmentID {  get; set; }
-        clsTestAppointments TestAppointments; 
+        public clsTestAppointments TestAppointmentInfo { get; set; } 
         public bool TestResult { get; set; }
-        public string Note {  get; set; }
+        public string Notes {  get; set; }
         public int CreatedByUserID { get; set; }
 
 
@@ -24,7 +25,7 @@ namespace DVLD_Business
             TestID = -1;
             TestAppointmentID = -1;
             TestResult = false;
-            Note = "";
+            Notes = "";
             CreatedByUserID = -1;
             Mode = enMode.AddNew;
         }
@@ -35,15 +36,20 @@ namespace DVLD_Business
 
             TestAppointmentID = testAppointmentID;
 
-            TestAppointments = clsTestAppointments.GetTestAppointmentByID(TestAppointmentID);
+            TestAppointmentInfo = clsTestAppointments.GetTestAppointmentByID(TestAppointmentID);
 
             TestResult = testResult;
 
-            Note = note;
+            Notes = note;
 
             CreatedByUserID = createdByUserID;
 
             Mode = enMode.Update;
+        }
+
+        public static DataTable GetAllTests()
+        {
+            return TestDataAccess.GetAllTests();
         }
         public static int GetPassedTestCount(int LocalDrivingLicenseTestID)
         {
@@ -56,9 +62,15 @@ namespace DVLD_Business
         }
         private  bool _AddNewTest ()
         {
-            this.TestID = TestDataAccess.AddNewTest(this.TestAppointmentID, this.TestResult, this.Note, this.CreatedByUserID);
+            this.TestID = TestDataAccess.AddNewTest(this.TestAppointmentID, this.TestResult, this.Notes, this.CreatedByUserID);
             return TestID > 0;
         }
+
+        private bool _UpdateTest()
+        {
+            return TestDataAccess.UpdateTest(this.TestID, this.TestAppointmentID, this.TestResult, this.Notes, this.CreatedByUserID);
+        }
+
 
         public static clsTests GetTestByID(int testID)
         {
@@ -80,5 +92,23 @@ namespace DVLD_Business
             return TestDataAccess.GetTestID(testAppointmentID);
         }
 
+        public bool Save()
+        {
+            switch (Mode)
+            {
+                case enMode.AddNew:
+                    if (_AddNewTest())
+                    {
+                        Mode = enMode.Update;
+                        return true;
+                    }
+                    return false;
+
+                case enMode.Update:
+                    return _UpdateTest();
+            }
+
+            return false;
+        }
     }
 }

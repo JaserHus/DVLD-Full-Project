@@ -11,7 +11,7 @@ namespace DVLD_DataAccess
     public class TestAppointmentData
     {
 
-        public static DataTable GetApplicationTestAppointmentPerTestType(int LocalDrivingLicenseApplicationID, byte TestTypeID)
+        public static DataTable GetApplicationTestAppointmentPerTestType(int LocalDrivingLicenseApplicationID, int TestTypeID)
         {
             DataTable dtTestList = new DataTable();
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
@@ -65,7 +65,7 @@ namespace DVLD_DataAccess
             return dtTestList;
         }
 
-        public static bool GetLastTestAppointment(int localDrivingLicenseApplicationID, byte TestTypeID, ref int TestAppointmentID, ref DateTime AppointmentDate, ref decimal PaidFees, ref int CreatedByUserID, ref bool IsLocked, ref int RetakeTestApplicationID)
+        public static bool GetLastTestAppointment(int localDrivingLicenseApplicationID, int TestTypeID, ref int TestAppointmentID, ref DateTime AppointmentDate, ref decimal PaidFees, ref int CreatedByUserID, ref bool IsLocked, ref int RetakeTestApplicationID)
         {
             bool IsFound = false;
 
@@ -112,7 +112,7 @@ namespace DVLD_DataAccess
 
             return IsFound;
         }
-        public static int AddNewTestAppointment(byte testTypeID, int locadDrivingLicenseApplicationID, DateTime AppointmentDate, decimal paidFees, int createdByUserID, bool isLocked, int RetakeTestApplicationID)
+        public static int AddNewTestAppointment(int testTypeID, int locadDrivingLicenseApplicationID, DateTime AppointmentDate, decimal paidFees, int createdByUserID, bool isLocked, int RetakeTestApplicationID)
         {
             int AppointmentID = -1;
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
@@ -208,7 +208,7 @@ namespace DVLD_DataAccess
             return IsUpdated;
         }
 
-        public static int GetActiveAppointmentID(int localDrivingLicenseApplicationID, byte testTypeID)
+        public static int GetActiveAppointmentID(int localDrivingLicenseApplicationID, int testTypeID)
         {
             int ActiveAppointmentID = -1;
 
@@ -245,7 +245,7 @@ namespace DVLD_DataAccess
             return ActiveAppointmentID;
         }
 
-        public static bool IsTestTypeAlreadyPassed(int localDrivingLicenseApplicationID, byte testTypeID)
+        public static bool IsTestTypeAlreadyPassed(int localDrivingLicenseApplicationID, int testTypeID)
         {
             bool IsPassed = false;
 
@@ -278,7 +278,7 @@ namespace DVLD_DataAccess
 
             return IsPassed;
         }
-        public static bool GetTestAppointmentByID( int TestAppointmentID, ref byte TestTypeID, ref int LocalDrivingLicenseApplicationID, ref DateTime AppointmentDate, ref decimal PaidFees, ref int CreatedByUserID, ref bool IsLocked, ref int RetakeTestApplicationID)
+        public static bool GetTestAppointmentByID( int TestAppointmentID, ref int TestTypeID, ref int LocalDrivingLicenseApplicationID, ref DateTime AppointmentDate, ref decimal PaidFees, ref int CreatedByUserID, ref bool IsLocked, ref int RetakeTestApplicationID)
         {
             bool IsFound = false;
 
@@ -302,7 +302,7 @@ namespace DVLD_DataAccess
                 {
                     IsFound = true;
 
-                    TestTypeID = (byte)reader["TestTypeID"];
+                   TestTypeID = (int)reader["TestTypeID"];
 
                     LocalDrivingLicenseApplicationID = (int)reader["LocalDrivingLicenseApplicationID"];
 
@@ -335,7 +335,7 @@ namespace DVLD_DataAccess
             return IsFound;
         }
 
-        public static int GetTotalTrialsForTestType(int localDrivingLicenseApplicationID, byte testTypeID)
+        public static int GetTotalTrialsForTestType(int localDrivingLicenseApplicationID, int testTypeID)
         {
             int TotalTrials = 0;
 
@@ -366,7 +366,7 @@ namespace DVLD_DataAccess
             return TotalTrials;
         }
 
-        public static bool HasTakenTestType(int localDrivingLicenseApplicationID, byte testTypeID)
+        public static bool HasTakenTestType(int localDrivingLicenseApplicationID, int testTypeID)
         {
             bool HasTaken = false;
 

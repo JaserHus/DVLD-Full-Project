@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static DVLD_Business.clsApplication;
+using static DVLD_Business.clsTestType;
 
 namespace DVLD.Applications.LocalDrivingLicense
 {
@@ -63,58 +64,42 @@ namespace DVLD.Applications.LocalDrivingLicense
         {
             int LocadDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
             clsLocalDrivingLicenseApplications localDrivingLicenseApplications = clsLocalDrivingLicenseApplications.GetLocalDrivingLicenseApplicationsByID(LocadDrivingLicenseApplicationID);
-            clsApplication Application = localDrivingLicenseApplications.ApplicationInfo;
 
-            if (localDrivingLicenseApplications == null)
+            int TotalPassedTests = clsTests.GetPassedTestCount(LocadDrivingLicenseApplicationID);
+            bool LicenseExists = localDrivingLicenseApplications.IsLicenseIssued();
+
+            issueToolStripMenuItem.Enabled = (TotalPassedTests == 3) && !LicenseExists;
+
+            showLicenseToolStripMenuItem.Enabled = LicenseExists;
+            editApplicationToolStripMenuItem.Enabled = !LicenseExists && (localDrivingLicenseApplications.ApplicationInfo.ApplicationStatus == clsApplication.enApplicationStatus.New);
+            scheduleTestToolStripMenuItem.Enabled = !LicenseExists;
+
+            canceleApplicationToolStripMenuItem.Enabled = (localDrivingLicenseApplications.ApplicationInfo.ApplicationStatus == clsApplication.enApplicationStatus.New) ;
+
+            deleteApplicationToolStripMenuItem.Enabled =(localDrivingLicenseApplications.ApplicationInfo.ApplicationStatus == clsApplication.enApplicationStatus.New);
+
+            bool visionPassed = clsTestAppointments.IsTestTypeAlreadyPassed(LocadDrivingLicenseApplicationID, (int)clsTestType.enTestType.VisionTest);
+             bool writtenPassed = clsTestAppointments.IsTestTypeAlreadyPassed(LocadDrivingLicenseApplicationID, (int)clsTestType.enTestType.WrittenTest);
+              bool streetPassed = clsTestAppointments.IsTestTypeAlreadyPassed(LocadDrivingLicenseApplicationID, (int)clsTestType.enTestType.StreetTest);
+
+
+            scheduleTestToolStripMenuItem.Enabled = (!visionPassed || !writtenPassed || !streetPassed) && (localDrivingLicenseApplications.ApplicationInfo.ApplicationStatus == clsApplication.enApplicationStatus.New);
+
+            if (scheduleTestToolStripMenuItem.Enabled)
             {
-                return;
-            }
-            switch (Application.ApplicationStatus)
-            {
-                case clsApplication.enApplicationStatus.New:
-                    {
-                        editApplicationToolStripMenuItem.Enabled = true;
-                        deleteApplicationToolStripMenuItem.Enabled = true;
-                        canceleApplicationToolStripMenuItem.Enabled = true;
-                        scheduleTestToolStripMenuItem.Enabled = true;
-                        visionTestToolStripMenuItem.Enabled = true;
-                        WrittenTestToolStripMenuItem.Enabled = false;
-                        StreetTestToolStripMenuItem.Enabled = false;
+                //To Allow Schdule vision test, Person must not passed the same test before.
+                visionTestToolStripMenuItem.Enabled = !visionPassed;
 
-                        issueToolStripMenuItem.Enabled = false;
-                        showLicenseToolStripMenuItem.Enabled = false;
-                        break;
-                    }
-                case clsApplication.enApplicationStatus.Canceled:
-                    {
-                        editApplicationToolStripMenuItem.Enabled = false;
-                        deleteApplicationToolStripMenuItem.Enabled = false;
-                        canceleApplicationToolStripMenuItem.Enabled = false;
+                //To Allow Schdule written test, Person must pass the vision test and must not passed the same test before.
+                WrittenTestToolStripMenuItem.Enabled = visionPassed && !writtenPassed;
 
-                        scheduleTestToolStripMenuItem.Enabled = false;
-                        issueToolStripMenuItem.Enabled = false;
-                        showLicenseToolStripMenuItem.Enabled = false;
-                        visionTestToolStripMenuItem.Enabled = false;
-                        WrittenTestToolStripMenuItem.Enabled = false;
-                        StreetTestToolStripMenuItem.Enabled = false;
-                        break;
-                    }
-                case clsApplication.enApplicationStatus.Completed:
-                    {
-                        editApplicationToolStripMenuItem.Enabled = false;
-                        deleteApplicationToolStripMenuItem.Enabled = false;
-                        canceleApplicationToolStripMenuItem.Enabled = false;
-                        bool isLicenseIssued = localDrivingLicenseApplications.IsLicenseIssued(); // if the status is completed, check if the license  issued
-                        issueToolStripMenuItem.Enabled = !isLicenseIssued; // if license exists do not allow to issue it again
-
-                        scheduleTestToolStripMenuItem.Enabled = false;
-                        showLicenseToolStripMenuItem.Enabled = true;
-
-                        break;
-                    }
+                //To Allow Schdule steet test, Person must pass the vision * written tests, and must not passed the same test before.
+                StreetTestToolStripMenuItem.Enabled = visionPassed && writtenPassed && !streetPassed;
             }
 
-        }
+              
+
+            }
 
         private void frmManageLocalDrivingLicenseApplications_Load(object sender, EventArgs e)
         {
@@ -122,7 +107,17 @@ namespace DVLD.Applications.LocalDrivingLicense
             cbFindyBy.SelectedIndex = 0;
         }
 
-       
+        private void _ScheduleTest(clsTestType.enTestType TestType)
+        {
+
+            int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+            frmManageTestAppointment frm = new frmManageTestAppointment(LocalDrivingLicenseApplicationID, TestType);
+            frm.ShowDialog();
+            //refresh
+            _ShowLocalDrivingLicenseApplications();
+
+        }
+
 
         private void btnClose_Click(object sender, EventArgs e)
         {
@@ -270,7 +265,12 @@ namespace DVLD.Applications.LocalDrivingLicense
 
         private void scheduleTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+            if (clsTests.PassedAllTests(LocalDrivingLicenseApplicationID))
+            {
+                MessageBox.Show("User Already Passed All Test types", "No Tests Required", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
         }
 
         private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
@@ -280,9 +280,17 @@ namespace DVLD.Applications.LocalDrivingLicense
 
         private void visionTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmManageTestAppointment frm = new frmManageTestAppointment((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value,clsTestType.enTestType.VisionTest);
-            frm.ShowDialog();
-            _ShowLocalDrivingLicenseApplications();
+            _ScheduleTest(clsTestType.enTestType.VisionTest);
+        }
+
+        private void WrittenTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _ScheduleTest(clsTestType.enTestType.WrittenTest);
+        }
+
+        private void StreetTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _ScheduleTest(clsTestType.enTestType.StreetTest);
         }
     }
 }

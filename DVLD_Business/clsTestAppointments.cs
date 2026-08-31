@@ -42,7 +42,7 @@ namespace DVLD_Business
             Mode = enMode.AddNew;
         }
 
-        public clsTestAppointments(int testAppointmentID, byte testTypeID, int localDrivingLicenseApplicationID,
+        public clsTestAppointments(int testAppointmentID, int testTypeID, int localDrivingLicenseApplicationID,
         DateTime appointmentDate, decimal paidFees, int createdByUserID, bool isLocked, int retakeTestApplicationID)
         {
             this.TestAppointmentID = testAppointmentID;
@@ -70,13 +70,13 @@ namespace DVLD_Business
 
         public  DataTable GetApplicationTestAppointmentPerTestType( clsTestType.enTestType testType)
         {
-            return TestAppointmentData.GetApplicationTestAppointmentPerTestType(this.LocalDrivingLicenseApplicationID, (byte)testType);
+            return TestAppointmentData.GetApplicationTestAppointmentPerTestType(this.LocalDrivingLicenseApplicationID, (int)testType);
         }
 
 
         public static DataTable GetApplicationTestAppointmentsPerTestType(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID)
         {
-            return TestAppointmentData.GetApplicationTestAppointmentPerTestType(LocalDrivingLicenseApplicationID, (byte)TestTypeID);
+            return TestAppointmentData.GetApplicationTestAppointmentPerTestType(LocalDrivingLicenseApplicationID, (int)TestTypeID);
 
         }
 
@@ -89,19 +89,19 @@ namespace DVLD_Business
 
         private bool _AddNewTestAppointment()
         {
-            this.TestAppointmentID = TestAppointmentData.AddNewTestAppointment((byte)this.TestTypeID, this.LocalDrivingLicenseApplicationID, this.AppointmentDate, this.PaidFees, this.CreatedByUserID,this.IsLocked, this.RetakeTestApplicationID);
+            this.TestAppointmentID = TestAppointmentData.AddNewTestAppointment((int)this.TestTypeID, this.LocalDrivingLicenseApplicationID, this.AppointmentDate, this.PaidFees, this.CreatedByUserID,this.IsLocked, this.RetakeTestApplicationID);
 
             return this.TestAppointmentID != -1;
         }
 
         private bool _UpdateTestAppointment()
         {
-            return TestAppointmentData.UpdateTestAppointment(this.TestAppointmentID, (byte)this.TestTypeID, this.LocalDrivingLicenseApplicationID, this.AppointmentDate, this.PaidFees, this.CreatedByUserID, this.IsLocked, this.RetakeTestApplicationID);
+            return TestAppointmentData.UpdateTestAppointment(this.TestAppointmentID, (int)this.TestTypeID, this.LocalDrivingLicenseApplicationID, this.AppointmentDate, this.PaidFees, this.CreatedByUserID, this.IsLocked, this.RetakeTestApplicationID);
         }
 
         public static clsTestAppointments GetTestAppointmentByID(int TestAppointmentID)
         {
-            byte TestTypeID = 0;
+            int TestTypeID = 0;
             int LocalDrivingLicenseApplicationID = -1, RetakeTestApplicationID = -1;
             DateTime AppointmentDate = DateTime.Now;
             decimal PaidFees = 0;
@@ -110,13 +110,13 @@ namespace DVLD_Business
 
             if (TestAppointmentData.GetTestAppointmentByID(TestAppointmentID, ref TestTypeID, ref LocalDrivingLicenseApplicationID, ref AppointmentDate, ref PaidFees, ref CreatedByUserID, ref IsLocked, ref RetakeTestApplicationID))
             {
-                return new clsTestAppointments(TestAppointmentID, (byte)TestTypeID, LocalDrivingLicenseApplicationID, AppointmentDate, PaidFees, CreatedByUserID, IsLocked, RetakeTestApplicationID);
+                return new clsTestAppointments(TestAppointmentID, (int)TestTypeID, LocalDrivingLicenseApplicationID, AppointmentDate, PaidFees, CreatedByUserID, IsLocked, RetakeTestApplicationID);
             }
 
             return null;
         }
 
-        public static  clsTestAppointments GetLastTestAppointment(int LocalDrivingLicenseApplicationID, byte TestTypeID)
+        public static  clsTestAppointments GetLastTestAppointment(int LocalDrivingLicenseApplicationID, int TestTypeID)
         {
             
             int TestAppointmentID = -1, RetakeTestApplicationID = -1;
@@ -127,7 +127,7 @@ namespace DVLD_Business
 
             if (TestAppointmentData.GetLastTestAppointment (LocalDrivingLicenseApplicationID, TestTypeID,   ref TestAppointmentID, ref AppointmentDate, ref PaidFees, ref CreatedByUserID, ref IsLocked, ref RetakeTestApplicationID))
             {
-                return new clsTestAppointments(TestAppointmentID, (byte)TestTypeID, LocalDrivingLicenseApplicationID, AppointmentDate, PaidFees, CreatedByUserID, IsLocked, RetakeTestApplicationID);
+                return new clsTestAppointments(TestAppointmentID, (int)TestTypeID, LocalDrivingLicenseApplicationID, AppointmentDate, PaidFees, CreatedByUserID, IsLocked, RetakeTestApplicationID);
             }
 
             return null;
@@ -135,14 +135,14 @@ namespace DVLD_Business
 
         public static bool IsThereAnAactiveTestAppointment(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID)
         {
-            return (GetActiveAppointmentID(LocalDrivingLicenseApplicationID, (byte) TestTypeID) > 0);
+            return (GetActiveAppointmentID(LocalDrivingLicenseApplicationID, (int) TestTypeID) > 0);
         }
-        public static int GetActiveAppointmentID(int LocalDrivingLicenseApplicationID, byte TestTypeID)
+        public static int GetActiveAppointmentID(int LocalDrivingLicenseApplicationID, int TestTypeID)
         {
             return TestAppointmentData.GetActiveAppointmentID( LocalDrivingLicenseApplicationID,TestTypeID);
         }
 
-        public static bool IsTestTypeAlreadyPassed(int localDrivingLicenseApplicationID, byte testTypeID)
+        public static bool IsTestTypeAlreadyPassed(int localDrivingLicenseApplicationID, int testTypeID)
         {
             return TestAppointmentData.IsTestTypeAlreadyPassed(localDrivingLicenseApplicationID, testTypeID);
         }
@@ -169,12 +169,12 @@ namespace DVLD_Business
             return false;
         }
 
-        public static int GetTotalTrailsForTestType(int LocalDrivingLicenseApplicationID, byte TestType)
+        public static int GetTotalTrailsForTestType(int LocalDrivingLicenseApplicationID, int TestType)
         {
             return TestAppointmentData.GetTotalTrialsForTestType(LocalDrivingLicenseApplicationID, TestType);
         }
 
-        public static bool HasTakenTestType(int localDrivingLicenseApplicationID, byte testTypeID)
+        public static bool HasTakenTestType(int localDrivingLicenseApplicationID, int testTypeID)
         {
             return TestAppointmentData.HasTakenTestType(localDrivingLicenseApplicationID,testTypeID);
         }

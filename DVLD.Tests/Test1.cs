@@ -1,24 +1,29 @@
-﻿using DVLD_DataAccess;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using DVLD_DataAccess;
 
 namespace DVLD.Tests
 {
     [TestClass]
     public sealed class Test1
+
     {
+        public TestContext TestContext { get; set; }
         [TestMethod]
         public void TestMethod1()
         {
-            int TestAppointmentID = -1;
-            bool TestResult = false;
-            string Notes = "";
-            int CreatedByUserID = -1;
 
-            bool isfound = TestDataAccess.GetTestByID(30, ref TestAppointmentID, ref TestResult, ref Notes, ref CreatedByUserID);
-     
-            
-               
-            
-            Console.WriteLine( isfound);
+
+
+            int testAppointmentID = 82; 
+            bool testResult = true;
+            string notes = "Passed with no issues";
+            int createdByUserID = 1;
+
+            int newTestID = TestDataAccess.AddNewTest(testAppointmentID, testResult, notes, createdByUserID);
+
+            TestContext.WriteLine("New Test ID: " + newTestID);
+
+
         }
     }
 }

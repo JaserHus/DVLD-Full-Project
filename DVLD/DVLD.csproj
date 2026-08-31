@@ -141,6 +141,12 @@
     <Compile Include="Applications\LocalDrivingLicense\CtrlLocalDrivingLicenseInfo.Designer.cs">
       <DependentUpon>CtrlLocalDrivingLicenseInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Tests\Controls\ctrlScheduledTest.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Tests\Controls\ctrlScheduledTest.Designer.cs">
+      <DependentUpon>ctrlScheduledTest.cs</DependentUpon>
+    </Compile>
     <Compile Include="Tests\Controls\CtrlTestTypeSchedule.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -158,6 +164,12 @@
     </Compile>
     <Compile Include="Tests\frmScheduleTest.Designer.cs">
       <DependentUpon>frmScheduleTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Tests\frmTakeTestScheduled.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\frmTakeTestScheduled.Designer.cs">
+      <DependentUpon>frmTakeTestScheduled.cs</DependentUpon>
     </Compile>
     <Compile Include="Tests\TestTypes\frmManageTestType.cs">
       <SubType>Form</SubType>
@@ -256,6 +268,9 @@
     <EmbeddedResource Include="Applications\LocalDrivingLicense\CtrlLocalDrivingLicenseInfo.resx">
       <DependentUpon>CtrlLocalDrivingLicenseInfo.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Tests\Controls\ctrlScheduledTest.resx">
+      <DependentUpon>ctrlScheduledTest.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Tests\Controls\CtrlTestTypeSchedule.resx">
       <DependentUpon>CtrlTestTypeSchedule.cs</DependentUpon>
     </EmbeddedResource>
@@ -264,6 +279,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Tests\frmScheduleTest.resx">
       <DependentUpon>frmScheduleTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tests\frmTakeTestScheduled.resx">
+      <DependentUpon>frmTakeTestScheduled.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Tests\TestTypes\frmManageTestType.resx">
       <DependentUpon>frmManageTestType.cs</DependentUpon>
@@ -736,6 +754,15 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\eye-test1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Result32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Note32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Name1.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

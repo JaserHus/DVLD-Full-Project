@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -42,30 +43,77 @@ namespace DVLD_DataAccess
             }
             return passedTest;
         }
-        public static bool UpdateTestResult(int TestAppointmentID, bool testResult, string note, int createdByUserID)
+
+        public static DataTable GetAllTests()
         {
-            int rowsAffected = 0;
+            DataTable dtTestList = new DataTable();
+
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
-            string query = @"UPDATE Tests SET TestResult = @TestResult, Notes = @Notes, CreatedByUserID = @CreatedByUserID WHERE TestAppointmentID = @TestAppointmentID ";
+
+            string query = @"SELECT TestID, TestAppointmentID, TestResult, Notes, CreatedByUserID FROM Tests";
 
             SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@TestAppointmentID", TestAppointmentID);
 
             try
             {
                 connection.Open();
-                rowsAffected = command.ExecuteNonQuery();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                    dtTestList.Load(reader);
+                reader.Close();
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                Console.WriteLine("ERROR: " + ex.Message);
             }
             finally
             {
                 connection.Close();
             }
-            return rowsAffected > 0;
+
+            return dtTestList;
+        }
+        public static bool UpdateTest(int testID, int testAppointmentID, bool testResult, string notes, int createdByUserID)
+        {
+            bool IsUpdated = false;
+
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = @"UPDATE Tests SET 
+                          TestAppointmentID = @TestAppointmentID,
+                          TestResult = @TestResult,
+                          Notes = @Notes,
+                          CreatedByUserID = @CreatedByUserID
+                      WHERE TestID = @TestID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@TestID", testID);
+            command.Parameters.AddWithValue("@TestAppointmentID", testAppointmentID);
+            command.Parameters.AddWithValue("@TestResult", testResult);
+
+            if (string.IsNullOrEmpty(notes))
+                command.Parameters.AddWithValue("@Notes", DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@Notes", notes);
+
+            command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
+
+            try
+            {
+                connection.Open();
+                int rowsAffected = command.ExecuteNonQuery();
+                IsUpdated = rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("ERROR: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return IsUpdated;
         }
 
         public static int AddNewTest(int testAppointmentID, bool testResult, string notes, int createdByUserID)
@@ -75,7 +123,9 @@ namespace DVLD_DataAccess
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = @"INSERT INTO Tests (TestAppointmentID, TestResult, Notes, CreatedByUserID)
-                      VALUES (@TestAppointmentID, @TestResult, @Notes, @CreatedByUserID); SELECT SCOPE_IDENTITY();";
+                      VALUES (@TestAppointmentID, @TestResult, @Notes, @CreatedByUserID); 
+                        UPDATE TestAppointments SET IsLocked = 1 WHERE TestAppointmentID = @TestAppointmentID;
+                        SELECT SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -147,7 +197,7 @@ namespace DVLD_DataAccess
 
         public static bool GetTestByID(int testID, ref int TestAppointmentID, ref bool TestResult, ref string Notes, ref int CreatedByUserID)
         {
-           bool isFound = false;
+            bool isFound = false;
 
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
@@ -181,7 +231,7 @@ namespace DVLD_DataAccess
                 else
                     isFound = false;
 
-                    reader.Close();
+                reader.Close();
             }
             catch (Exception ex)
             {
@@ -192,7 +242,7 @@ namespace DVLD_DataAccess
                 connection.Close();
             }
 
-          return isFound;
+            return isFound;
         }
 
 

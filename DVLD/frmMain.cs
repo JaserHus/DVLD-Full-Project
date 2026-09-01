@@ -120,5 +120,15 @@ namespace DVLD
         {
 
         }
+
+        private void releaseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void newDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

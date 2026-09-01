@@ -16,7 +16,7 @@ namespace DVLD_DataAccess
         {
             int LicenseID = -1;
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
-         string query = @"SELECT Licenses.LicenseID FROM Licenses INNER JOIN Drivers ON Licenses.DriverID = Drivers.DriverID
+            string query = @"SELECT Licenses.LicenseID FROM Licenses INNER JOIN Drivers ON Licenses.DriverID = Drivers.DriverID
                             WHERE Licenses.LicenseClass = @LicenseClass AND Drivers.PersonID = @PersonID And IsActive=1;";
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -35,7 +35,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine( ex.Message);
+                Console.WriteLine(ex.Message);
             }
             finally
             {
@@ -44,5 +44,157 @@ namespace DVLD_DataAccess
             return LicenseID; ;
 
         }
+
+        public static int AddNewLicense(int applicationID, int driverID, int licenseClass, DateTime issueDate,
+    DateTime expirationDate, string notes, decimal paidFees, bool isActive, int issueReason, int createdByUserID)
+        {
+            int LicenseID = -1;
+
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = @"INSERT INTO Licenses (ApplicationID, DriverID, LicenseClass, IssueDate, ExpirationDate, Notes, PaidFees, IsActive, IssueReason, CreatedByUserID)
+                      VALUES (@ApplicationID, @DriverID, @LicenseClass, @IssueDate, @ExpirationDate, @Notes, @PaidFees, @IsActive, @IssueReason, @CreatedByUserID);
+                      SELECT SCOPE_IDENTITY();";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@ApplicationID", applicationID);
+            command.Parameters.AddWithValue("@DriverID", driverID);
+            command.Parameters.AddWithValue("@LicenseClass", licenseClass);
+            command.Parameters.AddWithValue("@IssueDate", issueDate);
+            command.Parameters.AddWithValue("@ExpirationDate", expirationDate);
+
+            if (string.IsNullOrEmpty(notes))
+                command.Parameters.AddWithValue("@Notes", DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@Notes", notes);
+
+            command.Parameters.AddWithValue("@PaidFees", paidFees);
+            command.Parameters.AddWithValue("@IsActive", isActive);
+            command.Parameters.AddWithValue("@IssueReason", issueReason);
+            command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
+
+            try
+            {
+                connection.Open();
+                object result = command.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                    LicenseID = insertedID;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("ERROR: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return LicenseID;
+        }
+
+        public static bool UpdateLicense(int licenseID, int applicationID, int driverID, int licenseClass, DateTime issueDate,
+            DateTime expirationDate, string notes, decimal paidFees, bool isActive, int issueReason, int createdByUserID)
+        {
+            bool IsUpdated = false;
+
+            SqlConnection connection =
+                new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = @"UPDATE Licenses
+                     SET ApplicationID = @ApplicationID,
+                         DriverID = @DriverID,
+                         LicenseClass = @LicenseClass,
+                         IssueDate = @IssueDate,
+                         ExpirationDate = @ExpirationDate,
+                         Notes = @Notes,
+                         PaidFees = @PaidFees,
+                         IsActive = @IsActive,
+                         IssueReason = @IssueReason,
+                         CreatedByUserID = @CreatedByUserID
+                     WHERE LicenseID = @LicenseID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@LicenseID", licenseID);
+            command.Parameters.AddWithValue("@ApplicationID", applicationID);
+            command.Parameters.AddWithValue("@DriverID", driverID);
+            command.Parameters.AddWithValue("@LicenseClass", licenseClass);
+            command.Parameters.AddWithValue("@IssueDate", issueDate);
+            command.Parameters.AddWithValue("@ExpirationDate", expirationDate);
+
+            if (string.IsNullOrEmpty(notes))
+                command.Parameters.AddWithValue("@Notes", DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@Notes", notes);
+
+            command.Parameters.AddWithValue("@PaidFees", paidFees);
+            command.Parameters.AddWithValue("@IsActive", isActive);
+            command.Parameters.AddWithValue("@IssueReason", issueReason);
+            command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
+
+            try
+            {
+                connection.Open();
+
+                int rowsAffected = command.ExecuteNonQuery();
+
+                IsUpdated = rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("ERROR: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return IsUpdated;
+        }
+
+
+        public static int GetActiveLicenseIDByPersonID(int PersonID, int LicenseClassID)
+        {
+            int LicenseID = -1;
+
+            SqlConnection connection =
+                new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = @"SELECT  L.LicenseID FROM Licenses L
+                     INNER JOIN Drivers D ON L.DriverID = D.DriverID
+                     WHERE D.PersonID = @PersonID
+                     AND L.LicenseClass = @LicenseClassID
+                     AND L.IsActive = 1";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@PersonID", PersonID);
+            command.Parameters.AddWithValue("@LicenseClassID", LicenseClassID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int ID))
+                {
+                    LicenseID = ID;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("ERROR: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return LicenseID;
+        }
+
     }
 }

@@ -123,6 +123,7 @@ namespace DVLD.Tests
          frmTakeTestScheduled frm = new frmTakeTestScheduled((int)dgvTestList.CurrentRow.Cells[0].Value, _TestType);
            frm.ShowDialog();
             _ShowTestsAppointmentList();
+            ctrlDrivingLicenseApplicationInfo1.LoadDrivingLicenseApplicationInfo(_LocalDrivingLicenseApplicationID);
         }
     }
 }

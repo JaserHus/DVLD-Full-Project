@@ -111,7 +111,7 @@ namespace DVLD_Business
         }
         public bool IsLicenseIssued()
         {
-            return clsLicenses.DoesPersonHasLicnese(ApplicationInfo.PersonID, LicenseClassID);
+            return clsLicense.DoesPersonHasLicnese(ApplicationInfo.PersonID, LicenseClassID);
         }
         public int GetPassedTestCount()
         {
@@ -122,7 +122,58 @@ namespace DVLD_Business
         {
             return clsTestAppointments.IsTestTypeAlreadyPassed(LocalDrivingLicenseApplicationID, (byte)TestType);
         }
+        public int IssueLicenseForTheFirstTime(string notes, int createdByUserID)
+        {
+            int DriverID = -1;
+            clsDriver Driver = clsDriver.GetDriverByPersonID(this.ApplicationInfo.PersonID);
 
+            if(Driver == null)
+            {
+                Driver = new clsDriver();
+                Driver.PersonID = this.ApplicationInfo.PersonID;
+                Driver.CreatedByUserID = createdByUserID;
+                Driver.CreatedDate = DateTime.Now;
+                if (Driver.Save())
+                {
+                    DriverID = Driver.DriverID;
+                }
+                else
+                    return -1;
+
+            }
+            else
+            {
+                DriverID = Driver.DriverID;
+            }
+
+            //Now create New License 
+
+           clsLicense license = new clsLicense();
+            license.ApplicationID = this.ApplicationID;
+            license.DriverID = DriverID;
+            license.LicenseClassID = this.LicenseClassID;
+            license.IssueDate = DateTime.Now;
+            license.ExpirationDate = DateTime.Now.AddYears(this.LicenseClassInfo.ValidityLength);
+            license.PaidFees = this.LicenseClassInfo.Fees;
+            license.IsActive = true;
+            license.IssueReason = clsLicense.enIssueReason.FirstTime;
+            license.CreatedByUserID = createdByUserID;
+
+            if(license.Save())
+            {
+                this.ApplicationInfo.SetComplete();
+                return license.LicenseID;
+            }
+
+
+            return -1;
+       
+        }
+
+        public int GetActiveLicenses()
+        {
+            return clsLicense.GetActiveLicenseIDByPersonID(this.ApplicationInfo.PersonID, this.LicenseClassID);
+        }
 
     }
 }

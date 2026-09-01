@@ -210,6 +210,7 @@
             this.issueToolStripMenuItem.Name = "issueToolStripMenuItem";
             this.issueToolStripMenuItem.Size = new System.Drawing.Size(322, 38);
             this.issueToolStripMenuItem.Text = "Issue Driving License (FirstTime)";
+            this.issueToolStripMenuItem.Click += new System.EventHandler(this.issueToolStripMenuItem_Click);
             // 
             // toolStripSeparator5
             // 

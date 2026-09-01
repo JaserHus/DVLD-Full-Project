@@ -173,7 +173,7 @@ namespace DVLD.Applications.LocalDrivingLicense
                 return;
             }
            
-            if (clsLicenses.DoesPersonHasLicnese(_PersonID, _classID))
+            if (clsLicense.DoesPersonHasLicnese(_PersonID, _classID))
             {
                 MessageBox.Show("Person already has a license with the same applied driving class, Choose diffrent driving class", "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;

@@ -43,9 +43,10 @@
   <ItemGroup>
     <Compile Include="clsApplicationTypes.cs" />
     <Compile Include="clsCountry.cs" />
+    <Compile Include="clsDriver.cs" />
     <Compile Include="clsLicenseClasses.cs" />
     <Compile Include="clsApplication.cs" />
-    <Compile Include="clsLicenses.cs" />
+    <Compile Include="clsLicense.cs" />
     <Compile Include="clsLocalDrivingLicenseApplications.cs" />
     <Compile Include="clsPerson.cs" />
     <Compile Include="clsTests.cs" />

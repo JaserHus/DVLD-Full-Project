@@ -1,4 +1,5 @@
-﻿using DVLD.Tests;
+﻿using DVLD.Licenses.Locald_Driving_License;
+using DVLD.Tests;
 using DVLD_Business;
 using System;
 using System.Collections.Generic;
@@ -291,6 +292,15 @@ namespace DVLD.Applications.LocalDrivingLicense
         private void StreetTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
             _ScheduleTest(clsTestType.enTestType.StreetTest);
+        }
+
+        private void issueToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+            frmIssueDrivingLicenseFirstTime frm = new frmIssueDrivingLicenseFirstTime(LocalDrivingLicenseApplicationID);
+            frm.ShowDialog();
+            _ShowLocalDrivingLicenseApplications();
+
         }
     }
 }

@@ -158,6 +158,7 @@ namespace DVLD_Business
             license.IsActive = true;
             license.IssueReason = clsLicense.enIssueReason.FirstTime;
             license.CreatedByUserID = createdByUserID;
+            license.Notes = notes;
 
             if(license.Save())
             {

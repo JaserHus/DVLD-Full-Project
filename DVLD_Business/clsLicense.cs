@@ -30,7 +30,18 @@ namespace DVLD_Business
         public bool IsActive { get; set; }
         public int CreatedByUserID { get; set; }
         public enIssueReason IssueReason { set; get; }
+        public string IssueReasonText
+        {
+            get
+            {
+                return GetIssueReasonText(this.IssueReason);
+            }
+        }
 
+        public bool IsDetained
+        {
+            get { return clsDetainedLicense.IsLicenseDetained(this.LicenseID); }
+        }
 
 
         public clsLicense()
@@ -69,9 +80,27 @@ namespace DVLD_Business
             _Mode = enMode.Update;
         }
 
+
+        public static string GetIssueReasonText(enIssueReason IssueReason)
+        {
+
+            switch (IssueReason)
+            {
+                case enIssueReason.FirstTime:
+                    return "First Time";
+                case enIssueReason.Renew:
+                    return "Renew";
+                case enIssueReason.DamagedReplacement:
+                    return "Replacement for Damaged";
+                case enIssueReason.LostReplacement:
+                    return "Replacement for Lost";
+                default:
+                    return "First Time";
+            }
+        }
         private bool _AddNewLicense()
         {
-            this.LicenseID = LicensesDataAccess.AddNewLicense( this.ApplicationID,this.DriverID,this.LicenseClassID,this.IssueDate,
+            this.LicenseID = LicenseDataAccess.AddNewLicense( this.ApplicationID,this.DriverID,this.LicenseClassID,this.IssueDate,
                                             this.ExpirationDate,this.Notes,this.PaidFees,this.IsActive,(byte)this.IssueReason,this.CreatedByUserID
             );
 
@@ -80,19 +109,36 @@ namespace DVLD_Business
 
         private bool _UpdateLicense()
         {
-            return LicensesDataAccess.UpdateLicense(this.LicenseID,this.ApplicationID,this.DriverID,this.LicenseClassID,this.IssueDate,
+            return LicenseDataAccess.UpdateLicense(this.LicenseID,this.ApplicationID,this.DriverID,this.LicenseClassID,this.IssueDate,
                 this.ExpirationDate,this.Notes,this.PaidFees,this.IsActive,(byte)this.IssueReason,this.CreatedByUserID
             );
         }
 
         public static bool DoesPersonHasLicnese(int PersonID, int ClassID)
         {
-            return LicensesDataAccess.IsPersonHasLicense(PersonID, ClassID) > 0;
+            return LicenseDataAccess.IsPersonHasLicense(PersonID, ClassID) > 0;
         }
 
         public static int GetActiveLicenseIDByPersonID(int PersonID, int LicenseClassID)
         {
-            return LicensesDataAccess.GetActiveLicenseIDByPersonID(PersonID, LicenseClassID);
+            return LicenseDataAccess.GetActiveLicenseIDByPersonID(PersonID, LicenseClassID);
+        }
+
+        public static clsLicense Find(int LicenseID)
+        {
+            int ApplicationID = -1, DriverID = -1, LicenseClass = -1,  CreatedByUserID = -1;
+            DateTime IssueDate = DateTime.Now, ExpirationDate = DateTime.Now;
+            string Notes = "";
+            byte IssueReason = 0;
+            decimal PaidFees = 0;
+            bool IsActive = false;
+
+            if(LicenseDataAccess.GetLicenseByID(LicenseID, ref ApplicationID, ref DriverID, ref LicenseClass, ref IssueDate, ref ExpirationDate, ref Notes, ref PaidFees, ref IsActive, ref IssueReason, ref CreatedByUserID))
+            {
+                return new clsLicense(LicenseID, ApplicationID, DriverID, LicenseClass, IssueDate, ExpirationDate, Notes, PaidFees, IsActive,(enIssueReason) IssueReason, CreatedByUserID);
+            }
+
+            return null;
         }
         public bool Save()
         {

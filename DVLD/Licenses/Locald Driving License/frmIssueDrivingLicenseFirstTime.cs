@@ -55,7 +55,9 @@ namespace DVLD.Licenses.Locald_Driving_License
                 this.Close();
                 return;
             }
+
             ctrlDrivingLicenseApplicationInfo1.LoadDrivingLicenseApplicationInfo(_LocalDrivingLicenseApplicationID);
+          
         }
 
         

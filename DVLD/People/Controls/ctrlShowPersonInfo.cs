@@ -146,5 +146,10 @@ namespace DVLD.People
         {
 
         }
+
+        private void ctrlShowPersonInfo_Load_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }

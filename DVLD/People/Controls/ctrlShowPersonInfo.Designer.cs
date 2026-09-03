@@ -80,7 +80,6 @@
             this.lblNAtinalNo.Size = new System.Drawing.Size(119, 20);
             this.lblNAtinalNo.TabIndex = 19;
             this.lblNAtinalNo.Text = "National No: ";
-           
             // 
             // Gendor
             // 
@@ -93,7 +92,6 @@
             this.Gendor.Size = new System.Drawing.Size(76, 20);
             this.Gendor.TabIndex = 18;
             this.Gendor.Text = "Gender:";
-           
             // 
             // lbl
             // 
@@ -106,7 +104,6 @@
             this.lbl.Size = new System.Drawing.Size(68, 20);
             this.lbl.TabIndex = 17;
             this.lbl.Text = "Email: ";
-            
             // 
             // Address
             // 
@@ -119,7 +116,6 @@
             this.Address.Size = new System.Drawing.Size(90, 20);
             this.Address.TabIndex = 16;
             this.Address.Text = "Address: ";
-           
             // 
             // lblName
             // 
@@ -132,7 +128,6 @@
             this.lblName.Size = new System.Drawing.Size(69, 20);
             this.lblName.TabIndex = 15;
             this.lblName.Text = "Name: ";
-            
             // 
             // Country
             // 
@@ -145,7 +140,6 @@
             this.Country.Size = new System.Drawing.Size(80, 20);
             this.Country.TabIndex = 42;
             this.Country.Text = "Country:";
-          
             // 
             // phone
             // 
@@ -158,7 +152,6 @@
             this.phone.Size = new System.Drawing.Size(67, 20);
             this.phone.TabIndex = 43;
             this.phone.Text = "Phone:";
-          
             // 
             // label1
             // 
@@ -171,7 +164,6 @@
             this.label1.Size = new System.Drawing.Size(121, 20);
             this.label1.TabIndex = 44;
             this.label1.Text = "DateOFBirth:";
-          
             // 
             // lblEditPersonInfo
             // 
@@ -197,7 +189,6 @@
             this.label3.Size = new System.Drawing.Size(99, 20);
             this.label3.TabIndex = 56;
             this.label3.Text = "Person ID:";
-            
             // 
             // lblFullName
             // 
@@ -335,7 +326,6 @@
             this.groupBox1.TabIndex = 66;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Person Information";
-           
             // 
             // picPersonImage
             // 
@@ -437,7 +427,7 @@
             this.ForeColor = System.Drawing.Color.Black;
             this.Name = "ctrlShowPersonInfo";
             this.Size = new System.Drawing.Size(1175, 378);
-          
+            this.Load += new System.EventHandler(this.ctrlShowPersonInfo_Load_1);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picPersonImage)).EndInit();

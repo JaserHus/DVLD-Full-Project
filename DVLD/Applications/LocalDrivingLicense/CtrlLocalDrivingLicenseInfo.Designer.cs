@@ -201,7 +201,7 @@
             this.Font = new System.Drawing.Font("Vivaldi", 8.25F);
             this.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.Name = "CtrlDrivingLicenseApplicationInfo";
-            this.Size = new System.Drawing.Size(1376, 621);
+            this.Size = new System.Drawing.Size(1001, 476);
             this.Load += new System.EventHandler(this.CtrlLocalDrivingLicenseInfo_Load);
             this.gbDrivingLicenseApplicationInfo.ResumeLayout(false);
             this.gbDrivingLicenseApplicationInfo.PerformLayout();

@@ -109,7 +109,7 @@
             this.toolStripSeparator4,
             this.showPersonLicensHistoryToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(323, 366);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(323, 338);
             this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
             // 
             // toolStripSeparator1
@@ -385,7 +385,10 @@
             this.Controls.Add(this.cbFindyBy);
             this.Controls.Add(this.lblFindBy);
             this.Controls.Add(this.dgvLocalDrivingLicenseApplications);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "frmManageLocalDrivingLicenseApplications";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Manage LocalDriving License Applications";
             this.Load += new System.EventHandler(this.frmManageLocalDrivingLicenseApplications_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvLocalDrivingLicenseApplications)).EndInit();

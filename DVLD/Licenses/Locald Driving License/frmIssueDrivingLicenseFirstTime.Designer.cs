@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmIssueDrivingLicenseFirstTime));
             this.ctrlDrivingLicenseApplicationInfo1 = new DVLD.Tests.Controls.CtrlDrivingLicenseApplicationInfo();
             this.btnIssueLicense = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
@@ -52,7 +53,7 @@
             // btnIssueLicense
             // 
             this.btnIssueLicense.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnIssueLicense.Image = global::DVLD.Properties.Resources.IssueDrivingLicense_32;
+            this.btnIssueLicense.Image = ((System.Drawing.Image)(resources.GetObject("btnIssueLicense.Image")));
             this.btnIssueLicense.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnIssueLicense.Location = new System.Drawing.Point(768, 552);
             this.btnIssueLicense.Name = "btnIssueLicense";
@@ -65,7 +66,7 @@
             // btnClose
             // 
             this.btnClose.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
+            this.btnClose.Image = ((System.Drawing.Image)(resources.GetObject("btnClose.Image")));
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClose.Location = new System.Drawing.Point(576, 552);
             this.btnClose.Name = "btnClose";
@@ -87,7 +88,7 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::DVLD.Properties.Resources.Note32;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
             this.pictureBox1.Location = new System.Drawing.Point(101, 443);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(32, 32);
@@ -116,6 +117,8 @@
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.txtbNote);
             this.Controls.Add(this.ctrlDrivingLicenseApplicationInfo1);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "frmIssueDrivingLicenseFirstTime";
             this.Text = "Issue Driving License For the First Time";
             this.Load += new System.EventHandler(this.frmIssueDrivingLicenseFirstTime_Load);

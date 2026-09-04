@@ -58,7 +58,7 @@ namespace DVLD.Licenses.Locald_Driving_License.Controls
             //raise the event
             if (OnLicenseSelected  != null && FilterEnable)
             {
-                LicenseSelected(_LicenseID);
+                OnLicenseSelected(_LicenseID);
             }
 
         }

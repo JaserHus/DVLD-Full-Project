@@ -51,7 +51,7 @@
             this.btnClose.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(723, 674);
+            this.btnClose.Location = new System.Drawing.Point(748, 572);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(151, 46);
             this.btnClose.TabIndex = 87;
@@ -74,7 +74,7 @@
             this.ctrlDrivingLicenseInfo1.BackColor = System.Drawing.Color.White;
             this.ctrlDrivingLicenseInfo1.Location = new System.Drawing.Point(12, 198);
             this.ctrlDrivingLicenseInfo1.Name = "ctrlDrivingLicenseInfo1";
-            this.ctrlDrivingLicenseInfo1.Size = new System.Drawing.Size(882, 481);
+            this.ctrlDrivingLicenseInfo1.Size = new System.Drawing.Size(914, 481);
             this.ctrlDrivingLicenseInfo1.TabIndex = 0;
             // 
             // frmShowLicenseInfo
@@ -82,12 +82,15 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(938, 751);
+            this.ClientSize = new System.Drawing.Size(938, 627);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.ctrlDrivingLicenseInfo1);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "frmShowLicenseInfo";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Driving License Info";
             this.Load += new System.EventHandler(this.frmShowLicenseInfo_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();

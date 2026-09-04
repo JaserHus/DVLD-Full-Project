@@ -126,6 +126,7 @@
             this.renewDrivingLicenseToolStripMenuItem.Name = "renewDrivingLicenseToolStripMenuItem";
             this.renewDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(459, 38);
             this.renewDrivingLicenseToolStripMenuItem.Text = "Renew Driving License";
+            this.renewDrivingLicenseToolStripMenuItem.Click += new System.EventHandler(this.renewDrivingLicenseToolStripMenuItem_Click);
             // 
             // replacementForLostedToolStripMenuItem
             // 
@@ -151,6 +152,7 @@
             this.retakeToolStripMenuItem.Name = "retakeToolStripMenuItem";
             this.retakeToolStripMenuItem.Size = new System.Drawing.Size(459, 38);
             this.retakeToolStripMenuItem.Text = "Retake Test";
+            this.retakeToolStripMenuItem.Click += new System.EventHandler(this.retakeToolStripMenuItem_Click);
             // 
             // manageApplicationToolStripMenuItem
             // 

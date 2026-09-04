@@ -13,12 +13,12 @@ namespace DVLD_Business
         public int LicenseClassID { get; set; }
         public string LicenseClassName { get; set; }
         public string ClassDescription { get; set; }
-        public int MiniAllowedAge { get; set; }
-        public int ValidityLength { get; set; }
+        public byte MiniAllowedAge { get; set; }
+        public byte ValidityLength { get; set; }
         public decimal Fees {  get; set; }
 
 
-        private clsLicenseClasses( int LicenseClassID, string LicenseClassName, string ClassDescription,int MiniAllowedAge, int ValidityLength, decimal Fees)
+        private clsLicenseClasses( int LicenseClassID, string LicenseClassName, string ClassDescription,byte MiniAllowedAge, byte ValidityLength, decimal Fees)
         {
             this.LicenseClassID = LicenseClassID;
             this.LicenseClassName = LicenseClassName;
@@ -30,7 +30,7 @@ namespace DVLD_Business
 
         public static clsLicenseClasses FindClassByClassName(string className)
         {
-            int LicenseClassID = -1, MiniAllowedAge = -1, ValidityLength = -1;
+            int LicenseClassID = -1; byte MiniAllowedAge = 0, ValidityLength = 0;
             string ClassDescription = "";
             decimal Fees = 0;
             if (LicenseClassDataAccess.FindLicenseClassByName(ref LicenseClassID, className, ref ClassDescription, ref MiniAllowedAge, ref ValidityLength, ref Fees))
@@ -41,7 +41,7 @@ namespace DVLD_Business
         }
         public static clsLicenseClasses FindClassByClassID(int LicenseClassID)
         {
-            int  MiniAllowedAge = -1, ValidityLength = -1;
+            byte  MiniAllowedAge = 0, ValidityLength = 0;
             string ClassName = "", ClassDescription = "";
             decimal Fees = 0;
             if (LicenseClassDataAccess.FindLicenseClassByID( LicenseClassID,ref ClassName, ref ClassDescription, ref MiniAllowedAge, ref ValidityLength, ref Fees))

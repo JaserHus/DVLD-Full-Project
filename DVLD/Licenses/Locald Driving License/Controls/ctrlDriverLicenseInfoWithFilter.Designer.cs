@@ -29,24 +29,16 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.ctrlDrivingLicenseInfo1 = new DVLD.Licenses.Locald_Driving_License.Controls.ctrlDrivingLicenseInfo();
             this.label1 = new System.Windows.Forms.Label();
             this.txtbFind = new System.Windows.Forms.TextBox();
-            this.btnFind = new System.Windows.Forms.Button();
             this.gbFilter = new System.Windows.Forms.GroupBox();
+            this.btnFind = new System.Windows.Forms.Button();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.ctrlDrivingLicenseInfo1 = new DVLD.Licenses.Locald_Driving_License.Controls.ctrlDrivingLicenseInfo();
             this.gbFilter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // ctrlDrivingLicenseInfo1
-            // 
-            this.ctrlDrivingLicenseInfo1.BackColor = System.Drawing.Color.White;
-            this.ctrlDrivingLicenseInfo1.Location = new System.Drawing.Point(3, 156);
-            this.ctrlDrivingLicenseInfo1.Name = "ctrlDrivingLicenseInfo1";
-            this.ctrlDrivingLicenseInfo1.Size = new System.Drawing.Size(955, 473);
-            this.ctrlDrivingLicenseInfo1.TabIndex = 0;
             // 
             // label1
             // 
@@ -70,6 +62,19 @@
             this.txtbFind.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbFind_KeyPress);
             this.txtbFind.Validating += new System.ComponentModel.CancelEventHandler(this.txtbFind_Validating);
             // 
+            // gbFilter
+            // 
+            this.gbFilter.Controls.Add(this.btnFind);
+            this.gbFilter.Controls.Add(this.txtbFind);
+            this.gbFilter.Controls.Add(this.label1);
+            this.gbFilter.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.gbFilter.Location = new System.Drawing.Point(3, 3);
+            this.gbFilter.Name = "gbFilter";
+            this.gbFilter.Size = new System.Drawing.Size(560, 69);
+            this.gbFilter.TabIndex = 6;
+            this.gbFilter.TabStop = false;
+            this.gbFilter.Text = "Filter";
+            // 
             // btnFind
             // 
             this.btnFind.Image = global::DVLD.Properties.Resources.find__1_;
@@ -80,32 +85,27 @@
             this.btnFind.UseVisualStyleBackColor = true;
             this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
             // 
-            // gbFilter
-            // 
-            this.gbFilter.Controls.Add(this.btnFind);
-            this.gbFilter.Controls.Add(this.txtbFind);
-            this.gbFilter.Controls.Add(this.label1);
-            this.gbFilter.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.gbFilter.Location = new System.Drawing.Point(3, 92);
-            this.gbFilter.Name = "gbFilter";
-            this.gbFilter.Size = new System.Drawing.Size(560, 69);
-            this.gbFilter.TabIndex = 6;
-            this.gbFilter.TabStop = false;
-            this.gbFilter.Text = "Filter";
-            // 
             // errorProvider1
             // 
             this.errorProvider1.ContainerControl = this;
             // 
+            // ctrlDrivingLicenseInfo1
+            // 
+            this.ctrlDrivingLicenseInfo1.BackColor = System.Drawing.Color.White;
+            this.ctrlDrivingLicenseInfo1.Location = new System.Drawing.Point(0, 63);
+            this.ctrlDrivingLicenseInfo1.Name = "ctrlDrivingLicenseInfo1";
+            this.ctrlDrivingLicenseInfo1.Size = new System.Drawing.Size(919, 383);
+            this.ctrlDrivingLicenseInfo1.TabIndex = 0;
+            // 
             // ctrlDriverLicenseInfoWithFilter
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.gbFilter);
             this.Controls.Add(this.ctrlDrivingLicenseInfo1);
             this.Name = "ctrlDriverLicenseInfoWithFilter";
-            this.Size = new System.Drawing.Size(984, 629);
+            this.Size = new System.Drawing.Size(849, 422);
             this.Load += new System.EventHandler(this.ctrlDriverLicenseInfoWithFilter_Load);
             this.gbFilter.ResumeLayout(false);
             this.gbFilter.PerformLayout();

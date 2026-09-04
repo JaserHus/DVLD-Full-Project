@@ -40,7 +40,7 @@ namespace DVLD_DataAccess
             return dtLicenseClass;
         }
 
-        public static bool FindLicenseClassByName(ref int LicenseClassID, string className, ref string Description,ref int MinAllowedAge, ref int ValidityLength, ref decimal Fees)
+        public static bool FindLicenseClassByName(ref int LicenseClassID, string className, ref string Description,ref byte MinAllowedAge, ref byte ValidityLength, ref decimal Fees)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
@@ -62,8 +62,8 @@ namespace DVLD_DataAccess
                      isFound = true;
                     LicenseClassID = (int)reader["LicenseClassID"];
                     Description = (string)reader["ClassDescription"];
-                    MinAllowedAge = (int)reader["MinimumAllowedAge"];
-                    ValidityLength = (int)reader["DefaultValidityLength"];
+                    MinAllowedAge = (byte)reader["MinimumAllowedAge"];
+                    ValidityLength = (byte)reader["DefaultValidityLength"];
                     Fees = (decimal)reader["ClassFees"];
                 }
 
@@ -80,7 +80,7 @@ namespace DVLD_DataAccess
             return isFound;
         }
 
-        public static bool FindLicenseClassByID(int LicenseClassID, ref string className, ref string Description, ref int MinAllowedAge, ref int ValidityLength, ref decimal Fees)
+        public static bool FindLicenseClassByID(int LicenseClassID, ref string className, ref string Description, ref byte MinAllowedAge, ref byte ValidityLength, ref decimal Fees)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
@@ -102,8 +102,8 @@ namespace DVLD_DataAccess
                     isFound = true;
                     className = (string)reader["ClassName"];
                     Description = (string)reader["ClassDescription"];
-                    MinAllowedAge = (int)reader["MinimumAllowedAge"];
-                    ValidityLength = (int)reader["DefaultValidityLength"];
+                    MinAllowedAge = (byte)reader["MinimumAllowedAge"];
+                    ValidityLength = (byte)reader["DefaultValidityLength"];
                     Fees = (decimal)reader["ClassFees"];
                 }
 

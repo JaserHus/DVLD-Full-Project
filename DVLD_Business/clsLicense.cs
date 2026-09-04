@@ -2,21 +2,22 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace DVLD_Business
 {
-    public  class clsLicense
+    public class clsLicense
     {
         public enum enMode
         {
-            AddNew = 1,Update = 2
+            AddNew = 1, Update = 2
         }
 
         private enMode _Mode = enMode.AddNew;
         public enum enIssueReason { FirstTime = 1, Renew = 2, DamagedReplacement = 3, LostReplacement = 4 }
-      
+
         public int LicenseID { get; set; }
         public int ApplicationID { get; set; }
         public int DriverID { get; set; }
@@ -100,8 +101,8 @@ namespace DVLD_Business
         }
         private bool _AddNewLicense()
         {
-            this.LicenseID = LicenseDataAccess.AddNewLicense( this.ApplicationID,this.DriverID,this.LicenseClassID,this.IssueDate,
-                                            this.ExpirationDate,this.Notes,this.PaidFees,this.IsActive,(byte)this.IssueReason,this.CreatedByUserID
+            this.LicenseID = LicenseDataAccess.AddNewLicense(this.ApplicationID, this.DriverID, this.LicenseClassID, this.IssueDate,
+                                            this.ExpirationDate, this.Notes, this.PaidFees, this.IsActive, (byte)this.IssueReason, this.CreatedByUserID
             );
 
             return this.LicenseID != -1;
@@ -109,8 +110,8 @@ namespace DVLD_Business
 
         private bool _UpdateLicense()
         {
-            return LicenseDataAccess.UpdateLicense(this.LicenseID,this.ApplicationID,this.DriverID,this.LicenseClassID,this.IssueDate,
-                this.ExpirationDate,this.Notes,this.PaidFees,this.IsActive,(byte)this.IssueReason,this.CreatedByUserID
+            return LicenseDataAccess.UpdateLicense(this.LicenseID, this.ApplicationID, this.DriverID, this.LicenseClassID, this.IssueDate,
+                this.ExpirationDate, this.Notes, this.PaidFees, this.IsActive, (byte)this.IssueReason, this.CreatedByUserID
             );
         }
 
@@ -124,21 +125,71 @@ namespace DVLD_Business
             return LicenseDataAccess.GetActiveLicenseIDByPersonID(PersonID, LicenseClassID);
         }
 
+        public  bool DoesLicenseExpired()
+        {
+        
+            return (this.ExpirationDate < DateTime.Now);
+
+        }
         public static clsLicense Find(int LicenseID)
         {
-            int ApplicationID = -1, DriverID = -1, LicenseClass = -1,  CreatedByUserID = -1;
+            int ApplicationID = -1, DriverID = -1, LicenseClass = -1, CreatedByUserID = -1;
             DateTime IssueDate = DateTime.Now, ExpirationDate = DateTime.Now;
             string Notes = "";
             byte IssueReason = 0;
             decimal PaidFees = 0;
             bool IsActive = false;
 
-            if(LicenseDataAccess.GetLicenseByID(LicenseID, ref ApplicationID, ref DriverID, ref LicenseClass, ref IssueDate, ref ExpirationDate, ref Notes, ref PaidFees, ref IsActive, ref IssueReason, ref CreatedByUserID))
+            if (LicenseDataAccess.GetLicenseByID(LicenseID, ref ApplicationID, ref DriverID, ref LicenseClass, ref IssueDate, ref ExpirationDate, ref Notes, ref PaidFees, ref IsActive, ref IssueReason, ref CreatedByUserID))
             {
-                return new clsLicense(LicenseID, ApplicationID, DriverID, LicenseClass, IssueDate, ExpirationDate, Notes, PaidFees, IsActive,(enIssueReason) IssueReason, CreatedByUserID);
+                return new clsLicense(LicenseID, ApplicationID, DriverID, LicenseClass, IssueDate, ExpirationDate, Notes, PaidFees, IsActive, (enIssueReason)IssueReason, CreatedByUserID);
             }
 
             return null;
+        }
+        
+        public clsLicense RenewLicense(string note, int createdByUserID)
+        {
+            clsApplication application = new clsApplication();
+            application.PersonID = this.DriverInfo.PersonID;
+            application.CreatedByUserID = createdByUserID;
+            application.ApplicationDate = DateTime.Now;
+            application.ApplicationTypeID = (int)clsApplication.enApplicationType.RenewDrivingLicense;
+            application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
+            application.LastApplicationStatus = DateTime.Now;
+            application.Fees = clsApplicationTypes.Find((int)clsApplication.enApplicationType.RenewDrivingLicense).ApplicationFees;
+
+            if(!application.Save())
+            {
+                return null;
+            }
+
+            clsLicense license = new clsLicense();
+
+
+            license.ApplicationID = application.ApplicationID;
+            license.DriverID = this.DriverID;
+            license.LicenseClassID = this.LicenseClassID;
+            license.IssueDate = DateTime.Now;
+            license.ExpirationDate = DateTime.Now.AddYears(this.LicenseClassIfo.ValidityLength);
+            license.Notes = note;
+            license.PaidFees = this.LicenseClassIfo.Fees;
+            license.IsActive = true;
+            license.IssueReason = clsLicense.enIssueReason.Renew;
+            license.CreatedByUserID = createdByUserID;
+
+            if(!license.Save())
+            {
+                return null;
+            }
+            DeactivateCurrentLicense();
+
+            return license;
+        }
+
+        public  bool DeactivateCurrentLicense()
+        {
+            return LicenseDataAccess.DeactiveLicense(this.LicenseID);
         }
         public bool Save()
         {

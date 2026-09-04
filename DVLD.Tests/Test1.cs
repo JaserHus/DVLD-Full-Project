@@ -1,5 +1,6 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using DVLD_Business;
 using DVLD_DataAccess;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace DVLD.Tests
 {
@@ -14,14 +15,16 @@ namespace DVLD.Tests
 
 
 
-            int testAppointmentID = 82; 
-            bool testResult = true;
-            string notes = "Passed with no issues";
-            int createdByUserID = 1;
+            int localDrivingLicenseApplicationID = 39; // <-- replace with a real, eligible ID
 
-            int newTestID = TestDataAccess.AddNewTest(testAppointmentID, testResult, notes, createdByUserID);
+            clsLocalDrivingLicenseApplications application =
+                clsLocalDrivingLicenseApplications.GetLocalDrivingLicenseApplicationsByID(localDrivingLicenseApplicationID);
+            if(application != null)
+            {
+                application.IssueLicenseForTheFirstTime("", 1);
+            }
 
-            TestContext.WriteLine("New Test ID: " + newTestID);
+
 
 
         }

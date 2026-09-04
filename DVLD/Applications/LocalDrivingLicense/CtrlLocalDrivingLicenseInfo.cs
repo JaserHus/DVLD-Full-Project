@@ -1,4 +1,5 @@
-﻿using DVLD_Business;
+﻿using DVLD.Licenses.Locald_Driving_License;
+using DVLD_Business;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,6 +20,7 @@ namespace DVLD.Tests.Controls
 
         private int _DrivingLicenseApplicationID = -1;
         private clsLocalDrivingLicenseApplications _LocalDrivingLicenseApplication;
+        private int _LicenseID;
       
 
         private bool _EnableShowLicense = false;
@@ -55,7 +57,8 @@ namespace DVLD.Tests.Controls
 
         private void _FillDrivingLicenseApplication()
         {
-            lblShowLicenseInfo.Enabled = false;
+            _LicenseID = _LocalDrivingLicenseApplication.GetActiveLicenses();
+            lblShowLicenseInfo.Enabled = (_LicenseID != -1);
            lblTestPassed.Text =_LocalDrivingLicenseApplication.GetPassedTestCount().ToString() +"/3"; // should pass 3 out of 3 to get license 
             _DrivingLicenseApplicationID = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID;
             lblDrivingLicenseApplicationID.Text = _DrivingLicenseApplicationID.ToString();
@@ -84,6 +87,12 @@ namespace DVLD.Tests.Controls
         private void ctrlApplicationBasicInfo1_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void lblShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(_LocalDrivingLicenseApplication.GetActiveLicenses());
+            frm.ShowDialog();
         }
     }
 }

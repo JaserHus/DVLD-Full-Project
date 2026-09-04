@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmLocalDrivingLicenseApplicationInfo));
             this.btnClose = new System.Windows.Forms.Button();
             this.DrivingLicenseApplicationTitle = new System.Windows.Forms.Label();
             this.ctrlDrivingLicenseApplicationInfo1 = new DVLD.Tests.Controls.CtrlDrivingLicenseApplicationInfo();
@@ -37,7 +38,7 @@
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
+            this.btnClose.Image = ((System.Drawing.Image)(resources.GetObject("btnClose.Image")));
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClose.Location = new System.Drawing.Point(833, 553);
             this.btnClose.Name = "btnClose";
@@ -54,7 +55,7 @@
             this.DrivingLicenseApplicationTitle.ForeColor = System.Drawing.Color.Red;
             this.DrivingLicenseApplicationTitle.Location = new System.Drawing.Point(191, 26);
             this.DrivingLicenseApplicationTitle.Name = "DrivingLicenseApplicationTitle";
-            this.DrivingLicenseApplicationTitle.Size = new System.Drawing.Size(623, 46);
+            this.DrivingLicenseApplicationTitle.Size = new System.Drawing.Size(602, 45);
             this.DrivingLicenseApplicationTitle.TabIndex = 92;
             this.DrivingLicenseApplicationTitle.Text = "Local Driving License Application Info";
             // 
@@ -82,7 +83,10 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.ctrlDrivingLicenseApplicationInfo1);
             this.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "frmLocalDrivingLicenseApplicationInfo";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmLocalDrivingLicenseApplicationInfo";
             this.Load += new System.EventHandler(this.frmLocalDrivingLicenseApplicationInfo_Load);
             this.ResumeLayout(false);

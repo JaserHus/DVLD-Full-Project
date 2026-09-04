@@ -1,5 +1,6 @@
 ﻿using DVLD.Applications.Application_Types;
 using DVLD.Applications.LocalDrivingLicense;
+using DVLD.Applications.Renew_LicenseApplication;
 using DVLD.Global_Classes;
 using DVLD.Login;
 using DVLD.People;
@@ -129,6 +130,17 @@ namespace DVLD
         private void newDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void renewDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmRenewLicenseApplication frm = new frmRenewLicenseApplication();
+            frm.ShowDialog();
+        }
+
+        private void retakeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            
         }
     }
 }

@@ -163,6 +163,8 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txtbNote);
             this.Controls.Add(this.ctrlScheduledTest1);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "frmTakeTestScheduled";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmTakeTestScheduled";

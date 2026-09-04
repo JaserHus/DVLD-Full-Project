@@ -251,5 +251,38 @@ namespace DVLD_DataAccess
             return IsFound;
         }
 
+        public static bool DeactiveLicense(int LicenseID)
+        {
+            bool deactived = false;
+
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = @"UPDATE Licenses
+                     SET IsActive = 0
+                     WHERE LicenseID = @LicenseID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@LicenseID", LicenseID);
+
+            try
+            {
+                connection.Open();
+
+                int RowsAffected = command.ExecuteNonQuery();
+
+                deactived = (RowsAffected > 0);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("ERROR: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return deactived;
+        }
+
     }
 }

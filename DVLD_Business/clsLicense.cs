@@ -191,6 +191,45 @@ namespace DVLD_Business
         {
             return LicenseDataAccess.DeactiveLicense(this.LicenseID);
         }
+
+        public clsLicense ReplaceDamagedOrLostLicense(int ApplicationType, clsLicense.enIssueReason issueReason, int createdByUserID)
+        {
+            clsApplication application = new clsApplication();
+            application.PersonID = this.DriverInfo.PersonID;
+            application.CreatedByUserID = createdByUserID;
+            application.ApplicationDate = DateTime.Now;
+            application.ApplicationTypeID = ApplicationType;
+            application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
+            application.LastApplicationStatus = DateTime.Now;
+            application.Fees = clsApplicationTypes.Find(ApplicationType).ApplicationFees;
+
+            if (!application.Save())
+            {
+                return null;
+            }
+
+            clsLicense license = new clsLicense();
+
+
+            license.ApplicationID = application.ApplicationID;
+            license.DriverID = this.DriverID;
+            license.LicenseClassID = this.LicenseClassID;
+            license.IssueDate = DateTime.Now;
+            license.ExpirationDate = DateTime.Now.AddYears(this.LicenseClassIfo.ValidityLength);
+            license.Notes = this.Notes;
+            license.PaidFees = 0; //no fees for replacement 
+            license.IsActive = true;
+            license.IssueReason = issueReason;
+            license.CreatedByUserID = createdByUserID;
+
+            if (!license.Save())
+            {
+                return null;
+            }
+            DeactivateCurrentLicense();
+
+            return license;
+        }
         public bool Save()
         {
             switch (_Mode)

@@ -135,6 +135,7 @@
             this.replacementForLostedToolStripMenuItem.Name = "replacementForLostedToolStripMenuItem";
             this.replacementForLostedToolStripMenuItem.Size = new System.Drawing.Size(459, 38);
             this.replacementForLostedToolStripMenuItem.Text = "Replacement For Losted Or Demaged License ";
+            this.replacementForLostedToolStripMenuItem.Click += new System.EventHandler(this.replacementForLostedToolStripMenuItem_Click);
             // 
             // releaseToolStripMenuItem
             // 

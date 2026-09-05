@@ -32,10 +32,10 @@
             this.label1 = new System.Windows.Forms.Label();
             this.txtbFind = new System.Windows.Forms.TextBox();
             this.gbFilter = new System.Windows.Forms.GroupBox();
-            this.btnFind = new System.Windows.Forms.Button();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.ctrlDrivingLicenseInfo1 = new DVLD.Licenses.Locald_Driving_License.Controls.ctrlDrivingLicenseInfo();
+            this.btnFind = new System.Windows.Forms.Button();
             this.gbFilter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
@@ -59,6 +59,7 @@
             this.txtbFind.Name = "txtbFind";
             this.txtbFind.Size = new System.Drawing.Size(208, 30);
             this.txtbFind.TabIndex = 2;
+            this.txtbFind.TextChanged += new System.EventHandler(this.txtbFind_TextChanged);
             this.txtbFind.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbFind_KeyPress);
             this.txtbFind.Validating += new System.ComponentModel.CancelEventHandler(this.txtbFind_Validating);
             // 
@@ -75,16 +76,6 @@
             this.gbFilter.TabStop = false;
             this.gbFilter.Text = "Filter";
             // 
-            // btnFind
-            // 
-            this.btnFind.Image = global::DVLD.Properties.Resources.find__1_;
-            this.btnFind.Location = new System.Drawing.Point(352, 19);
-            this.btnFind.Name = "btnFind";
-            this.btnFind.Size = new System.Drawing.Size(45, 49);
-            this.btnFind.TabIndex = 5;
-            this.btnFind.UseVisualStyleBackColor = true;
-            this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
-            // 
             // errorProvider1
             // 
             this.errorProvider1.ContainerControl = this;
@@ -96,6 +87,16 @@
             this.ctrlDrivingLicenseInfo1.Name = "ctrlDrivingLicenseInfo1";
             this.ctrlDrivingLicenseInfo1.Size = new System.Drawing.Size(919, 383);
             this.ctrlDrivingLicenseInfo1.TabIndex = 0;
+            // 
+            // btnFind
+            // 
+            this.btnFind.Image = global::DVLD.Properties.Resources.find__1_;
+            this.btnFind.Location = new System.Drawing.Point(352, 19);
+            this.btnFind.Name = "btnFind";
+            this.btnFind.Size = new System.Drawing.Size(45, 49);
+            this.btnFind.TabIndex = 5;
+            this.btnFind.UseVisualStyleBackColor = true;
+            this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
             // 
             // ctrlDriverLicenseInfoWithFilter
             // 

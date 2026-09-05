@@ -1,6 +1,7 @@
 ﻿using DVLD.Applications.Application_Types;
 using DVLD.Applications.LocalDrivingLicense;
 using DVLD.Applications.Renew_LicenseApplication;
+using DVLD.Applications.ReplaceLostOrDamagedLicense;
 using DVLD.Global_Classes;
 using DVLD.Login;
 using DVLD.People;
@@ -141,6 +142,12 @@ namespace DVLD
         private void retakeToolStripMenuItem_Click(object sender, EventArgs e)
         {
             
+        }
+
+        private void replacementForLostedToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReplaceLostOrDamagedLicense rem = new frmReplaceLostOrDamagedLicense();
+            rem.ShowDialog();
         }
     }
 }

@@ -110,8 +110,16 @@ namespace DVLD.Licenses.Locald_Driving_License.Controls
                 errorProvider1.SetError(txtbFind, "this field is required.");
             }
             else
+            {
+                e.Cancel = false;
                 errorProvider1.SetError(txtbFind, "");
+            }
 
+
+        }
+
+        private void txtbFind_TextChanged(object sender, EventArgs e)
+        {
 
         }
     }

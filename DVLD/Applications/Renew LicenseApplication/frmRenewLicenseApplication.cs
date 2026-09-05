@@ -68,6 +68,7 @@ namespace DVLD.Applications.Renew_LicenseApplication
                 MessageBox.Show("Selected License is not yet expiared, it will expire on: " + ctrlDriverLicenseInfoWithFilter1.License.ExpirationDate.ToShortDateString()
                     , "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 btnRenewLicense.Enabled = false;
+                lblShowLicenseInfo.Enabled = true;
                 return;
             }
 

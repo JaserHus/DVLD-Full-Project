@@ -83,9 +83,9 @@
             // ctrlDrivingLicenseInfo1
             // 
             this.ctrlDrivingLicenseInfo1.BackColor = System.Drawing.Color.White;
-            this.ctrlDrivingLicenseInfo1.Location = new System.Drawing.Point(0, 63);
+            this.ctrlDrivingLicenseInfo1.Location = new System.Drawing.Point(0, 77);
             this.ctrlDrivingLicenseInfo1.Name = "ctrlDrivingLicenseInfo1";
-            this.ctrlDrivingLicenseInfo1.Size = new System.Drawing.Size(919, 383);
+            this.ctrlDrivingLicenseInfo1.Size = new System.Drawing.Size(857, 356);
             this.ctrlDrivingLicenseInfo1.TabIndex = 0;
             // 
             // btnFind
@@ -103,10 +103,10 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.gbFilter);
             this.Controls.Add(this.ctrlDrivingLicenseInfo1);
+            this.Controls.Add(this.gbFilter);
             this.Name = "ctrlDriverLicenseInfoWithFilter";
-            this.Size = new System.Drawing.Size(849, 422);
+            this.Size = new System.Drawing.Size(849, 437);
             this.Load += new System.EventHandler(this.ctrlDriverLicenseInfoWithFilter_Load);
             this.gbFilter.ResumeLayout(false);
             this.gbFilter.PerformLayout();

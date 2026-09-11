@@ -68,7 +68,7 @@
             this.panel1.Controls.Add(this.lblAppointmentTitle);
             this.panel1.Location = new System.Drawing.Point(332, 3);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(433, 147);
+            this.panel1.Size = new System.Drawing.Size(495, 147);
             this.panel1.TabIndex = 102;
             // 
             // dgvTestList
@@ -96,7 +96,7 @@
             this.editToolStripMenuItem,
             this.takeTestToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(215, 84);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(142, 56);
             // 
             // label1
             // 
@@ -149,7 +149,7 @@
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(847, 739);
+            this.btnClose.Location = new System.Drawing.Point(851, 732);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(126, 40);
             this.btnClose.TabIndex = 109;
@@ -161,7 +161,7 @@
             // 
             this.editToolStripMenuItem.Image = global::DVLD.Properties.Resources.editTest;
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(214, 26);
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(141, 26);
             this.editToolStripMenuItem.Text = "Edit";
             this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
             // 
@@ -169,7 +169,7 @@
             // 
             this.takeTestToolStripMenuItem.Image = global::DVLD.Properties.Resources.TakeTestpng;
             this.takeTestToolStripMenuItem.Name = "takeTestToolStripMenuItem";
-            this.takeTestToolStripMenuItem.Size = new System.Drawing.Size(214, 26);
+            this.takeTestToolStripMenuItem.Size = new System.Drawing.Size(141, 26);
             this.takeTestToolStripMenuItem.Text = "Take Test";
             this.takeTestToolStripMenuItem.Click += new System.EventHandler(this.takeTestToolStripMenuItem_Click);
             // 
@@ -185,10 +185,10 @@
             // 
             // btnAddNewRetakeAppointment
             // 
-            this.btnAddNewRetakeAppointment.Image = global::DVLD.Properties.Resources.AddAppointment1;
-            this.btnAddNewRetakeAppointment.Location = new System.Drawing.Point(928, 546);
+            this.btnAddNewRetakeAppointment.Image = global::DVLD.Properties.Resources.NewAppointment;
+            this.btnAddNewRetakeAppointment.Location = new System.Drawing.Point(928, 553);
             this.btnAddNewRetakeAppointment.Name = "btnAddNewRetakeAppointment";
-            this.btnAddNewRetakeAppointment.Size = new System.Drawing.Size(49, 51);
+            this.btnAddNewRetakeAppointment.Size = new System.Drawing.Size(49, 44);
             this.btnAddNewRetakeAppointment.TabIndex = 110;
             this.btnAddNewRetakeAppointment.UseVisualStyleBackColor = true;
             this.btnAddNewRetakeAppointment.Click += new System.EventHandler(this.btnAddNewRetakeAppointment_Click);
@@ -198,7 +198,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1321, 813);
+            this.ClientSize = new System.Drawing.Size(1016, 813);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblRecordsCount);
             this.Controls.Add(this.label2);
@@ -207,8 +207,10 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.ctrlDrivingLicenseApplicationInfo1);
             this.Controls.Add(this.btnAddNewRetakeAppointment);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "frmManageTestAppointment";
-            this.Text = "frmManageTestAppointment";
+            this.Text = "Manage Test Appointment";
             this.Load += new System.EventHandler(this.frmManageTestAppointment_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

@@ -142,14 +142,6 @@ namespace DVLD.People
             LoadPersonData(_person.PersonID);
         }
 
-        private void ctrlShowPersonInfo_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void ctrlShowPersonInfo_Load_1(object sender, EventArgs e)
-        {
-
-        }
+        
     }
 }

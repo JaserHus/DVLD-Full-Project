@@ -61,9 +61,12 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(671, 766);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.ctrlTestTypeSchedule1);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "frmScheduleTest";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Schedule Test";

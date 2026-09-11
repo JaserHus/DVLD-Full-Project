@@ -164,7 +164,7 @@
             this.manageApplicationToolStripMenuItem.Image = global::DVLD.Properties.Resources.ManageApplicationTypes1;
             this.manageApplicationToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.manageApplicationToolStripMenuItem.Name = "manageApplicationToolStripMenuItem";
-            this.manageApplicationToolStripMenuItem.Size = new System.Drawing.Size(310, 42);
+            this.manageApplicationToolStripMenuItem.Size = new System.Drawing.Size(310, 38);
             this.manageApplicationToolStripMenuItem.Text = "Manage Applications";
             // 
             // localDrivingLicenseApplicationsToolStripMenuItem
@@ -189,29 +189,38 @@
             this.detainedLicenseToolStripMenuItem,
             this.releaseDetainedLicenseToolStripMenuItem});
             this.detainToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.detainToolStripMenuItem.Image = global::DVLD.Properties.Resources.DetainLicense3;
+            this.detainToolStripMenuItem.Image = global::DVLD.Properties.Resources.police;
             this.detainToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.detainToolStripMenuItem.Name = "detainToolStripMenuItem";
-            this.detainToolStripMenuItem.Size = new System.Drawing.Size(310, 42);
+            this.detainToolStripMenuItem.Size = new System.Drawing.Size(310, 38);
             this.detainToolStripMenuItem.Text = "Detain Licenses";
             // 
             // manageDetainedLicenseToolStripMenuItem
             // 
+            this.manageDetainedLicenseToolStripMenuItem.Image = global::DVLD.Properties.Resources.ManageDetain;
+            this.manageDetainedLicenseToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.manageDetainedLicenseToolStripMenuItem.Name = "manageDetainedLicenseToolStripMenuItem";
-            this.manageDetainedLicenseToolStripMenuItem.Size = new System.Drawing.Size(291, 28);
+            this.manageDetainedLicenseToolStripMenuItem.Size = new System.Drawing.Size(304, 38);
             this.manageDetainedLicenseToolStripMenuItem.Text = "Manage Detained License";
+            this.manageDetainedLicenseToolStripMenuItem.Click += new System.EventHandler(this.manageDetainedLicenseToolStripMenuItem_Click);
             // 
             // detainedLicenseToolStripMenuItem
             // 
+            this.detainedLicenseToolStripMenuItem.Image = global::DVLD.Properties.Resources.Detain_32;
+            this.detainedLicenseToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.detainedLicenseToolStripMenuItem.Name = "detainedLicenseToolStripMenuItem";
-            this.detainedLicenseToolStripMenuItem.Size = new System.Drawing.Size(291, 28);
+            this.detainedLicenseToolStripMenuItem.Size = new System.Drawing.Size(304, 38);
             this.detainedLicenseToolStripMenuItem.Text = "Detained License";
+            this.detainedLicenseToolStripMenuItem.Click += new System.EventHandler(this.detainedLicenseToolStripMenuItem_Click);
             // 
             // releaseDetainedLicenseToolStripMenuItem
             // 
+            this.releaseDetainedLicenseToolStripMenuItem.Image = global::DVLD.Properties.Resources.Release_Detained_License_322;
+            this.releaseDetainedLicenseToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.releaseDetainedLicenseToolStripMenuItem.Name = "releaseDetainedLicenseToolStripMenuItem";
-            this.releaseDetainedLicenseToolStripMenuItem.Size = new System.Drawing.Size(291, 28);
+            this.releaseDetainedLicenseToolStripMenuItem.Size = new System.Drawing.Size(304, 38);
             this.releaseDetainedLicenseToolStripMenuItem.Text = "Release Detained License";
+            this.releaseDetainedLicenseToolStripMenuItem.Click += new System.EventHandler(this.releaseDetainedLicenseToolStripMenuItem_Click);
             // 
             // manageApplicationTypesToolStripMenuItem
             // 
@@ -219,7 +228,7 @@
             this.manageApplicationTypesToolStripMenuItem.Image = global::DVLD.Properties.Resources.manageApplication1;
             this.manageApplicationTypesToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.manageApplicationTypesToolStripMenuItem.Name = "manageApplicationTypesToolStripMenuItem";
-            this.manageApplicationTypesToolStripMenuItem.Size = new System.Drawing.Size(310, 42);
+            this.manageApplicationTypesToolStripMenuItem.Size = new System.Drawing.Size(310, 38);
             this.manageApplicationTypesToolStripMenuItem.Text = "Manage Application Types";
             this.manageApplicationTypesToolStripMenuItem.Click += new System.EventHandler(this.manageApplicationTypesToolStripMenuItem_Click);
             // 
@@ -229,7 +238,7 @@
             this.manageTestTypesToolStripMenuItem.Image = global::DVLD.Properties.Resources.TestType_32;
             this.manageTestTypesToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.manageTestTypesToolStripMenuItem.Name = "manageTestTypesToolStripMenuItem";
-            this.manageTestTypesToolStripMenuItem.Size = new System.Drawing.Size(310, 42);
+            this.manageTestTypesToolStripMenuItem.Size = new System.Drawing.Size(310, 38);
             this.manageTestTypesToolStripMenuItem.Text = "Manage Test Types";
             this.manageTestTypesToolStripMenuItem.Click += new System.EventHandler(this.manageTestTypesToolStripMenuItem_Click);
             // 
@@ -249,6 +258,7 @@
             this.driversToolStripMenuItem.Name = "driversToolStripMenuItem";
             this.driversToolStripMenuItem.Size = new System.Drawing.Size(158, 122);
             this.driversToolStripMenuItem.Text = "Drivers";
+            this.driversToolStripMenuItem.Click += new System.EventHandler(this.driversToolStripMenuItem_Click);
             // 
             // usersToolStripMenuItem
             // 

@@ -48,6 +48,7 @@
     <Compile Include="ConnectionWithDatabase.cs" />
     <Compile Include="DetainedLicenseData.cs" />
     <Compile Include="DriverData.cs" />
+    <Compile Include="InternationalLicenseData.cs" />
     <Compile Include="LicenseClassDataAccess.cs" />
     <Compile Include="LicenseDataAccess.cs" />
     <Compile Include="LocalDrivingLicenseApplicationDataAccess.cs" />

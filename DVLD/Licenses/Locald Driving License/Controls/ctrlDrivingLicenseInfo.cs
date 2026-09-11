@@ -13,8 +13,8 @@ using System.Windows.Forms;
 
 namespace DVLD.Licenses.Locald_Driving_License.Controls
 {
-   
-  
+
+
     public partial class ctrlDrivingLicenseInfo : UserControl
     {
         private int _LicenseID = -1;
@@ -23,9 +23,9 @@ namespace DVLD.Licenses.Locald_Driving_License.Controls
         public ctrlDrivingLicenseInfo()
         {
             InitializeComponent();
-        
+
         }
-        
+
         public int LicenseID
         {
             get { return _LicenseID; }
@@ -57,27 +57,27 @@ namespace DVLD.Licenses.Locald_Driving_License.Controls
 
         public void LoadInfo(int LicenseID)
         {
-            _LicenseID = LicenseID;
-            _License = clsLicense.Find(_LicenseID);
-            
-            if( _License == null )
+          
+            _License = clsLicense.Find(LicenseID);
+
+            if (_License == null)
             {
                 MessageBox.Show($"Could not Find license With ID: {_LicenseID}", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
+            _LicenseID = LicenseID;
             lblLicenseID.Text = _LicenseID.ToString();
             lblClassName.Text = _License.LicenseClassIfo.LicenseClassName;
             lblDriverName.Text = _License.DriverInfo.PersonInfo.FullName;
-            lblGender.Text = _License.DriverInfo.PersonInfo.Gender == 0 ? "Female": "Male";
+            lblGender.Text = _License.DriverInfo.PersonInfo.Gender == 0 ? "Female" : "Male";
             lblDriverID.Text = _License.DriverID.ToString();
             lblDateOfBirth.Text = _License.DriverInfo.PersonInfo.DateOfBirth.ToShortDateString();
-            lblNationalNo.Text = _License.DriverInfo.PersonInfo.NationalNo;   
+            lblNationalNo.Text = _License.DriverInfo.PersonInfo.NationalNo;
             lblIssueDate.Text = _License.IssueDate.ToShortDateString();
             lblExpirationDate.Text = _License.ExpirationDate.ToShortDateString();
             lblIsActive.Text = _License.IsActive ? "Yes" : "No";
-            lblISDetained.Text = _License.IsDetained? "Yes" :"No";
-            lblNotes.Text = _License.Notes =="" ? "No Notes" : _License.Notes;
+            lblISDetained.Text = _License.IsDetained ? "Yes" : "No";
+            lblNotes.Text = _License.Notes == "" ? "No Notes" : _License.Notes;
             lblIssueReason.Text = _License.IssueReasonText;
 
             _LoadPersonImage();

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,7 @@ namespace DVLD_DataAccess
     public class DriverData
     {
 
-        public static bool GetDriverByID(int driverID,ref int personID,ref int createdByUserID,ref DateTime createdDate)
+        public static bool GetDriverByID(int driverID, ref int personID, ref int createdByUserID, ref DateTime createdDate)
         {
             bool IsFound = false;
 
@@ -53,7 +54,7 @@ namespace DVLD_DataAccess
             return IsFound;
         }
 
-        public static bool GetDriverByPersonID(int personID,ref int driverID,ref int createdByUserID,ref DateTime createdDate)
+        public static bool GetDriverByPersonID(int personID, ref int driverID, ref int createdByUserID, ref DateTime createdDate)
         {
             bool IsFound = false;
 
@@ -96,7 +97,7 @@ namespace DVLD_DataAccess
             return IsFound;
         }
 
-        public static int AddNewDriver(int personID,int createdByUserID,DateTime createdDate)
+        public static int AddNewDriver(int personID, int createdByUserID, DateTime createdDate)
         {
             int DriverID = -1;
 
@@ -136,7 +137,7 @@ namespace DVLD_DataAccess
         }
 
 
-        public static bool UpdateDriver(int driverID,int personID,int createdByUserID,DateTime createdDate)
+        public static bool UpdateDriver(int driverID, int personID, int createdByUserID, DateTime createdDate)
         {
             bool IsUpdated = false;
 
@@ -174,6 +175,36 @@ namespace DVLD_DataAccess
             }
 
             return IsUpdated;
+        }
+
+        public static DataTable GetAllDrivers()
+        {
+            DataTable dtDriversList = new DataTable();
+
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
+
+            string query = @"SELECT * FROM Drivers_View ORDER BY CreatedDate DESC";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                    dtDriversList.Load(reader);
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("ERROR: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dtDriversList;
         }
     }
 }

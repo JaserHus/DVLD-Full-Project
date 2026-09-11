@@ -52,9 +52,10 @@
             // 
             // ctrlUserCard1
             // 
-            this.ctrlUserCard1.Location = new System.Drawing.Point(2, -43);
+            this.ctrlUserCard1.BackColor = System.Drawing.Color.White;
+            this.ctrlUserCard1.Location = new System.Drawing.Point(12, 12);
             this.ctrlUserCard1.Name = "ctrlUserCard1";
-            this.ctrlUserCard1.Size = new System.Drawing.Size(1134, 531);
+            this.ctrlUserCard1.Size = new System.Drawing.Size(1134, 468);
             this.ctrlUserCard1.TabIndex = 0;
             this.ctrlUserCard1.Load += new System.EventHandler(this.ctrlUserCard1_Load);
             // 
@@ -205,8 +206,9 @@
             // 
             // frmChangePasswrod
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1154, 749);
             this.Controls.Add(this.checkShowPassword);
             this.Controls.Add(this.txtbNewPassword);
@@ -222,7 +224,9 @@
             this.Controls.Add(this.picDateOfBirth);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.ctrlUserCard1);
+            this.MinimizeBox = false;
             this.Name = "frmChangePasswrod";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmChangePasswrod";
             this.Load += new System.EventHandler(this.frmChangePasswrod_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picDateOfBirth)).EndInit();

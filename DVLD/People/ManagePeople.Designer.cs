@@ -31,21 +31,24 @@
             this.components = new System.ComponentModel.Container();
             this.dgvPeople = new System.Windows.Forms.DataGridView();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.lblFindBy = new System.Windows.Forms.Label();
+            this.cbFindyBy = new System.Windows.Forms.ComboBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.lblRecordsCount = new System.Windows.Forms.Label();
+            this.txtbSearch = new System.Windows.Forms.TextBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.btnAddNewPerson = new System.Windows.Forms.Button();
             this.showDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.addNewPersonToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sendEmailToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.phoneCallToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.lblFindBy = new System.Windows.Forms.Label();
-            this.cbFindyBy = new System.Windows.Forms.ComboBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.lblRecordsCount = new System.Windows.Forms.Label();
-            this.txtbSearch = new System.Windows.Forms.TextBox();
-            this.btnAddNewPerson = new System.Windows.Forms.Button();
-            this.btnClose = new System.Windows.Forms.Button();
+            this.label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPeople)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // dgvPeople
@@ -56,15 +59,14 @@
             this.dgvPeople.BackgroundColor = System.Drawing.Color.White;
             this.dgvPeople.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvPeople.ContextMenuStrip = this.contextMenuStrip1;
-            this.dgvPeople.Location = new System.Drawing.Point(13, 109);
+            this.dgvPeople.Location = new System.Drawing.Point(13, 327);
             this.dgvPeople.Margin = new System.Windows.Forms.Padding(4);
             this.dgvPeople.Name = "dgvPeople";
             this.dgvPeople.ReadOnly = true;
             this.dgvPeople.RowHeadersWidth = 51;
             this.dgvPeople.RowTemplate.Height = 24;
-            this.dgvPeople.Size = new System.Drawing.Size(1410, 334);
+            this.dgvPeople.Size = new System.Drawing.Size(1410, 295);
             this.dgvPeople.TabIndex = 0;
-            this.dgvPeople.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPeople_CellContentClick);
             // 
             // contextMenuStrip1
             // 
@@ -78,6 +80,101 @@
             this.phoneCallToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             this.contextMenuStrip1.Size = new System.Drawing.Size(192, 160);
+            // 
+            // lblFindBy
+            // 
+            this.lblFindBy.AutoSize = true;
+            this.lblFindBy.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFindBy.Location = new System.Drawing.Point(23, 282);
+            this.lblFindBy.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblFindBy.Name = "lblFindBy";
+            this.lblFindBy.Size = new System.Drawing.Size(79, 20);
+            this.lblFindBy.TabIndex = 0;
+            this.lblFindBy.Text = "Find By:";
+            // 
+            // cbFindyBy
+            // 
+            this.cbFindyBy.FormattingEnabled = true;
+            this.cbFindyBy.Items.AddRange(new object[] {
+            "None",
+            "Person ID",
+            "National NO",
+            "First Name",
+            "Second Name",
+            "Third Name",
+            "Last Name",
+            "Nationality",
+            "Gendar",
+            "Phone",
+            "Email"});
+            this.cbFindyBy.Location = new System.Drawing.Point(107, 282);
+            this.cbFindyBy.Margin = new System.Windows.Forms.Padding(4);
+            this.cbFindyBy.Name = "cbFindyBy";
+            this.cbFindyBy.Size = new System.Drawing.Size(152, 28);
+            this.cbFindyBy.TabIndex = 1;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.Color.Red;
+            this.label1.Location = new System.Drawing.Point(11, 640);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(91, 20);
+            this.label1.TabIndex = 4;
+            this.label1.Text = "Records: ";
+            // 
+            // lblRecordsCount
+            // 
+            this.lblRecordsCount.AutoSize = true;
+            this.lblRecordsCount.Location = new System.Drawing.Point(112, 640);
+            this.lblRecordsCount.Name = "lblRecordsCount";
+            this.lblRecordsCount.Size = new System.Drawing.Size(0, 20);
+            this.lblRecordsCount.TabIndex = 5;
+            // 
+            // txtbSearch
+            // 
+            this.txtbSearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtbSearch.Location = new System.Drawing.Point(266, 283);
+            this.txtbSearch.Name = "txtbSearch";
+            this.txtbSearch.Size = new System.Drawing.Size(223, 27);
+            this.txtbSearch.TabIndex = 6;
+            this.txtbSearch.TextChanged += new System.EventHandler(this.txtbSearch_TextChanged);
+            this.txtbSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbSearch_KeyPress);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::DVLD.Properties.Resources.ManagePeople;
+            this.pictureBox1.Location = new System.Drawing.Point(565, 0);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(277, 180);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 94;
+            this.pictureBox1.TabStop = false;
+            // 
+            // btnClose
+            // 
+            this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
+            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnClose.Location = new System.Drawing.Point(1184, 640);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(136, 40);
+            this.btnClose.TabIndex = 93;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // btnAddNewPerson
+            // 
+            this.btnAddNewPerson.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddNewPerson.Image = global::DVLD.Properties.Resources.Add_Person_40;
+            this.btnAddNewPerson.Location = new System.Drawing.Point(1332, 265);
+            this.btnAddNewPerson.Name = "btnAddNewPerson";
+            this.btnAddNewPerson.Size = new System.Drawing.Size(88, 55);
+            this.btnAddNewPerson.TabIndex = 2;
+            this.btnAddNewPerson.UseVisualStyleBackColor = true;
+            this.btnAddNewPerson.Click += new System.EventHandler(this.btnAddNewPerson_Click);
             // 
             // showDetailsToolStripMenuItem
             // 
@@ -125,98 +222,25 @@
             this.phoneCallToolStripMenuItem.Size = new System.Drawing.Size(191, 26);
             this.phoneCallToolStripMenuItem.Text = "Phone Call";
             // 
-            // lblFindBy
+            // label2
             // 
-            this.lblFindBy.AutoSize = true;
-            this.lblFindBy.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFindBy.Location = new System.Drawing.Point(26, 64);
-            this.lblFindBy.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblFindBy.Name = "lblFindBy";
-            this.lblFindBy.Size = new System.Drawing.Size(79, 20);
-            this.lblFindBy.TabIndex = 0;
-            this.lblFindBy.Text = "Find By:";
-            this.lblFindBy.Click += new System.EventHandler(this.label1_Click);
-            // 
-            // cbFindyBy
-            // 
-            this.cbFindyBy.FormattingEnabled = true;
-            this.cbFindyBy.Items.AddRange(new object[] {
-            "None",
-            "Person ID",
-            "National NO",
-            "First Name",
-            "Second Name",
-            "Third Name",
-            "Last Name",
-            "Nationality",
-            "Gendar",
-            "Phone",
-            "Email"});
-            this.cbFindyBy.Location = new System.Drawing.Point(110, 64);
-            this.cbFindyBy.Margin = new System.Windows.Forms.Padding(4);
-            this.cbFindyBy.Name = "cbFindyBy";
-            this.cbFindyBy.Size = new System.Drawing.Size(152, 28);
-            this.cbFindyBy.TabIndex = 1;
-            this.cbFindyBy.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.ForeColor = System.Drawing.Color.Red;
-            this.label1.Location = new System.Drawing.Point(12, 472);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(91, 20);
-            this.label1.TabIndex = 4;
-            this.label1.Text = "Records: ";
-            // 
-            // lblRecordsCount
-            // 
-            this.lblRecordsCount.AutoSize = true;
-            this.lblRecordsCount.Location = new System.Drawing.Point(113, 472);
-            this.lblRecordsCount.Name = "lblRecordsCount";
-            this.lblRecordsCount.Size = new System.Drawing.Size(0, 20);
-            this.lblRecordsCount.TabIndex = 5;
-            // 
-            // txtbSearch
-            // 
-            this.txtbSearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtbSearch.Location = new System.Drawing.Point(269, 65);
-            this.txtbSearch.Name = "txtbSearch";
-            this.txtbSearch.Size = new System.Drawing.Size(223, 27);
-            this.txtbSearch.TabIndex = 6;
-            this.txtbSearch.TextChanged += new System.EventHandler(this.txtbSearch_TextChanged);
-            this.txtbSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbSearch_KeyPress);
-            // 
-            // btnAddNewPerson
-            // 
-            this.btnAddNewPerson.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddNewPerson.Image = global::DVLD.Properties.Resources.Add_Person_40;
-            this.btnAddNewPerson.Location = new System.Drawing.Point(1335, 47);
-            this.btnAddNewPerson.Name = "btnAddNewPerson";
-            this.btnAddNewPerson.Size = new System.Drawing.Size(88, 55);
-            this.btnAddNewPerson.TabIndex = 2;
-            this.btnAddNewPerson.UseVisualStyleBackColor = true;
-            this.btnAddNewPerson.Click += new System.EventHandler(this.btnAddNewPerson_Click);
-            // 
-            // btnClose
-            // 
-            this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
-            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(1287, 472);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(136, 40);
-            this.btnClose.TabIndex = 93;
-            this.btnClose.Text = "Close";
-            this.btnClose.UseVisualStyleBackColor = true;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.Red;
+            this.label2.Location = new System.Drawing.Point(576, 193);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(266, 46);
+            this.label2.TabIndex = 95;
+            this.label2.Text = "Manage People";
             // 
             // ManagePeople
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1544, 688);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.White;
+            this.ClientSize = new System.Drawing.Size(1442, 688);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.txtbSearch);
             this.Controls.Add(this.lblRecordsCount);
@@ -227,11 +251,15 @@
             this.Controls.Add(this.dgvPeople);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(4);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "ManagePeople";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "ManagePeople";
             this.Load += new System.EventHandler(this.ManagePeople_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvPeople)).EndInit();
             this.contextMenuStrip1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -254,5 +282,7 @@
         private System.Windows.Forms.Label lblRecordsCount;
         private System.Windows.Forms.TextBox txtbSearch;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Label label2;
     }
 }

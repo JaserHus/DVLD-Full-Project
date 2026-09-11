@@ -1,6 +1,7 @@
 ﻿using DVLD_DataAccess;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -49,6 +50,11 @@ namespace DVLD_Business
             _Mode = enMode.Update;
         }
 
+
+        public static DataTable GetAllDrivers()
+        {
+            return DriverData.GetAllDrivers();
+        }
 
         private bool _AddNewDriver()
         {

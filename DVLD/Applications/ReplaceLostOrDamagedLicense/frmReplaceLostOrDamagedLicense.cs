@@ -64,6 +64,7 @@ namespace DVLD.Applications.ReplaceLostOrDamagedLicense
                 return;
             }
 
+<<<<<<< HEAD
             if (ctrlDriverLicenseInfoWithFilter1.License.DoesLicenseExpired())
             {
                 DialogResult result = MessageBox.Show("Selected license has expired. Do you want to renew it?", "License Expired", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -82,6 +83,9 @@ namespace DVLD.Applications.ReplaceLostOrDamagedLicense
                     return;
                 }
             }
+=======
+            
+>>>>>>> 5cfb768 (Implment Detain and Release License)
             btnIssueReplacement.Enabled = true;
             lblOldLicenseID.Text = _OldLicenseID.ToString();
 

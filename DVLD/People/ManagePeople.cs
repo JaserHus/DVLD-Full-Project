@@ -58,19 +58,7 @@ namespace DVLD.People
         }
 
 
-        private void DesplaySearchResult()
-        {
 
-        }
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-           
-        }
 
         private void btnAddNewPerson_Click(object sender, EventArgs e)
         {
@@ -115,10 +103,7 @@ namespace DVLD.People
             _RefreshContactsList();
         }
 
-        private void dgvPeople_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
+    
 
         private void txtbSearch_TextChanged(object sender, EventArgs e)
         {

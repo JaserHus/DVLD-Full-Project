@@ -1,4 +1,5 @@
 ﻿using DVLD.Global_Classes;
+using DVLD.Licenses;
 using DVLD.Licenses.Locald_Driving_License;
 using DVLD.Licenses.Locald_Driving_License.Controls;
 using DVLD_Business;
@@ -126,6 +127,17 @@ namespace DVLD.Applications.Renew_LicenseApplication
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void lblShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(ctrlDriverLicenseInfoWithFilter1.License.DriverInfo.PersonID);
+            frm.ShowDialog();
+        }
+
+        private void ctrlDriverLicenseInfoWithFilter1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

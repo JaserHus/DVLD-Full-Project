@@ -447,7 +447,7 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::DVLD.Properties.Resources.Number_32;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
             this.pictureBox1.Location = new System.Drawing.Point(176, 32);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(32, 32);
@@ -466,6 +466,7 @@
             this.lblShowLicenseHistory.TabIndex = 94;
             this.lblShowLicenseHistory.TabStop = true;
             this.lblShowLicenseHistory.Text = "Show License History";
+            this.lblShowLicenseHistory.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lblShowLicenseHistory_LinkClicked);
             // 
             // lblShowLicenseInfo
             // 
@@ -517,6 +518,7 @@
             this.ctrlDriverLicenseInfoWithFilter1.Size = new System.Drawing.Size(919, 418);
             this.ctrlDriverLicenseInfoWithFilter1.TabIndex = 0;
             this.ctrlDriverLicenseInfoWithFilter1.OnLicenseSelected += new System.Action<int>(this.ctrlDriverLicenseInfoWithFilter1_OnLicenseSelected_1);
+            this.ctrlDriverLicenseInfoWithFilter1.Load += new System.EventHandler(this.ctrlDriverLicenseInfoWithFilter1_Load);
             // 
             // label2
             // 

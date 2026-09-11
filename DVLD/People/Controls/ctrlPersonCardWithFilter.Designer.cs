@@ -36,8 +36,8 @@
             this.gbFilter = new System.Windows.Forms.GroupBox();
             this.cbFilterBy = new System.Windows.Forms.ComboBox();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            this.ctrlShowPersonInfo1 = new DVLD.People.ctrlShowPersonInfo();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.ctrlShowPersonInfo1 = new DVLD.People.ctrlShowPersonInfo();
             this.gbFilter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
@@ -45,9 +45,10 @@
             // txtbSearch
             // 
             this.txtbSearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtbSearch.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtbSearch.Location = new System.Drawing.Point(273, 36);
             this.txtbSearch.Name = "txtbSearch";
-            this.txtbSearch.Size = new System.Drawing.Size(184, 22);
+            this.txtbSearch.Size = new System.Drawing.Size(184, 27);
             this.txtbSearch.TabIndex = 10;
             this.txtbSearch.TextChanged += new System.EventHandler(this.txtbSearch_TextChanged);
             this.txtbSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbSearch_KeyPress);
@@ -93,45 +94,50 @@
             this.gbFilter.Controls.Add(this.txtbSearch);
             this.gbFilter.Controls.Add(this.btnAddNewPerson);
             this.gbFilter.Controls.Add(this.lblFindBy);
-            this.gbFilter.Location = new System.Drawing.Point(23, 49);
+            this.gbFilter.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.gbFilter.Location = new System.Drawing.Point(29, 16);
             this.gbFilter.Name = "gbFilter";
-            this.gbFilter.Size = new System.Drawing.Size(1057, 107);
+            this.gbFilter.Size = new System.Drawing.Size(710, 72);
             this.gbFilter.TabIndex = 12;
             this.gbFilter.TabStop = false;
             this.gbFilter.Text = "Filter";
             // 
             // cbFilterBy
             // 
+            this.cbFilterBy.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbFilterBy.FormattingEnabled = true;
             this.cbFilterBy.Items.AddRange(new object[] {
             "National No",
             "Person ID"});
-            this.cbFilterBy.Location = new System.Drawing.Point(108, 35);
+            this.cbFilterBy.Location = new System.Drawing.Point(108, 36);
             this.cbFilterBy.Name = "cbFilterBy";
-            this.cbFilterBy.Size = new System.Drawing.Size(159, 24);
+            this.cbFilterBy.Size = new System.Drawing.Size(159, 28);
             this.cbFilterBy.TabIndex = 14;
             this.cbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cbFilterBy_SelectedIndexChanged);
-            // 
-            // ctrlShowPersonInfo1
-            // 
-            this.ctrlShowPersonInfo1.ForeColor = System.Drawing.Color.Black;
-            this.ctrlShowPersonInfo1.Location = new System.Drawing.Point(23, 171);
-            this.ctrlShowPersonInfo1.Name = "ctrlShowPersonInfo1";
-            this.ctrlShowPersonInfo1.Size = new System.Drawing.Size(1051, 374);
-            this.ctrlShowPersonInfo1.TabIndex = 13;
             // 
             // errorProvider1
             // 
             this.errorProvider1.ContainerControl = this;
             // 
+            // ctrlShowPersonInfo1
+            // 
+            this.ctrlShowPersonInfo1.BackColor = System.Drawing.Color.White;
+            this.ctrlShowPersonInfo1.ForeColor = System.Drawing.Color.Black;
+            this.ctrlShowPersonInfo1.Location = new System.Drawing.Point(29, 94);
+            this.ctrlShowPersonInfo1.Name = "ctrlShowPersonInfo1";
+            this.ctrlShowPersonInfo1.Size = new System.Drawing.Size(1079, 343);
+            this.ctrlShowPersonInfo1.TabIndex = 13;
+            this.ctrlShowPersonInfo1.Load += new System.EventHandler(this.ctrlShowPersonInfo1_Load);
+            // 
             // ctrlPersonCardWithFilter
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.ctrlShowPersonInfo1);
             this.Controls.Add(this.gbFilter);
             this.Name = "ctrlPersonCardWithFilter";
-            this.Size = new System.Drawing.Size(1573, 750);
+            this.Size = new System.Drawing.Size(1115, 371);
             this.Load += new System.EventHandler(this.ctrlPersonCardWithFilter_Load);
             this.gbFilter.ResumeLayout(false);
             this.gbFilter.PerformLayout();

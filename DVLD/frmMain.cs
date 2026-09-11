@@ -1,8 +1,14 @@
 ﻿using DVLD.Applications.Application_Types;
 using DVLD.Applications.LocalDrivingLicense;
+using DVLD.Applications.ReleaseDetainedLicense;
 using DVLD.Applications.Renew_LicenseApplication;
 using DVLD.Applications.ReplaceLostOrDamagedLicense;
+<<<<<<< HEAD
+=======
+using DVLD.Drivers;
+>>>>>>> 5cfb768 (Implment Detain and Release License)
 using DVLD.Global_Classes;
+using DVLD.Licenses.Detain_License;
 using DVLD.Login;
 using DVLD.People;
 using DVLD.Tests.TestTypes;
@@ -149,5 +155,32 @@ namespace DVLD
             frmReplaceLostOrDamagedLicense rem = new frmReplaceLostOrDamagedLicense();
             rem.ShowDialog();
         }
+<<<<<<< HEAD
+=======
+
+        private void driversToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageDrivers frm = new frmManageDrivers();
+            frm.ShowDialog();
+        }
+
+        private void detainedLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmDetainLicense frm = new frmDetainLicense();
+            frm.ShowDialog();
+        }
+
+        private void releaseDetainedLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReleaseDetainedLicense frm = new frmReleaseDetainedLicense();
+            frm.ShowDialog();
+        }
+
+        private void manageDetainedLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageDetainedLicenses frm = new frmManageDetainedLicenses();
+            frm.ShowDialog();
+        }
+>>>>>>> 5cfb768 (Implment Detain and Release License)
     }
 }

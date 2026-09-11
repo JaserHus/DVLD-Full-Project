@@ -75,31 +75,31 @@
             // lblNAtinalNo
             // 
             this.lblNAtinalNo.AutoSize = true;
-            this.lblNAtinalNo.Font = new System.Drawing.Font("Microsoft Tai Le", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNAtinalNo.Font = new System.Drawing.Font("Segoe UI", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNAtinalNo.ForeColor = System.Drawing.Color.Black;
-            this.lblNAtinalNo.Location = new System.Drawing.Point(102, 272);
+            this.lblNAtinalNo.Location = new System.Drawing.Point(104, 272);
             this.lblNAtinalNo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblNAtinalNo.Name = "lblNAtinalNo";
-            this.lblNAtinalNo.Size = new System.Drawing.Size(95, 22);
+            this.lblNAtinalNo.Size = new System.Drawing.Size(114, 28);
             this.lblNAtinalNo.TabIndex = 19;
             this.lblNAtinalNo.Text = "Password: ";
             // 
             // lblName
             // 
             this.lblName.AutoSize = true;
-            this.lblName.Font = new System.Drawing.Font("Microsoft Tai Le", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblName.Font = new System.Drawing.Font("Segoe UI", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblName.ForeColor = System.Drawing.Color.Black;
-            this.lblName.Location = new System.Drawing.Point(102, 211);
+            this.lblName.Location = new System.Drawing.Point(102, 204);
             this.lblName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblName.Name = "lblName";
-            this.lblName.Size = new System.Drawing.Size(99, 22);
+            this.lblName.Size = new System.Drawing.Size(116, 28);
             this.lblName.TabIndex = 15;
             this.lblName.Text = "Username: ";
             // 
             // txtbUsername
             // 
             this.txtbUsername.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtbUsername.Location = new System.Drawing.Point(284, 209);
+            this.txtbUsername.Location = new System.Drawing.Point(282, 212);
             this.txtbUsername.Name = "txtbUsername";
             this.txtbUsername.Size = new System.Drawing.Size(200, 22);
             this.txtbUsername.TabIndex = 63;
@@ -107,7 +107,7 @@
             // txtbPassword
             // 
             this.txtbPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtbPassword.Location = new System.Drawing.Point(284, 270);
+            this.txtbPassword.Location = new System.Drawing.Point(279, 272);
             this.txtbPassword.Name = "txtbPassword";
             this.txtbPassword.Size = new System.Drawing.Size(200, 22);
             this.txtbPassword.TabIndex = 64;
@@ -127,12 +127,12 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Tai Le", 16.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Black;
             this.label1.Location = new System.Drawing.Point(75, 44);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(323, 35);
+            this.label1.Size = new System.Drawing.Size(390, 46);
             this.label1.TabIndex = 67;
             this.label1.Text = "Login To Your Account ";
             // 
@@ -204,7 +204,7 @@
             // PicNationalNo
             // 
             this.PicNationalNo.Image = global::DVLD.Properties.Resources.images__2_1;
-            this.PicNationalNo.Location = new System.Drawing.Point(229, 254);
+            this.PicNationalNo.Location = new System.Drawing.Point(219, 255);
             this.PicNationalNo.Margin = new System.Windows.Forms.Padding(4);
             this.PicNationalNo.Name = "PicNationalNo";
             this.PicNationalNo.Size = new System.Drawing.Size(48, 45);
@@ -215,7 +215,7 @@
             // picGender
             // 
             this.picGender.Image = global::DVLD.Properties.Resources.images__2_;
-            this.picGender.Location = new System.Drawing.Point(229, 204);
+            this.picGender.Location = new System.Drawing.Point(226, 204);
             this.picGender.Margin = new System.Windows.Forms.Padding(4);
             this.picGender.Name = "picGender";
             this.picGender.Size = new System.Drawing.Size(38, 42);
@@ -226,13 +226,16 @@
             // frmLogin
             // 
             this.AcceptButton = this.btnLogin;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1235, 575);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.IsMdiContainer = true;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "frmLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmLogin";

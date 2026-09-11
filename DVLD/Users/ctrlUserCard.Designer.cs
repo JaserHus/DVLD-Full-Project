@@ -109,7 +109,7 @@
             this.gpLoginInfo.Controls.Add(this.label2);
             this.gpLoginInfo.Controls.Add(this.label1);
             this.gpLoginInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.gpLoginInfo.Location = new System.Drawing.Point(12, 385);
+            this.gpLoginInfo.Location = new System.Drawing.Point(5, 338);
             this.gpLoginInfo.Name = "gpLoginInfo";
             this.gpLoginInfo.Size = new System.Drawing.Size(1061, 119);
             this.gpLoginInfo.TabIndex = 7;
@@ -118,22 +118,24 @@
             // 
             // ctrlShowPersonInfo1
             // 
+            this.ctrlShowPersonInfo1.BackColor = System.Drawing.Color.White;
             this.ctrlShowPersonInfo1.ForeColor = System.Drawing.Color.Black;
             this.ctrlShowPersonInfo1.Location = new System.Drawing.Point(5, 5);
             this.ctrlShowPersonInfo1.Margin = new System.Windows.Forms.Padding(5);
             this.ctrlShowPersonInfo1.Name = "ctrlShowPersonInfo1";
-            this.ctrlShowPersonInfo1.Size = new System.Drawing.Size(1080, 366);
+            this.ctrlShowPersonInfo1.Size = new System.Drawing.Size(1080, 337);
             this.ctrlShowPersonInfo1.TabIndex = 0;
             this.ctrlShowPersonInfo1.Load += new System.EventHandler(this.ctrlShowPersonInfo1_Load);
             // 
             // ctrlUserCard
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.gpLoginInfo);
             this.Controls.Add(this.ctrlShowPersonInfo1);
             this.Name = "ctrlUserCard";
-            this.Size = new System.Drawing.Size(1120, 552);
+            this.Size = new System.Drawing.Size(1120, 486);
             this.Load += new System.EventHandler(this.ctrlUserCard_Load);
             this.gpLoginInfo.ResumeLayout(false);
             this.gpLoginInfo.PerformLayout();

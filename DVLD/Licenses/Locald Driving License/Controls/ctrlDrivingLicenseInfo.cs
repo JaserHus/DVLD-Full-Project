@@ -62,7 +62,7 @@ namespace DVLD.Licenses.Locald_Driving_License.Controls
 
             if (_License == null)
             {
-                MessageBox.Show($"Could not Find license With ID: {_LicenseID}", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Could not Find license With ID: {LicenseID}", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             _LicenseID = LicenseID;
@@ -85,9 +85,6 @@ namespace DVLD.Licenses.Locald_Driving_License.Controls
 
 
         }
-        private void ctrlDrivingLicenseInfo_Load(object sender, EventArgs e)
-        {
-
-        }
+      
     }
 }

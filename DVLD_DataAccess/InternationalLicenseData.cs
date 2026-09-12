@@ -17,8 +17,7 @@ namespace DVLD_DataAccess
             SqlConnection connection =
                 new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
-            string query = @"SELECT * FROM InternationalLicenses
-                     ORDER BY InternationalLicenseID DESC";
+            string query = @"SELECT * FROM InternationalLicenses ";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -102,8 +101,7 @@ namespace DVLD_DataAccess
         {
             int InternationalLicenseID = -1;
 
-            SqlConnection connection =
-                new SqlConnection(ConnectionWithDatabase.ConnectionString());
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = @"SELECT TOP 1 InternationalLicenseID
                      FROM InternationalLicenses

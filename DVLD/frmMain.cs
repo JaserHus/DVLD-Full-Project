@@ -1,12 +1,11 @@
 ﻿using DVLD.Applications.Application_Types;
+using DVLD.Applications.International_License_Application;
 using DVLD.Applications.LocalDrivingLicense;
 using DVLD.Applications.ReleaseDetainedLicense;
 using DVLD.Applications.Renew_LicenseApplication;
 using DVLD.Applications.ReplaceLostOrDamagedLicense;
-<<<<<<< HEAD
-=======
+
 using DVLD.Drivers;
->>>>>>> 5cfb768 (Implment Detain and Release License)
 using DVLD.Global_Classes;
 using DVLD.Licenses.Detain_License;
 using DVLD.Login;
@@ -46,7 +45,7 @@ namespace DVLD
             frm.ShowDialog();
         }
 
-       
+
 
         private void peopleToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -66,10 +65,7 @@ namespace DVLD
             frm.ShowDialog();
         }
 
-        private void accountSettingToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
+      
 
         private void currentUserInfoToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
@@ -90,27 +86,16 @@ namespace DVLD
             this.Close();
         }
 
-        private void accountSettingToolStripMenuItem_Click_1(object sender, EventArgs e)
-        {
 
-        }
-
-        private void drivingLicenseServceToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
+     
 
         private void manageApplicationTypesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmManangeApplicationTypes frm = new frmManangeApplicationTypes();
-                frm.ShowDialog();
+            frm.ShowDialog();
         }
 
-        private void applicationsToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
+       
         private void manageTestTypesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmManageTestType frm = new frmManageTestType();
@@ -120,43 +105,24 @@ namespace DVLD
 
         private void localDrivingLicenseApplicationsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-           frmManageLocalDrivingLicenseApplications frm = new frmManageLocalDrivingLicenseApplications();
+            frmManageLocalDrivingLicenseApplications frm = new frmManageLocalDrivingLicenseApplications();
             frm.ShowDialog();
         }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void releaseToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void newDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
+     
         private void renewDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmRenewLicenseApplication frm = new frmRenewLicenseApplication();
             frm.ShowDialog();
         }
 
-        private void retakeToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            
-        }
 
         private void replacementForLostedToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmReplaceLostOrDamagedLicense rem = new frmReplaceLostOrDamagedLicense();
             rem.ShowDialog();
         }
-<<<<<<< HEAD
-=======
+
 
         private void driversToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -181,6 +147,23 @@ namespace DVLD
             frmManageDetainedLicenses frm = new frmManageDetainedLicenses();
             frm.ShowDialog();
         }
->>>>>>> 5cfb768 (Implment Detain and Release License)
+
+        private void localDrivingLicenseApplicationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageLocalDrivingLicenseApplications frm = new frmManageLocalDrivingLicenseApplications();
+            frm.ShowDialog();
+        }
+
+        private void retakeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageLocalDrivingLicenseApplications frm = new frmManageLocalDrivingLicenseApplications();
+            frm.ShowDialog();
+        }
+
+        private void internationalDrivingLicenseApplicationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmNewInternationalLicenseApplication frm = new frmNewInternationalLicenseApplication();
+            frm.ShowDialog();
+        }
     }
 }

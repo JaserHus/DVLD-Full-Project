@@ -8,80 +8,94 @@ using System.Threading.Tasks;
 
 namespace DVLD_Business
 {
-    public class clsInternationalLicense
+    public class clsInternationalLicense:clsApplication
     {
 
         public enum enMode { AddNew = 0, Update = 1 };
 
         private enMode _Mode = enMode.AddNew;
 
-
         public int InternationalLicenseID { get; set; }
 
-        public int ApplicationID { get; set; }
-
-        public clsApplication ApplicationInfo { get; set; }
-
         public int DriverID { get; set; }
-
-        public clsDriver DriverInfo { get; set; }
+        private clsDriver _Driver;
+        public clsDriver DriverInfo
+        {
+            get
+            {
+                if (DriverID != -1)
+                {
+                    _Driver = clsDriver.GetDriverByID(DriverID);
+                }
+                return _Driver;
+            }
+        }
 
         public int IssuedUsingLocalLicenseID { get; set; }
-
-        public clsLicense IssuedUsingLocalLicenseInfo { get; set; }
+        private clsLicense _IssuedUsingLocalLicenseInfo;
+        public clsLicense IssuedUsingLocalLicenseInfo
+        {
+            get
+            {
+                if (IssuedUsingLocalLicenseID != -1)
+                {
+                    _IssuedUsingLocalLicenseInfo = clsLicense.Find(IssuedUsingLocalLicenseID);
+                }
+                return _IssuedUsingLocalLicenseInfo;
+            }
+        }
 
         public DateTime IssueDate { get; set; }
 
         public DateTime ExpirationDate { get; set; }
 
         public bool IsActive { get; set; }
-
-        public int CreatedByUserID { get; set; }
-
-        public clsUser CreatedByUserInfo { get; set; }
-
+    
         public clsInternationalLicense()
         {
-            InternationalLicenseID = -1;
+            this.ApplicationTypeID = (int)clsApplication.enApplicationType.NewInternationalLicense;
 
-            ApplicationID = -1;
+            this.InternationalLicenseID = -1;
+            this.DriverID = -1;
+            this.IssuedUsingLocalLicenseID = -1;
+            this.IssueDate = DateTime.Now;
+            this.ExpirationDate = DateTime.Now;
 
-            DriverID = -1;
-
-            IssuedUsingLocalLicenseID = -1;
-
-            IssueDate = DateTime.Now;
-
-            ExpirationDate = DateTime.Now;
-
-            IsActive = true;
-
-            CreatedByUserID = -1;
+            this.IsActive = true;
 
             _Mode = enMode.AddNew;
         }
 
-        private clsInternationalLicense(int internationalLicenseID, int applicationID, int driverID, int issuedUsingLocalLicenseID, DateTime issueDate, DateTime expirationDate, bool isActive, int createdByUserID)
+        private clsInternationalLicense(int applicationID, int ApplicantID, DateTime ApplicationDate, enApplicationStatus ApplicationStatus, DateTime LastStatus,
+            int createdByUserID, decimal PaidFees,     int internationalLicenseID, int driverID, int issuedUsingLocalLicenseID, DateTime issueDate, DateTime expirationDate, bool isActive)
         {
+            // from base class 
+            base.ApplicationID = applicationID;
+            base.PersonID = ApplicantID;
+            base.ApplicationDate = ApplicationDate;
+            base.ApplicationTypeID = (int)clsApplication.enApplicationType.NewInternationalLicense;
+            base.ApplicationStatus = ApplicationStatus;
+            base.LastApplicationStatus = LastStatus;
+            base.Fees = PaidFees;
+            base.CreatedByUserID = CreatedByUserID;
+
             this.InternationalLicenseID = internationalLicenseID;
 
             this.ApplicationID = applicationID;
-            this.ApplicationInfo = clsApplication.GetApplicationByID(ApplicationID);
 
             this.DriverID = driverID;
-            this.DriverInfo = clsDriver.GetDriverByID(DriverID);
-
+            
             this.IssuedUsingLocalLicenseID = issuedUsingLocalLicenseID;
-            this.IssuedUsingLocalLicenseInfo = clsLicense.Find(IssuedUsingLocalLicenseID);
-
+         
             this.IssueDate = issueDate;
 
             this.ExpirationDate = expirationDate;
 
             this.IsActive = isActive;
-
             this.CreatedByUserID = createdByUserID;
-            this.CreatedByUserInfo = clsUser.FindUser(createdByUserID);
+
+           
+           
 
             _Mode = enMode.Update;
         }
@@ -99,7 +113,8 @@ namespace DVLD_Business
             if (InternationalLicenseData.GetInternationalLicenseByID(InternationalLicenseID, ref ApplicationID, ref DriverID, ref IssuedUsingLocalLicenseID,
                                                 ref IssueDate, ref ExpirationDate, ref IsActive, ref CreatedByUserID))
             {
-                return new clsInternationalLicense(InternationalLicenseID, ApplicationID, DriverID, IssuedUsingLocalLicenseID, IssueDate, ExpirationDate, IsActive, CreatedByUserID);
+                clsApplication Application = clsApplication.GetApplicationByID (ApplicationID);
+                return new clsInternationalLicense(Application.ApplicationID, Application.PersonID, Application.ApplicationDate, Application.ApplicationStatus, Application.LastApplicationStatus, Application. CreatedByUserID, Application.Fees, InternationalLicenseID, DriverID, IssuedUsingLocalLicenseID, IssueDate, ExpirationDate, IsActive);
             }
 
             return null;
@@ -124,7 +139,7 @@ namespace DVLD_Business
 
         private bool _UpdateInternationalLicense()
         {
-            return InternationalLicenseData.UpdateInternationalLicense( InternationalLicenseID,  ApplicationID, DriverID, IssuedUsingLocalLicenseID, IssueDate, ExpirationDate, IsActive, CreatedByUserID);
+            return InternationalLicenseData.UpdateInternationalLicense(InternationalLicenseID, ApplicationID, DriverID, IssuedUsingLocalLicenseID, IssueDate, ExpirationDate, IsActive, CreatedByUserID);
         }
         public static int GetActiveInternationalLicenseIDByDriverID(int DriverID)
         {
@@ -137,6 +152,9 @@ namespace DVLD_Business
         }
         public bool Save()
         {
+            base.Mode = (clsApplication.enMode)Mode;
+            if (!base.Save())
+                return false;
             switch (_Mode)
             {
                 case enMode.AddNew:

@@ -396,6 +396,7 @@
             this.groupBox1.TabIndex = 52;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "DriverLicense Info";
+            
             // 
             // DriverImage
             // 
@@ -546,7 +547,7 @@
             this.Controls.Add(this.groupBox1);
             this.Name = "ctrlDrivingLicenseInfo";
             this.Size = new System.Drawing.Size(860, 359);
-            this.Load += new System.EventHandler(this.ctrlDrivingLicenseInfo_Load);
+          
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DriverImage)).EndInit();

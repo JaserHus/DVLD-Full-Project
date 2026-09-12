@@ -195,14 +195,13 @@ namespace DVLD_Business
             return LicenseDataAccess.DeactiveLicense(this.LicenseID);
         }
 
-<<<<<<< HEAD
-=======
+
         public static DataTable GetDriverLicenses(int DriverID)
         {
             return LicenseDataAccess.GetDriverLicenses(DriverID);
         }
 
->>>>>>> 5cfb768 (Implment Detain and Release License)
+
         public clsLicense ReplaceDamagedOrLostLicense(int ApplicationType, clsLicense.enIssueReason issueReason, int createdByUserID)
         {
             clsApplication application = new clsApplication();
@@ -241,8 +240,7 @@ namespace DVLD_Business
 
             return license;
         }
-<<<<<<< HEAD
-=======
+
 
         public int DetainLicense(decimal FineFees, int createdByUserID)
         {
@@ -287,7 +285,6 @@ namespace DVLD_Business
             return releaseApplicationID;
         }
 
->>>>>>> 5cfb768 (Implment Detain and Release License)
         public bool Save()
         {
             switch (_Mode)

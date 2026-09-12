@@ -11,7 +11,7 @@ namespace DVLD_Business
     public class clsApplication
     {
         public enum enMode { AddNew = 1, Update = 2 };
-        private enMode _Mode = enMode.AddNew;
+        public enMode Mode  = enMode.AddNew;
         public enum enApplicationStatus { New = 1, Canceled = 2, Completed = 3 };
         public string ApplicationStatusTotext
         {
@@ -83,7 +83,7 @@ namespace DVLD_Business
             ApplicationDate = DateTime.Now;
             LastApplicationStatus = DateTime.Now;
             Fees = 0;
-            _Mode = enMode.AddNew;
+            Mode = enMode.AddNew;
             ApplicationStatus = enApplicationStatus.New;
 
 
@@ -147,13 +147,13 @@ namespace DVLD_Business
 
         public bool Save()
         {
-            switch (_Mode)
+            switch (Mode)
             {
                 case enMode.AddNew:
                     {
                         if (_AddNewApplication())
                         {
-                            _Mode = enMode.Update;
+                            Mode = enMode.Update;
                             return true;
 
                         }

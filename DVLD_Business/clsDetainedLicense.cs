@@ -28,13 +28,13 @@ namespace DVLD_Business
 
             get
             {
-                if (CreatedByUserID != 0)
+                if (CreatedByUserID != -1)
                 {
 
 
 
                     _CreatedByUserInfo = clsUser.FindUser(ReleasedByUserID);
-                        }
+                }
                 return _CreatedByUserInfo;
             }
         }

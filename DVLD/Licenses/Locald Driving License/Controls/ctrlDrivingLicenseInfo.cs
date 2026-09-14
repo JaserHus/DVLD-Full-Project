@@ -85,6 +85,10 @@ namespace DVLD.Licenses.Locald_Driving_License.Controls
 
 
         }
-      
+
+        private void ctrlDrivingLicenseInfo_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

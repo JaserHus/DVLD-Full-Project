@@ -1,5 +1,6 @@
 ﻿using DVLD.Global_Classes;
 using DVLD.Licenses;
+using DVLD.Licenses.International_Driving_License;
 using DVLD.Licenses.Locald_Driving_License;
 using DVLD_Business;
 using System;
@@ -94,7 +95,7 @@ namespace DVLD.Applications.International_License_Application
             InternationalLicense.DriverID = ctrlDriverLicenseInfoWithFilter1.License.DriverID;
             InternationalLicense.IssuedUsingLocalLicenseID = ctrlDriverLicenseInfoWithFilter1.License.LicenseID;
             InternationalLicense.IssueDate = DateTime.Now;
-            InternationalLicense.ExpirationDate = DateTime.Now.AddYears(1);
+            InternationalLicense.ExpirationDate = DateTime.Now.AddYears(3);
 
 
             if (!InternationalLicense.Save())
@@ -124,8 +125,8 @@ namespace DVLD.Applications.International_License_Application
         {
             if (_InternationalLicenseID == -1)
                 return;
-            frmShowLicenseInfo frm = new frmShowLicenseInfo(_InternationalLicenseID);
-            frm.ShowDialog();
+            frmShowInternationalLicenseInfo frm = new frmShowInternationalLicenseInfo(_InternationalLicenseID);
+             frm.ShowDialog();
         }
 
         private void lblShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

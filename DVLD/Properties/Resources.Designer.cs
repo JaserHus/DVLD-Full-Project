@@ -773,6 +773,16 @@ namespace DVLD.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap globe {
+            get {
+                object obj = ResourceManager.GetObject("globe", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap identity {
             get {
                 object obj = ResourceManager.GetObject("identity", resourceCulture);
@@ -1276,6 +1286,16 @@ namespace DVLD.Properties {
         internal static System.Drawing.Bitmap ManageDetain {
             get {
                 object obj = ResourceManager.GetObject("ManageDetain", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap ManageInternationalLiceses {
+            get {
+                object obj = ResourceManager.GetObject("ManageInternationalLiceses", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

@@ -165,5 +165,11 @@ namespace DVLD
             frmNewInternationalLicenseApplication frm = new frmNewInternationalLicenseApplication();
             frm.ShowDialog();
         }
+
+        private void internationalDrivingLicenseApplicationsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageInternationalLicenses frm = new frmManageInternationalLicenses();
+            frm.ShowDialog();
+        }
     }
 }

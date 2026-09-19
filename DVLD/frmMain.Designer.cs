@@ -94,7 +94,6 @@
             // 
             // drivingLicenseServceToolStripMenuItem
             // 
-            this.drivingLicenseServceToolStripMenuItem.AutoSize = false;
             this.drivingLicenseServceToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.newDrivingLicenseToolStripMenuItem,
             this.renewDrivingLicenseToolStripMenuItem,
@@ -106,7 +105,8 @@
             this.drivingLicenseServceToolStripMenuItem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.drivingLicenseServceToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.drivingLicenseServceToolStripMenuItem.Name = "drivingLicenseServceToolStripMenuItem";
-            this.drivingLicenseServceToolStripMenuItem.Size = new System.Drawing.Size(349, 32);
+            this.drivingLicenseServceToolStripMenuItem.Padding = new System.Windows.Forms.Padding(0);
+            this.drivingLicenseServceToolStripMenuItem.Size = new System.Drawing.Size(310, 36);
             this.drivingLicenseServceToolStripMenuItem.Text = "Driving License Servces";
             this.drivingLicenseServceToolStripMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 

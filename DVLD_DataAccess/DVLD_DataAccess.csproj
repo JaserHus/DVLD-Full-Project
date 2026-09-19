@@ -44,6 +44,7 @@
     <Compile Include="ApplicationDataAccess.cs" />
     <Compile Include="ApplicationTypeDataAccess.cs" />
     <Compile Include="clsCountryAccess.cs" />
+    <Compile Include="clsEventLog.cs" />
     <Compile Include="clsPersonAccess.cs" />
     <Compile Include="ConnectionWithDatabase.cs" />
     <Compile Include="DetainedLicenseData.cs" />

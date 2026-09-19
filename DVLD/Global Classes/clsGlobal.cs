@@ -1,4 +1,5 @@
 ﻿using DVLD_Business;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -15,78 +16,61 @@ namespace DVLD.Global_Classes
 
         public static bool RememberUsernameAndPassword(string Username, string Password)
         {
+            string keyPath = @"HKEY_CURRENT_USER\SOFTWARE\DVLD";
+            string valueName = @"DVLD";
+            //value data
+            string loginInfo = Username + "#//#" + Password;
+            if (Username == "")
+            {
+                RegistryKey key = Registry.CurrentUser.OpenSubKey( @"SOFTWARE\DVLD", true );
+
+                if (key != null)
+                {
+                    key.DeleteValue(valueName, false);
+                    key.Close();
+                }
+
+                return true;
+            }
 
             try
             {
-                //this will get the current project directory folder.
-                string currentDirectory = System.IO.Directory.GetCurrentDirectory();
-
-
-                // Define the path to the text file where you want to save the data
-                string filePath = currentDirectory + "\\data.txt";
-
-                //incase the username is empty, delete the file
-                if (Username == "" && File.Exists(filePath))
-                {
-                    File.Delete(filePath);
-                    return true;
-
-                }
-
-                // concatonate username and passwrod withe seperator.
-                string dataToSave = Username + "#//#" + Password;
+                Registry.SetValue(keyPath, valueName, loginInfo, RegistryValueKind.String);
 
                 // Create a StreamWriter to write to the file
-                using (StreamWriter writer = new StreamWriter(filePath))
-                {
-                    // Write the data to the file
-                    writer.WriteLine(dataToSave);
 
-                    return true;
-                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"An error occurred: {ex.Message}");
                 return false;
             }
+            return true;
 
         }
 
         public static bool GetStoredCredential(ref string Username, ref string Password)
         {
             //this will get the stored username and password and will return true if found and false if not found.
+            string keyPath = @"HKEY_CURRENT_USER\SOFTWARE\DVLD";
+            string projectName = @"DVLD";
+
             try
             {
-                //gets the current project's directory
-                string currentDirectory = System.IO.Directory.GetCurrentDirectory();
+                //read value from registry
+                string loginInfo = Registry.GetValue(keyPath, projectName, null) as string;
 
-                // Path for the file that contains the credential.
-                string filePath = currentDirectory + "\\data.txt";
-
-                // Check if the file exists before attempting to read it
-                if (File.Exists(filePath))
+                if (loginInfo != null)
                 {
-                    // Create a StreamReader to read from the file
-                    using (StreamReader reader = new StreamReader(filePath))
-                    {
-                        // Read data line by line until the end of the file
-                        string line;
-                        while ((line = reader.ReadLine()) != null)
-                        {
-                            Console.WriteLine(line); // Output each line of data to the console
-                            string[] result = line.Split(new string[] { "#//#" }, StringSplitOptions.None);
-
-                            Username = result[0];
-                            Password = result[1];
-                        }
-                        return true;
-                    }
+                    string Line = loginInfo;
+                    string[] result = Line.Split(new string[] { "#//#" }, StringSplitOptions.None);
+                    Username = result[0];
+                    Password = result[1];
+                    return true;
                 }
                 else
-                {
                     return false;
-                }
+
             }
             catch (Exception ex)
             {

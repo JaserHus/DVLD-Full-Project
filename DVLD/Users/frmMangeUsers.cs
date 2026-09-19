@@ -28,26 +28,29 @@ namespace DVLD.Users
         {
             _dtUsers = clsUser.GetAllUsers();
             dgvUsers.DataSource = _dtUsers;
-          
-            lblRecordsCount.Text = _dtUsers.Rows.Count.ToString();
+
+            int recordsCount = _dtUsers.Rows.Count ;
             cbFindyBy.SelectedIndex = 0;
 
-            dgvUsers.Columns["UserID"].HeaderText = "User ID";
-            dgvUsers.Columns["UserID"].Width = 110;
+            if (recordsCount > 0)
+            {
+                dgvUsers.Columns["UserID"].HeaderText = "User ID";
+                dgvUsers.Columns["UserID"].Width = 110;
 
-            dgvUsers.Columns["PersonID"].HeaderText = "Person ID";
-            dgvUsers.Columns["PersonID"].Width = 120;
+                dgvUsers.Columns["PersonID"].HeaderText = "Person ID";
+                dgvUsers.Columns["PersonID"].Width = 120;
 
-            dgvUsers.Columns["FullName"].HeaderText = "Full Name";
-            dgvUsers.Columns["FullName"].Width = 350;
+                dgvUsers.Columns["FullName"].HeaderText = "Full Name";
+                dgvUsers.Columns["FullName"].Width = 350;
 
-            dgvUsers.Columns["UserName"].HeaderText = "UserName";
-            dgvUsers.Columns["UserName"].Width = 120;
+                dgvUsers.Columns["UserName"].HeaderText = "UserName";
+                dgvUsers.Columns["UserName"].Width = 120;
 
-            dgvUsers.Columns["IsActive"].HeaderText = "Is Active";
-            dgvUsers.Columns["IsActive"].Width = 120;
+                dgvUsers.Columns["IsActive"].HeaderText = "Is Active";
+                dgvUsers.Columns["IsActive"].Width = 120;
+                lblRecordsCount.Text = recordsCount.ToString();
 
-
+            }
         }
         private void dgvUsers_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {

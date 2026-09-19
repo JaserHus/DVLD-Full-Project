@@ -59,7 +59,13 @@ namespace DVLD.Login
             this.Hide();
             frmMain frm = new frmMain(this);
             frm.ShowDialog();
-          
+
+            if (!chkRememberMe.Checked)
+            {
+                txtbUsername.Clear();
+                txtbPassword.Clear();
+            }
+
             return true;
 
         }

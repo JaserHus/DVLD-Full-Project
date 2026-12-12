@@ -30,14 +30,10 @@ namespace DVLD.Users
 
         private bool _ValidatePasswordChange()
         {
-
-       
             bool isValid = true;
 
-            
-
             //current Password
-            if (txtbCurrentPassword.Text != _User.Password)
+            if (!clsPasswordHasher.VerifyPassword(txtbCurrentPassword.Text, _User.Password))
             {
                 errorProvider1.SetError(txtbCurrentPassword, "Current password is wrong.");
                 txtbCurrentPassword.Focus();
@@ -110,15 +106,6 @@ namespace DVLD.Users
 
         }
 
-        private void ctrlUserCard1_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
@@ -135,13 +122,6 @@ namespace DVLD.Users
             {
                 MessageBox.Show("Error: Failed to Change Password.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private void txtbCurrentPassword_TextChanged(object sender, EventArgs e)
-        {
-
-
-            
         }
 
         private void txtbCurrentPassword_Validating(object sender, CancelEventArgs e)

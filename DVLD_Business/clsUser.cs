@@ -37,7 +37,6 @@ namespace DVLD_Business
         private clsUser (int UserID,int personID, string userName, string password, bool isActive)
         {
 
-
             this.PersonID = personID;
             this.PersonInfo = clsPerson.FindPerson(PersonID);  // this will give an access to the each attribute in person class
             this.UserID = UserID;
@@ -55,14 +54,15 @@ namespace DVLD_Business
 
         private bool _AddNewUser()
         {
+            this.Password = clsPasswordHasher.HashPassword(this.Password);
             this.UserID = UserDataAccess.AddNewUser(this.PersonID, this.UserName, this.Password, this.IsActive);
             return (UserID != -1);
-
 
         }
 
         private bool _UpdateUSer()
         {
+            this.Password = clsPasswordHasher.HashPassword(this.Password);
             return UserDataAccess.UpdateUser(this.UserID, this.PersonID, this.UserName, this.Password, this.IsActive);
         }
 
@@ -81,7 +81,6 @@ namespace DVLD_Business
 
             else
                 return null;
-
       
         }
         public static clsUser FindUser(string UserName)
@@ -132,7 +131,8 @@ namespace DVLD_Business
 
         public bool ChangePassword(string NewPassword)
         {
-            if(UserDataAccess.ChangePassword(this.UserID, NewPassword))
+     
+            if (UserDataAccess.ChangePassword(this.UserID, clsPasswordHasher.HashPassword(NewPassword)))
             {
                 return true;
             }
@@ -142,8 +142,8 @@ namespace DVLD_Business
         public static  clsUser Login(string UserName, string Password)
         {
             clsUser User = FindUser(UserName);
-             
-            if (User != null && (User.Password == Password ))
+
+            if (User != null && ( clsPasswordHasher.VerifyPassword(Password, User.Password)))
             {
                 return User;
             }

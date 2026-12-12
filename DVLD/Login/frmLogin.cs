@@ -14,14 +14,10 @@ namespace DVLD.Login
 {
     public partial class frmLogin : Form
     {
-
-
-
         public frmLogin()
         {
             InitializeComponent();
         }
-
 
         private bool _Login()
         {
@@ -70,10 +66,6 @@ namespace DVLD.Login
 
         }
 
-     
-
-      
-
         private void btnLogin_Click(object sender, EventArgs e)
         {
             if (!_Login())
@@ -89,8 +81,6 @@ namespace DVLD.Login
         {
             Close();
         }
-
-       
 
         private void frmLogin_Load(object sender, EventArgs e)
         {

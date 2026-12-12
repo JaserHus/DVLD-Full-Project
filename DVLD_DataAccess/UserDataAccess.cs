@@ -99,7 +99,7 @@ namespace DVLD_DataAccess
             int rowsAffected = 0;
 
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
-            string query = @"UPDATE User SET PersonID = @PersonID, UserName = @UserName, Password = @Password, IsActive = @IsActive WHERE UserID = @UserID";
+            string query = @"UPDATE Users SET PersonID = @PersonID, UserName = @UserName, Password = @Password, IsActive = @IsActive WHERE UserID = @UserID";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@PersonID", PersonID);

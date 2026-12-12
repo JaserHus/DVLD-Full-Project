@@ -12,7 +12,7 @@ namespace DVLD_DataAccess
 {
     public class clsPersonAccess
     {
-      
+
 
         public static DataTable GetAllPeople()
         {
@@ -44,7 +44,16 @@ namespace DVLD_DataAccess
 
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: " + ex.Message);
+
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
+
             }
             finally
             {
@@ -55,7 +64,7 @@ namespace DVLD_DataAccess
         }
 
         public static int ADDNewPerson(string NationalID, string firstName, string secondName, string thirdName
-            ,string lastName, DateTime DateOfBirth, int gender, string address, string phoneNumber, string email,int NationalityCountryID, string imagePath)
+            , string lastName, DateTime DateOfBirth, int gender, string address, string phoneNumber, string email, int NationalityCountryID, string imagePath)
         {
             int PersonID = -1;
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
@@ -65,7 +74,7 @@ namespace DVLD_DataAccess
                                 @Address,@Phone,@Email,@NationalityCountryID, @ImagePath); 
                             SELECT SCOPE_IDENTITY();";
 
-            SqlCommand command =  new SqlCommand(@query, connection);
+            SqlCommand command = new SqlCommand(@query, connection);
             command.Parameters.AddWithValue("@NationalNo", NationalID);
             command.Parameters.AddWithValue("@FirstName", firstName);
             command.Parameters.AddWithValue("@SecondName", secondName);
@@ -75,7 +84,7 @@ namespace DVLD_DataAccess
             command.Parameters.AddWithValue("@Gendor", gender);
             command.Parameters.AddWithValue("@Address", address);
             command.Parameters.AddWithValue("@Phone", phoneNumber);
-     
+
             command.Parameters.AddWithValue("@NationalityCountryID", NationalityCountryID);
 
             if (email != "")
@@ -84,8 +93,8 @@ namespace DVLD_DataAccess
                 command.Parameters.AddWithValue("@Email", System.DBNull.Value);
 
 
-            if (imagePath !="")
-            command.Parameters.AddWithValue("@ImagePath", imagePath);
+            if (imagePath != "")
+                command.Parameters.AddWithValue("@ImagePath", imagePath);
             else
                 command.Parameters.AddWithValue("@ImagePath", System.DBNull.Value);
 
@@ -95,15 +104,22 @@ namespace DVLD_DataAccess
                 connection.Open();
                 object result = command.ExecuteScalar();
 
-               
+
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID))
                     PersonID = insertedID;
-                
+
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR:" + ex.ToString());
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -113,8 +129,8 @@ namespace DVLD_DataAccess
 
         }
 
-        public static bool FindPersonByPersonID(int PersonID,ref string  NationalID, ref string firstName, ref string secondName, ref string thirdName
-            , ref string lastName, ref DateTime DateOfBirth,ref  int gender,ref  string address, ref string phoneNumber, ref string email, ref int NationalityCountryID, ref string imagePath)
+        public static bool FindPersonByPersonID(int PersonID, ref string NationalID, ref string firstName, ref string secondName, ref string thirdName
+            , ref string lastName, ref DateTime DateOfBirth, ref int gender, ref string address, ref string phoneNumber, ref string email, ref int NationalityCountryID, ref string imagePath)
         {
             bool isFound = false;
 
@@ -171,11 +187,18 @@ namespace DVLD_DataAccess
                     isFound = false;
                 }
 
-                    reader.Close();
+                reader.Close();
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: " + ex.ToString());
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -216,7 +239,7 @@ namespace DVLD_DataAccess
                     FirstName = (string)reader["FirstName"];
                     SecondName = (string)reader["SecondName"];
 
-                    
+
                     if (reader["ThirdName"] != DBNull.Value)
                     {
                         ThirdName = (string)reader["ThirdName"];
@@ -267,7 +290,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                //Console.WriteLine("Error: " + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
                 isFound = false;
             }
             finally
@@ -323,9 +353,15 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                //Console.WriteLine( ex.Message);
-                throw;
-               
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
+
             }
             finally
             {
@@ -336,14 +372,14 @@ namespace DVLD_DataAccess
         }
 
 
-        public static bool DeletePerson(int  personID)
+        public static bool DeletePerson(int personID)
         {
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = "DELETE People WHERE PersonID = @PersonID";
-            
-            SqlCommand command =new SqlCommand(query, connection);
+
+            SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@PersonID", personID);
 
             try
@@ -353,7 +389,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR" + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -370,12 +413,12 @@ namespace DVLD_DataAccess
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = @"SELECT Found = 1 FROM People WHERE NationalNo = @NationalNo";
-                
+
 
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@NationalNo", NationalNo);
-         
+
 
             try
             {
@@ -384,13 +427,20 @@ namespace DVLD_DataAccess
 
                 isExist = reader.HasRows;
 
-              reader.Close();
+                reader.Close();
             }
 
-            catch(Exception ex) 
+            catch (Exception ex)
             {
                 isExist = false;
-                Console.WriteLine("ERROR" + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
 
             finally

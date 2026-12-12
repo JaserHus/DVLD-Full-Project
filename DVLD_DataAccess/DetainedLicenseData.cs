@@ -35,7 +35,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: " + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -65,7 +72,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -132,7 +146,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -169,7 +190,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -211,7 +239,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {

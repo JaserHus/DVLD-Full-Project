@@ -46,11 +46,11 @@ namespace DVLD_DataAccess
         }
 
 
-         public static int AddNewLocalDrivingLicenseApplication(int ApplicationID, int LicenseClassID)
+        public static int AddNewLocalDrivingLicenseApplication(int ApplicationID, int LicenseClassID)
         {
             int LDLID = -1;  //give initial value for the Local driving license ID  = -1
 
-            SqlConnection connection = new SqlConnection( ConnectionWithDatabase.ConnectionString());
+            SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = @"INSERT INTO LocalDrivingLicenseApplications (ApplicationID, LicenseClassID)
                             VALUES (@ApplicationID, @LicenseClassID ); SELECT SCOPE_IDENTITY() ";
@@ -68,7 +68,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -78,9 +85,9 @@ namespace DVLD_DataAccess
 
         }
 
-        public static int GetLocalDrivingLicenseApplicationStatus(int PersonID,  int LicenseClassID, int ApplicationTypeID)
+        public static int GetLocalDrivingLicenseApplicationStatus(int PersonID, int LicenseClassID, int ApplicationTypeID)
         {
-          int ApplicationID = -1;
+            int ApplicationID = -1;
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
 
             string query = @"SELECT TOP 1  A.ApplicationID FROM LocalDrivingLicenseApplications L INNER JOIN Applications A  ON L.ApplicationID = A.ApplicationID
@@ -95,16 +102,23 @@ namespace DVLD_DataAccess
             try
             {
                 connection.Open();
-                object result = command.ExecuteScalar();  
+                object result = command.ExecuteScalar();
 
-                if (result != null && int.TryParse(result.ToString(), out int ID ))
+                if (result != null && int.TryParse(result.ToString(), out int ID))
                     ApplicationID = ID;
             }
 
             catch (Exception ex)
             {
-                
-                Console.WriteLine("ERROR" + ex.Message);
+
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
 
             finally
@@ -115,7 +129,7 @@ namespace DVLD_DataAccess
 
         }
 
-        public static bool UpdateLocalDrivingLicenseApplicaiton(int LocalDrivingLicenseApplicationID, int LicenseClassID )
+        public static bool UpdateLocalDrivingLicenseApplicaiton(int LocalDrivingLicenseApplicationID, int LicenseClassID)
         {
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
@@ -125,7 +139,7 @@ namespace DVLD_DataAccess
 
             command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingLicenseApplicationID);
             command.Parameters.AddWithValue("@LicenseClassID", LicenseClassID);
-          
+
             try
             {
                 connection.Open();
@@ -134,7 +148,14 @@ namespace DVLD_DataAccess
 
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR " + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -142,13 +163,13 @@ namespace DVLD_DataAccess
             }
             return rowsAffected > 0;
         }
-        public static bool GetLocalDrivingLicenseApplicationByID(int LocalDrivingLicenseApplicaitonID,ref int ApplicatinID, ref int LicenseClassID)
+        public static bool GetLocalDrivingLicenseApplicationByID(int LocalDrivingLicenseApplicaitonID, ref int ApplicatinID, ref int LicenseClassID)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
             string query = @"SELECT * FROM LocalDrivingLicenseApplications WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID; ";
 
-             SqlCommand command = new SqlCommand (query, connection);
+            SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingLicenseApplicaitonID);
 
             try
@@ -167,7 +188,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -179,7 +207,7 @@ namespace DVLD_DataAccess
         public static bool DeleteLocalDrivingLicenseApplication(int LocalDrivingLicenseApplicaitonID)
         {
             int rowAffected = 0;
-           
+
             SqlConnection connection = new SqlConnection(ConnectionWithDatabase.ConnectionString());
             string query = @"DELETE FROM LocalDrivingLicenseApplications WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID; ";
 
@@ -190,20 +218,27 @@ namespace DVLD_DataAccess
             {
                 connection.Open();
                 rowAffected = command.ExecuteNonQuery();
-               
+
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
                 connection.Close();
             }
-           return rowAffected > 0;
+            return rowAffected > 0;
         }
 
 
     }
-    
+
 }

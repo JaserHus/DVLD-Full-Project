@@ -32,7 +32,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR" + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally { connection.Close(); }
             return dtTestList;
@@ -53,13 +60,20 @@ namespace DVLD_DataAccess
                 if (reader.HasRows)
                 {
                     dtTestList.Load(reader);
-                   
+
                 }
                 reader.Close();
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: " + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally { connection.Close(); }
             return dtTestList;
@@ -103,7 +117,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: " + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -146,7 +167,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: " + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             { connection.Close(); }
@@ -198,7 +226,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: " + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -230,12 +265,19 @@ namespace DVLD_DataAccess
 
                 if (result != null && int.TryParse(result.ToString(), out int ID))
                 {
-                    ActiveAppointmentID =ID ;
+                    ActiveAppointmentID = ID;
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: " + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -269,7 +311,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: " + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -278,7 +327,7 @@ namespace DVLD_DataAccess
 
             return IsPassed;
         }
-        public static bool GetTestAppointmentByID( int TestAppointmentID, ref int TestTypeID, ref int LocalDrivingLicenseApplicationID, ref DateTime AppointmentDate, ref decimal PaidFees, ref int CreatedByUserID, ref bool IsLocked, ref int RetakeTestApplicationID)
+        public static bool GetTestAppointmentByID(int TestAppointmentID, ref int TestTypeID, ref int LocalDrivingLicenseApplicationID, ref DateTime AppointmentDate, ref decimal PaidFees, ref int CreatedByUserID, ref bool IsLocked, ref int RetakeTestApplicationID)
         {
             bool IsFound = false;
 
@@ -302,7 +351,7 @@ namespace DVLD_DataAccess
                 {
                     IsFound = true;
 
-                   TestTypeID = (int)reader["TestTypeID"];
+                    TestTypeID = (int)reader["TestTypeID"];
 
                     LocalDrivingLicenseApplicationID = (int)reader["LocalDrivingLicenseApplicationID"];
 
@@ -325,7 +374,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -356,7 +412,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: " + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {
@@ -388,7 +451,14 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: " + ex.Message);
+                string exceptionDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                string message = $"________________________________________\n" +
+                    $"Message : {ex.Message} \n" +
+                    $"Location:  {ex.TargetSite?.DeclaringType?.FullName}.{ex.TargetSite?.Name}\n" +
+                    $"ExceptionDate :{exceptionDate}\n" +
+                    $"Stack Trace: {ex.StackTrace}\n" +
+                    $"________________________________________________________";
+                clsEventLog.LogException(message, System.Diagnostics.EventLogEntryType.Error);
             }
             finally
             {

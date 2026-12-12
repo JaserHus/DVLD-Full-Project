@@ -57,7 +57,7 @@
             this.ctrlUserCard1.Name = "ctrlUserCard1";
             this.ctrlUserCard1.Size = new System.Drawing.Size(1134, 468);
             this.ctrlUserCard1.TabIndex = 0;
-            this.ctrlUserCard1.Load += new System.EventHandler(this.ctrlUserCard1_Load);
+          
             // 
             // lblDateOfBirth
             // 
@@ -91,7 +91,7 @@
             this.label1.Size = new System.Drawing.Size(172, 20);
             this.label1.TabIndex = 66;
             this.label1.Text = "Current Password: ";
-            this.label1.Click += new System.EventHandler(this.label1_Click);
+          
             // 
             // pictureBox1
             // 
@@ -170,7 +170,7 @@
             this.txtbCurrentPassword.Name = "txtbCurrentPassword";
             this.txtbCurrentPassword.Size = new System.Drawing.Size(143, 22);
             this.txtbCurrentPassword.TabIndex = 91;
-            this.txtbCurrentPassword.TextChanged += new System.EventHandler(this.txtbCurrentPassword_TextChanged);
+          
             this.txtbCurrentPassword.Validating += new System.ComponentModel.CancelEventHandler(this.txtbCurrentPassword_Validating);
             // 
             // txtbConfirmPassword
